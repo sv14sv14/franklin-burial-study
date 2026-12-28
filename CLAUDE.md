@@ -109,7 +109,7 @@ modern_location_estimate, season_and_conditions, method, what_was_found, exact_q
 | `gis/` | Spatial data: zones, searched areas, DEM tiles, ice charts. |
 | `notes/` | Working notes, `todo.md`, source log. `progress.md` holds the state of the work and the next steps: read it at the start of a session and update it at the end. |
 | `scripts/` | Scripts used to download and clean sources. |
-| `results/` | Tables made from the scoring for readers: `ranked_sites.csv`, the ranked list of individual sites asked for by the user on 2026-12-28 (a second view of the scores; the zones stay the ranking), and the rank of each site in every run of the stress test. Made by `scripts/build_ranked_sites.ps1`. |
+| `results/` | Tables made from the scoring for readers: `ranked_sites.csv`, the ranked list of individual sites asked for by the user on 2026-12-28 (a second view of the scores; the zones stay the ranking), the rank of each site in every run of the stress test, and `top10_site_searches.csv`, the search record of the ten best sites. Made by `scripts/build_ranked_sites.ps1`. |
 | `docs/` | The finished product for the public: map page, report, public copies of the tables. Made by scripts, except `report.md`, which is the report's text. The public tables keep a verbatim quote only for sources that `data/public_quote_policy.csv` opens. |
 
 ## Environment note

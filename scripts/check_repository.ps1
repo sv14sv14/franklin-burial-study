@@ -108,7 +108,7 @@ foreach ($t in $texts) {
 "personal details (e-mail addresses, user folder paths): $found"
 
 # --- 4. the final product
-foreach ($need in 'docs/index.html', 'docs/report.md', 'docs/report.pdf', 'docs/report.html', 'docs/evidence_public.csv', 'docs/searched_areas_public.csv', 'docs/sources.csv', 'docs/.nojekyll', 'README.md', 'LICENSE', 'results/ranked_sites.csv', 'results/site_ranks_by_variation.csv') {
+foreach ($need in 'docs/index.html', 'docs/report.md', 'docs/report.pdf', 'docs/report.html', 'docs/evidence_public.csv', 'docs/searched_areas_public.csv', 'docs/sources.csv', 'docs/.nojekyll', 'README.md', 'LICENSE', 'results/ranked_sites.csv', 'results/site_ranks_by_variation.csv', 'results/top10_site_searches.csv') {
   if (-not ($kept | Where-Object { $_.rel -eq $need })) { $problems.Add("missing: $need") }
 }
 foreach ($t in $texts) {
@@ -150,6 +150,24 @@ if (Test-Path $rs) {
     if ($tab.Count -ne 20) { $problems.Add("README.md: the top 20 table has $($tab.Count) lines") }; if ($bad) { $problems.Add("README.md: $bad line(s) of the top 20 table do not match results\ranked_sites.csv: run scripts\build_ranked_sites.ps1") }
     "ranked sites: $($sites.Count) positions, $($ranked.Count) ranked; README table: $($tab.Count) lines, $bad not matching the list"
   }
+  # the two blocks about the ten best entries: one line for each entry of rank 10 or better, with its own coordinates and zone
+  $ten = @($ranked | Where-Object { [int]$_.rank -le 10 })
+  foreach ($blk in 'distance10', 'searches10') {
+    $a = $readmeText.IndexOf("<!-- ${blk}:start -->"); $b = $readmeText.IndexOf("<!-- ${blk}:end -->")
+    if ($a -lt 0 -or $b -lt $a) { $problems.Add("README.md has no $blk block (markers missing): run scripts\build_ranked_sites.ps1"); continue }
+    $body = $readmeText.Substring($a, $b - $a); $first = @(); $inFirst = $false
+    foreach ($line in ($body -split "`r?`n")) { if ($line -match '^\| Rank \|') { $inFirst = $true; continue }; if ($inFirst -and $line -match '^\| \d+ \|') { $first += $line } elseif ($inFirst -and $line -notmatch '^\|') { break } }
+    $bad = 0; foreach ($line in $first) { $c = @($line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }); if (-not ($ten | Where-Object { $_.rank -eq $c[0] -and $_.name -eq $c[1] })) { $bad++ } }
+    if ($first.Count -ne $ten.Count -or $bad) { $problems.Add("README.md: the $blk block has $($first.Count) lines for $($ten.Count) entries of rank 10 or better, $bad not matching results\ranked_sites.csv: run scripts\build_ranked_sites.ps1") }
+    "README block ${blk}: $($first.Count) lines for $($ten.Count) entries of rank 10 or better, $bad not matching the list"
+  }
+  $ts = Join-Path $root 'results\top10_site_searches.csv'
+  if (Test-Path $ts) { $tsr = @(Import-Csv $ts -Encoding UTF8); $pubIds = @{}; Import-Csv (Join-Path $root 'docs\searched_areas_public.csv') -Encoding UTF8 | ForEach-Object { $pubIds[$_.id] = $_ }
+    $bad = @($tsr | Where-Object { -not $pubIds.ContainsKey($_.search_row) -or $pubIds[$_.search_row].source -ne $_.source -or $pubIds[$_.search_row].page -ne $_.page -or -not $_.source -or -not $_.page }).Count
+    $strange = @($tsr | Where-Object { ($ten | ForEach-Object { $_.site_id }) -notcontains $_.site_id }).Count
+    if ($bad) { $problems.Add("results\top10_site_searches.csv: $bad line(s) whose record, source or page is not as in docs\searched_areas_public.csv (CLAUDE.md rule 4)") }
+    if ($strange) { $problems.Add("results\top10_site_searches.csv: $strange line(s) for a site that is not of rank 10 or better: run scripts\build_ranked_sites.ps1") }
+    "search record of the ten best: $($tsr.Count) lines, $bad without a matching record, source and page" }
   $noBasis = @($sites | Where-Object { -not $_.position_basis -or -not $_.latitude }).Count; if ($noBasis) { $problems.Add("results\ranked_sites.csv: $noBasis position(s) without coordinates or without the basis of the position (CLAUDE.md rule 5)") }
 }
 

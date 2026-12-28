@@ -93,6 +93,107 @@ record covered the ground, and how well: a search over snow is weak evidence tha
 there. The rank of every site in every run is in
 [`results/site_ranks_by_variation.csv`](results/site_ranks_by_variation.csv).
 
+## Why the north: distance from the ships
+
+<!-- distance10:start -->
+The distance factor measures from the ships' position as the Victory Point Note prints it in its entry of 28 May 1847: 70°05′N 98°23′W (McClintock 1859, ch. XV; text L7136; evidence row E0114), used as printed. That is two weeks before Franklin died on 11 June 1847 (the Note's entry of 1848: McClintock 1859, ch. XV; text L7200; E0118); how far the ice carried the ships in between is not known. The entry of 1847 wrongly puts the winter of 1846-47 at Beechey Island; that winter was 1845-46.
+
+The factor is exp(-(d - 25.1) / 40): d is the distance in kilometres from the ships to a 500 m cell, and 25.1 km is the distance to the nearest land of the grid (at Cape Felix). The nearest ground scores 1.00 and ground 40 km farther scores 0.37. The fall-off of 40 km is a judgement: no source fixes it.
+
+| Rank | Site | Lat, Long | Distance from the ships | Distance factor | Rank with the factor switched off | Zone |
+|---|---|---|---|---|---|---|
+| 1 | Ground 1 km north-east of Cape Felix camp | 69.8886, -97.9986 | 26.1 km | 0.97 | 4 | N1 |
+| 2 | Ground 2 km south-east of Cape Felix | 69.8921, -97.9257 | 27.5 km | 0.94 | 5 | N1 |
+| 3 | Cape Felix camp, NlLf-7 (position 4 of 4) | 69.8874, -97.9870 | 26.5 km | 0.97 | 6 | N1 |
+| 4 | Ground 3 km north of cairn near Victory Point | 69.7023, -98.2733 | 42.6 km | 0.65 | 1 | S1 |
+| 5 | Ground 4 km east of Cape Felix | 69.8858, -97.8580 | 29.7 km | 0.89 | 7 | N1 |
+| 6 | Ground at Victory Point | 69.6664, -98.2859 | 46.5 km | 0.58 | 3 | S1 |
+| 7 | Cape Felix camp, NlLf-7 (position 1 of 4) | 69.8807, -98.0132 | 26.6 km | 0.97 | 16 | N1 |
+| 7 | Schwatka's seven-foot pillar near Cape Felix (position 2 of 2) | 69.8807, -98.0132 | 26.6 km | 0.97 | 16 | N1 |
+| 9 | Ground 1 km south of Cape Felix camp | 69.8716, -98.0195 | 27.3 km | 0.94 | 19 | N1 |
+| 10 | Ground 2 km north-east of Cape Jane Franklin | 69.6109, -98.3086 | 52.6 km | 0.50 | 2 | S2 |
+
+The distance is the great-circle distance from the ships' position to the site's own coordinates, on the sphere the scoring uses (radius 6,371 km); on the WGS84 ellipsoid it comes out about 0.4% longer. The factor is the average over the ground within 1 km of the site, weighted by score. Entries with the same coordinates share a rank (rank 7).
+
+**What the table shows.** 7 of the 10 entries are in the northern block (N1). They lie 26.1 to 29.7 km from the ships, at most 4.6 km beyond the nearest land, and keep 0.89 to 0.97 of the factor. The other 3, in S1 and S2, lie 42.6 to 52.6 km away and keep 0.50 to 0.65.
+
+**How much rests on it.** With the factor switched off (the run `no_distance` of the stress test), 4 of the 7 block entries stay in the top 10 and 3 of the other 3, and first place goes to the ground 3 km north of cairn near Victory Point (S1). Among single sites, the first place of the north rests on this factor: it is the nearest land to the ships. The rank of every site in that run and the others is in [`results/site_ranks_by_variation.csv`](results/site_ranks_by_variation.csv).
+<!-- distance10:end -->
+
+## Who has searched the top 10 sites
+
+<!-- searches10:start -->
+This is taken from the project's table of searches, [`docs/searched_areas_public.csv`](docs/searched_areas_public.csv): 361 records, of which 181 count as a search of ground. The rest repeat another record, report a plan, a remark, a flight or a visit, or were given no weight for another stated reason.
+
+**How far the table can answer this.** It ties each record to a search zone, not to a track: a circle of 5 km (Cape Felix and the summer camp), or a band 4 or 5 km either side of a stretch of shore, drawn as an estimate from the place names in the source. So it cannot say that a party came within 1 km of a point. What is listed for a site is every record whose zone covers ground within 1 km of it. Sites in the same zone therefore share one record, and a search of a zone is not a search of every kilometre in it.
+
+"Clear of snow" is what the source says of the ground at the time: yes, partly (part snow, or thawing), no (snow-covered) or not stated. It is never guessed.
+
+| Rank | Site | Records | Clear of snow | Partly | Under snow | Not stated | Searched on clear ground by | Of those, covering the position itself |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Ground 1 km north-east of Cape Felix camp | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 8 of 8 |
+| 2 | Ground 2 km south-east of Cape Felix | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 8 of 8 |
+| 3 | Cape Felix camp, NlLf-7 (position 4 of 4) | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 8 of 8 |
+| 4 | Ground 3 km north of cairn near Victory Point | 27 | 12 | 2 | 4 | 9 | Schwatka 1879 (5 records); Burwash 1930 (6 records); Dyke and Savelle 2006 (1 record) | 2 of 12 |
+| 5 | Ground 4 km east of Cape Felix | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 6 of 8 |
+| 6 | Ground at Victory Point | 27 | 12 | 2 | 4 | 9 | Schwatka 1879 (5 records); Burwash 1930 (6 records); Dyke and Savelle 2006 (1 record) | 12 of 12 |
+| 7 | Cape Felix camp, NlLf-7 (position 1 of 4) | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 8 of 8 |
+| 7 | Schwatka's seven-foot pillar near Cape Felix (position 2 of 2) | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 8 of 8 |
+| 9 | Ground 1 km south of Cape Felix camp | 21 | 8 | 1 | 8 | 4 | Schwatka 1879 (8 records) | 8 of 8 |
+| 10 | Ground 2 km north-east of Cape Jane Franklin | 27 | 12 | 2 | 7 | 6 | Schwatka 1879 (5 records); Burwash 1930 (6 records); Dyke and Savelle 2006 (1 record) | 12 of 12 |
+
+**Flag: none of the 10 is without a search on snow-free ground on record.** For 7 of them (ranks 1, 2, 3, 5, 7 and 9) every such record is of one expedition, Schwatka 1879. For rank 4 the 2 that cover the position itself are of one expedition, Schwatka 1879; the others reach only within 1 km of it. Read the flag with the limit stated above: it is about the zone a site lies in, not about the kilometre round it.
+
+**Ranks 1, 2, 3, 5, 7 and 9** (7 entries, 21 records; search zones: Z01 Cape Felix and the summer camp; Z02 Wall Bay to Victory Point; Z13 North-east coast: Cape Sabine to Cape Felix)
+
+| Who | When | Ground clear of snow? | Method | Records | Sources |
+|---|---|---|---|---|---|
+| Hobson 1859 | 1859 | no | one spot examined (3), search on foot (3), passing journey (1) | S071, S072, S073, S074, S075, S076, S077 | Hobson 1859 |
+| Hobson 1859 | 1859 | not stated | one spot examined (2), passing journey (2) | S078, S079, S080, S098 | Hobson 1859 |
+| Schwatka 1879 | 1879 | yes | search on foot (4), one spot examined (3), passing journey (1) | S158, S159, S160, S161, S162, S163, S165, S166 | Gilder 1881 |
+| Schwatka 1879 | 1879 | partly | search on foot (1) | S156 | Gilder 1881 |
+| Rasmussen 1923 | 1923 | no | passing journey (1) | S359 | Rasmussen 1931 |
+
+Not counted above, because the project's review gives them no weight as a search of this ground: flight (S237, Burwash 1930; S250, Burwash 1930); Inuit visit (testimony) (S113, Inuit visits; S114, Su-pung-er and his uncle); no ground searched (plan, remark or condition) (S106, Modern searchers, not named). They are in the file named below.
+
+**Ranks 4 and 6** (2 entries, 27 records; search zones: Z02 Wall Bay to Victory Point; Z03 Victory Point and Crozier's Landing)
+
+| Who | When | Ground clear of snow? | Method | Records | Sources |
+|---|---|---|---|---|---|
+| Hobson 1859 | 1859 | no | search on foot (2) | S081, S097 | Hobson 1859 |
+| Hobson 1859 | 1859 | not stated | passing journey (2), one spot examined (1) | S078, S079, S080 | Hobson 1859 |
+| McClintock 1859 | 1859 | no | search on foot (1) | S058 | McClintock 1859 |
+| McClintock 1859 | 1859 | not stated | one spot examined (1), passing journey (1) | S059, S063 | McClintock 1859 |
+| Schwatka 1879 | 1879 | yes | search on foot (3), one spot examined (2) | S147, S154, S155, S165, S166 | Gilder 1881 |
+| Schwatka 1879 | 1879 | partly | search on foot (2) | S153, S156 | Gilder 1881 |
+| Rasmussen 1923 | 1923 | no | passing journey (1) | S359 | Rasmussen 1931 |
+| Burwash 1930 | 1930 | yes | search on foot (4), one spot examined (2) | S238, S239, S240, S241, S242, S244 | Burwash 1931 |
+| Beattie and Savelle 1982 | 1982 | not stated | one spot examined (1), search on foot (1) | S285, S347 | Stenton 2017; Stenton 2020 |
+| Modern searchers, not named | 1983-2017; 1991-2020 (dates of the works cited; field years not given) | not stated | search on foot (2) | S269, S348 | Stenton 2020; Taichman 2023 |
+| Dyke and Savelle 2006 | 2006 | yes | search on foot (1) | S360 | Dyke 2009 |
+
+Not counted above, because the project's review gives them no weight as a search of this ground: flight (S237, Burwash 1930; S250, Burwash 1930); no ground searched (plan, remark or condition) (S060, McClintock 1859); told of but not reached (S122, Hall 1869). They are in the file named below.
+
+**Rank 10** (1 entry, 27 records; search zones: Z03 Victory Point and Crozier's Landing; Z04 Cape Jane Franklin, Back Bay and Collinson Inlet)
+
+| Who | When | Ground clear of snow? | Method | Records | Sources |
+|---|---|---|---|---|---|
+| Hobson 1859 | 1859 | no | passing journey (2), search on foot (2) | S081, S084, S096, S097 | Hobson 1859 |
+| McClintock 1859 | 1859 | no | passing journey (1), search on foot (1) | S057, S058 | McClintock 1859 |
+| McClintock 1859 | 1859 | not stated | one spot examined (1), passing journey (1) | S059, S063 | McClintock 1859 |
+| Schwatka 1879 | 1879 | yes | search on foot (4), one spot examined (1) | S147, S148, S154, S155, S169 | Gilder 1881 |
+| Schwatka 1879 | 1879 | partly | search on foot (2) | S152, S153 | Gilder 1881 |
+| Rasmussen 1923 | 1923 | no | passing journey (1) | S359 | Rasmussen 1931 |
+| Burwash 1930 | 1930 | yes | search on foot (4), one spot examined (2) | S238, S239, S240, S241, S242, S244 | Burwash 1931 |
+| Beattie and Savelle 1982 | 1982 | not stated | one spot examined (1), search on foot (1) | S285, S347 | Stenton 2017; Stenton 2020 |
+| Modern searchers, not named | 1983-2017; 1991-2020 (dates of the works cited; field years not given) | not stated | search on foot (2) | S269, S348 | Stenton 2020; Taichman 2023 |
+| Dyke and Savelle 2006 | 2006 | yes | search on foot (1) | S360 | Dyke 2009 |
+
+Not counted above, because the project's review gives them no weight as a search of this ground: flight (S245, Burwash 1930; S251, Burwash 1930); told of but not reached (S122, Hall 1869). They are in the file named below.
+
+Every record above, with who went, the method and the conditions in full, the zone, and its source and page, is in [`results/top10_site_searches.csv`](results/top10_site_searches.csv) (274 lines: one for each site and record, the records not counted among them).
+<!-- searches10:end -->
+
 ## Start here
 
 | What | Where |
@@ -146,7 +247,7 @@ They are set out in [`CLAUDE.md`](CLAUDE.md). In short:
 | `docs/` | The finished product: map, report, public tables |
 | `data/` | The working tables that can be published: the review of every row, the gazetteer of places, the scoring weights, the list of sources |
 | `gis/` | Zones, searched areas, positions and where each comes from, the scoring results (`gis/scoring/`), earlier maps |
-| `results/` | The ranked list of individual sites (`ranked_sites.csv`) and the rank of each in every run of the stress test |
+| `results/` | The ranked list of individual sites (`ranked_sites.csv`), the rank of each in every run of the stress test, and the search record of the ten best (`top10_site_searches.csv`) |
 | `scripts/` | Every script used, in PowerShell 5.1 |
 
 ## What is not here, and why

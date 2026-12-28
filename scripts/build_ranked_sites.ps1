@@ -178,6 +178,36 @@ foreach ($r in @($rows | Where-Object status -eq 'scored' | Select-Object -First
 if (@($rows | Where-Object { $_.status -eq 'scored' -and -not $_.evidence_1 }).Count) { "note: $(@($rows | Where-Object { $_.status -eq 'scored' -and -not $_.evidence_1 }).Count) scored site(s) have no factor above the grid's average; their evidence columns are empty" }
 if ($problems.Count) { 'PROBLEMS:'; $problems | ForEach-Object { "  $_" }; exit 1 }
 
+# --- the search record of the ten best sites (asked for by the user on 2026-12-28). A record of the search table is listed
+# for a site if it counts as a search of ground (weight 1 or more in data\searched_areas_review.csv: not a repeat of another
+# record, a plan, a remark or a visit) and the footprint it is mapped to covers land within $RadiusKm of the site. The
+# footprint is the record's zone, or the narrower limit the weights file sets for that expedition: an estimate of the ground,
+# not a track. Whether the ground was clear of snow is the review's reading of what the source says, never a guess.
+# The wording of each record is taken from the public copy of the table, which holds no long quotation.
+$revAll = @(Import-Csv "$root\data\searched_areas_review.csv" -Encoding UTF8); $pubS = @{}; foreach ($r in Import-Csv "$root\docs\searched_areas_public.csv" -Encoding UTF8) { $pubS[$r.id] = $r }
+$snowWord = @{ 'clear of snow' = 'yes'; 'part snow or thawing' = 'partly'; 'snow-covered' = 'no'; 'not stated' = 'not stated'; 'seen from the air' = 'seen from the air'; 'not applicable' = 'not applicable' }
+$top10 = @($rows | Where-Object { $_.status -eq 'scored' -and [int]$_.rank -le 10 }); $sr = New-Object Collections.ArrayList
+foreach ($r in $top10) {
+    $s = $pos[$r.site_id]; $disc = @($g.Disc($s.k, $RadiusKm) | Where-Object { $g.Land[$_] -gt 0 })
+    foreach ($v in $revAll) {
+        if ($v.kind -eq 'repeat of another row') { continue }   # the same search told again: the record it repeats is the one listed
+        $near = $false; $at = $false; $zHit = @()
+        foreach ($z in ($v.zones -split '[;, ]+')) {
+            if (-not $fpIndex.ContainsKey($z)) { continue }; $key = "$($v.expedition)|$z"; $f = $(if ($fpIndex.ContainsKey($key)) { $fpIndex[$key] } else { $fpIndex[$z] })
+            if ($fpKm[$f][$s.k] -le $fpHalf[$f]) { $at = $true; $near = $true; $zHit += $z } else { foreach ($k in $disc) { if ($fpKm[$f][$k] -le $fpHalf[$f]) { $near = $true; $zHit += $z; break } } }
+        }
+        if (-not $near) { continue }
+        $p = $pubS[$v.id]; if (-not $p) { throw "search row $($v.id) is not in docs\searched_areas_public.csv" }
+        if (-not $snowWord.ContainsKey($v.ground_state)) { throw "search row $($v.id): ground_state '$($v.ground_state)' is not one this script knows" }
+        $counted = ([int]$v.weight_against_grave -ge 1)
+        $null = $sr.Add([pscustomobject][ordered]@{ rank = $r.rank; site_id = $r.site_id; site = $r.name; search_row = $v.id; counted_as_a_search_of_the_ground = $(if ($counted) { 'yes' } else { 'no' }); expedition = $v.expedition; searcher = $p.searcher; year_searched = $p.year_searched
+                snow_free = $snowWord[$v.ground_state]; ground_state = $v.ground_state; kind = $v.kind; method = $p.method; season_and_conditions = $p.season_and_conditions
+                area_as_written = $p.area_as_written; zones_of_the_record = $v.zones; zone_reaching_the_site = ($zHit -join ' ')
+                footprint_covers = $(if ($at) { 'the position itself' } else { "ground within $(Fmt $RadiusKm '0.#') km of it, not the position" }); search_class = $v.weight_against_grave; why_this_class = $p.weight_reason; source = $p.source; page = $p.page })
+    }
+}
+$sr | Export-Csv "$root\results\top10_site_searches.csv" -NoTypeInformation -Encoding UTF8
+
 # --- the README table: the 20 best positions. Entries that fall in the same 500 m cell are one line, named after the
 # best-fixed of them; a line marked * shares ground with a line above it (the two are less than 2 km apart).
 $confOrder = @{ 'high' = 0; 'medium' = 1; 'estimate' = 2; 'low' = 3 }; $md = New-Object Collections.ArrayList; $seenCell = @{}; $lines = 0; $shown = New-Object Collections.ArrayList
@@ -198,5 +228,84 @@ $zonesOfTop = @($shown | ForEach-Object { $_.zone } | Sort-Object -Unique) -join
 $null = $md.Add(''); $null = $md.Add("The full list has $($rows.Count) positions. $nScored lie on scored ground and are ranked; the other $($rows.Count - $nScored) cannot be scored (outside the grid, at sea, or standing for a whole region) and are listed without a rank, with the reason. The twenty above lie in $zonesOfTop. The best of them holds $($shown[0].score_share_pct)% of the score and is ranked first in $firstIn of the $NR runs counted ($($vars.Count) settings of the stress test for each of the two runs). $(if ($always) { "$always of the twenty stay" } else { 'None of the twenty stays' }) in the top 20 in every run; $mostly stay there in at least nine runs in ten. Ranks are those of the full list: a number is skipped where several entries share one position. The ranking is among the listed positions only. $(if ($bestListed -eq $NR) { "In every one of the $NR runs the best-scoring kilometre of the whole grid is one of them or overlaps one." } else { "In $bestListed of the $NR runs the best-scoring kilometre of the whole grid is one of them or overlaps one; in the other $($NR - $bestListed) it is ground that is not on the list." })")
 $readme = "$root\README.md"; $rt = [IO.File]::ReadAllText($readme); $a = $rt.IndexOf('<!-- top20:start -->'); $b = $rt.IndexOf('<!-- top20:end -->')
 if ($a -ge 0 -and $b -gt $a) { $nl = if ($rt.Contains("`r`n")) { "`r`n" } else { "`n" }; $rt = $rt.Substring(0, $a) + '<!-- top20:start -->' + $nl + ($md -join $nl) + $nl + $rt.Substring($b); [IO.File]::WriteAllText($readme, $rt, (New-Object Text.UTF8Encoding $false)); 'README.md: the top 20 table rewritten' } else { 'README.md: no top20 markers, table not written' }
+# --- two more README blocks, asked for by the user on 2026-12-28: the distance from the ships to the ten best sites, and
+# the search record of those sites. Like the table above they are written between markers, so that they cannot go stale.
+function Set-Block([string]$text, [string]$name, $lines) {
+    $a = $text.IndexOf("<!-- ${name}:start -->"); $b = $text.IndexOf("<!-- ${name}:end -->"); if ($a -lt 0 -or $b -le $a) { return $null }
+    $nl = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $text.Substring(0, $a) + "<!-- ${name}:start -->" + $nl + (@($lines) -join $nl) + $nl + $text.Substring($b)
+}
+function Get-DegMin([double]$v, [string]$pos, [string]$neg) { $a = [Math]::Abs($v); $d = [Math]::Floor($a + 1e-9); $m = [Math]::Round(($a - $d) * 60); if ($m -ge 60) { $d++; $m = 0 }; "$d$([char]0x00B0)$($m.ToString('00'))$([char]0x2032)$(if ($v -ge 0) { $pos } else { $neg })" }
+function Get-KmBetween([double]$la1, [double]$lo1, [double]$la2, [double]$lo2) { $q = [Math]::PI / 180; $h = [Math]::Pow([Math]::Sin(($la2 - $la1) * $q / 2), 2) + [Math]::Cos($la1 * $q) * [Math]::Cos($la2 * $q) * [Math]::Pow([Math]::Sin(($lo2 - $lo1) * $q / 2), 2); 2 * 6371.0 * [Math]::Asin([Math]::Sqrt($h)) }
+function Join-And($items) { $x = @($items); if ($x.Count -eq 0) { return '' }; if ($x.Count -eq 1) { return [string]$x[0] }; (($x | Select-Object -First ($x.Count - 1)) -join ', ') + ' and ' + $x[-1] }
+function Get-Span($values, $f) { $m = $values | Measure-Object -Minimum -Maximum; if ((Fmt $m.Minimum $f) -eq (Fmt $m.Maximum $f)) { Fmt $m.Minimum $f } else { "$(Fmt $m.Minimum $f) to $(Fmt $m.Maximum $f)" } }
+$rankList = { param($set) $u = @($set | ForEach-Object { [int]$_.rank } | Sort-Object -Unique); $(if ($u.Count -gt 1) { 'ranks ' } else { 'rank ' }) + (Join-And $u) }
+
+# the distance from the ships
+$cfgB = $cfgText | ConvertFrom-Json; $shipLat = [double]$cfgB.ships.lat; $shift = [double]$cfgB.ships.shift_east_minutes; $shipLon = [double]$cfgB.ships.lon + $shift / 60.0; $efold = [double]$cfgB.distance.efold_km
+$kn = -1; for ($k = 0; $k -lt $n; $k++) { if ($g.Land[$k] -gt 0 -and ($kn -lt 0 -or $sA.km[$k] -lt $sA.km[$kn])) { $kn = $k } }; $nearKm = [double]$sA.km[$kn]; $nearName = Get-Name $g.Lat[$kn] $g.Lon[$kn]
+$ixOf = @{}; for ($i = 0; $i -lt $scored.Count; $i++) { $ixOf[$scored[$i].id] = $i }; $offKey = 'A|no_distance'; $hasOff = $ranks.Contains($offKey)
+$e114 = $evi['E0114']; $e118 = $evi['E0118']; if (-not $e114 -or -not $e118) { throw 'evidence rows E0114 and E0118 (the two entries of the Victory Point Note) are needed for the README' }
+$d10 = @(foreach ($r in $top10) { [pscustomobject]@{ r = $r; km = (Get-KmBetween $shipLat $shipLon ([double]::Parse($r.latitude, $inv)) ([double]::Parse($r.longitude, $inv))); f = [double]::Parse($r.distance, $inv); off = $(if ($hasOff) { [int]$ranks[$offKey][$ixOf[$r.site_id]] } else { 0 }); inBlock = ($blockIds -contains [string]$r.zone) } })
+$dm = New-Object Collections.ArrayList
+$null = $dm.Add("The distance factor measures from the ships' position as the Victory Point Note prints it in its entry of 28 May 1847: $(Get-DegMin $shipLat 'N' 'S') $(Get-DegMin ([double]$cfgB.ships.lon) 'E' 'W') ($($e114.source), $($e114.page); evidence row E0114)$(if ($shift -eq 0) { ', used as printed' } else { ", moved $shift minutes of longitude east for the scoring" }). That is two weeks before Franklin died on 11 June 1847 (the Note's entry of 1848: $($e118.source), $($e118.page); E0118); how far the ice carried the ships in between is not known. The entry of 1847 wrongly puts the winter of 1846-47 at Beechey Island; that winter was 1845-46.")
+$null = $dm.Add(''); $null = $dm.Add("The factor is exp(-(d - $(Fmt $nearKm '0.0')) / $efold): d is the distance in kilometres from the ships to a 500 m cell, and $(Fmt $nearKm '0.0') km is the distance to the nearest land of the grid ($nearName). The nearest ground scores 1.00 and ground $efold km farther scores $(Fmt ([Math]::Exp(-1)) '0.00'). The fall-off of $efold km is a judgement: no source fixes it.")
+$null = $dm.Add(''); $null = $dm.Add("| Rank | Site | Lat, Long | Distance from the ships | Distance factor | $(if ($hasOff) { 'Rank with the factor switched off | ' })Zone |"); $null = $dm.Add("|---|---|---|---|---|$(if ($hasOff) { '---|' })---|")
+foreach ($x in $d10) { $null = $dm.Add("| $($x.r.rank) | $($x.r.name) | $($x.r.latitude), $($x.r.longitude) | $(Fmt $x.km '0.0') km | $(Fmt $x.f '0.00') | $(if ($hasOff) { "$($x.off) | " })$($x.r.zone) |") }
+$dupRank = @($top10 | Group-Object rank | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name })
+$null = $dm.Add(''); $null = $dm.Add("The distance is the great-circle distance from the ships' position to the site's own coordinates, on the sphere the scoring uses (radius 6,371 km); on the WGS84 ellipsoid it comes out about 0.4% longer. The factor is the average over the ground within $(Fmt $RadiusKm '0.#') km of the site, weighted by score.$(if ($dupRank.Count) { " Entries with the same coordinates share a rank (rank $(Join-And $dupRank))." })")
+$din = @($d10 | Where-Object inBlock); $dout = @($d10 | Where-Object { -not $_.inBlock })
+if ($din.Count) {
+    $t = "**What the table shows.** $($din.Count) of the $($d10.Count) entries are in the northern block ($(Join-And @($din | ForEach-Object { $_.r.zone } | Sort-Object -Unique))). They lie $(Get-Span @($din | ForEach-Object { $_.km }) '0.0') km from the ships, at most $(Fmt ((@($din | ForEach-Object { $_.km }) | Measure-Object -Maximum).Maximum - $nearKm) '0.0') km beyond the nearest land, and keep $(Get-Span @($din | ForEach-Object { $_.f }) '0.00') of the factor."
+    if ($dout.Count) { $t += " The other $($dout.Count), in $(Join-And @($dout | ForEach-Object { $_.r.zone } | Sort-Object -Unique)), lie $(Get-Span @($dout | ForEach-Object { $_.km }) '0.0') km away and keep $(Get-Span @($dout | ForEach-Object { $_.f }) '0.00')." }
+    $null = $dm.Add(''); $null = $dm.Add($t)
+}
+if ($hasOff) {
+    $i1 = -1; for ($i = 0; $i -lt $scored.Count; $i++) { if ([int]$ranks[$offKey][$i] -eq 1) { $i1 = $i; break } }; $bestOff = $rows | Where-Object { $_.site_id -eq $scored[$i1].id } | Select-Object -First 1
+    $stayIn = @($din | Where-Object { $_.off -le 10 }).Count; $stayOut = @($dout | Where-Object { $_.off -le 10 }).Count
+    $t = "**How much rests on it.** With the factor switched off (the run ``no_distance`` of the stress test), $stayIn of the $($din.Count) block entries stay in the top 10$(if ($dout.Count) { " and $stayOut of the other $($dout.Count)" }), and first place goes to $($bestOff.name -replace '^Ground', 'the ground') ($($bestOff.zone))."
+    if ($blockIds -notcontains [string]$bestOff.zone) { $t += ' Among single sites, the first place of the north rests on this factor: it is the nearest land to the ships.' }
+    $null = $dm.Add(''); $null = $dm.Add($t + ' The rank of every site in that run and the others is in [`results/site_ranks_by_variation.csv`](results/site_ranks_by_variation.csv).')
+}
+
+# the search record
+$znName = @{}; foreach ($z in $zn) { $znName[$z.zone] = $z.name }; $ptZ = @($zn | Where-Object shape -eq 'point'); $lnW = @($zn | Where-Object shape -eq 'line' | ForEach-Object { $_.half_width_km } | Sort-Object -Unique)
+$nSearch = @($revAll | Where-Object { [int]$_.weight_against_grave -ge 1 }).Count; $recOf = @{}; $leftOf = @{}; foreach ($r in $top10) { $recOf[$r.site_id] = @($sr | Where-Object { $_.site_id -eq $r.site_id -and $_.counted_as_a_search_of_the_ground -eq 'yes' }); $leftOf[$r.site_id] = @($sr | Where-Object { $_.site_id -eq $r.site_id -and $_.counted_as_a_search_of_the_ground -ne 'yes' }) }
+$sm = New-Object Collections.ArrayList
+$null = $sm.Add("This is taken from the project's table of searches, [``docs/searched_areas_public.csv``](docs/searched_areas_public.csv): $($revAll.Count) records, of which $nSearch count as a search of ground. The rest repeat another record, report a plan, a remark, a flight or a visit, or were given no weight for another stated reason.")
+$null = $sm.Add(''); $null = $sm.Add("**How far the table can answer this.** It ties each record to a search zone, not to a track: $(if ($ptZ.Count) { "a circle of $(@($ptZ | ForEach-Object { $_.half_width_km } | Sort-Object -Unique) -join ' or ') km ($(@($ptZ | ForEach-Object { $_.name }) -join '; ')), or " })a band $($lnW -join ' or ') km either side of a stretch of shore, drawn as an estimate from the place names in the source. So it cannot say that a party came within $(Fmt $RadiusKm '0.#') km of a point. What is listed for a site is every record whose zone covers ground within $(Fmt $RadiusKm '0.#') km of it. Sites in the same zone therefore share one record, and a search of a zone is not a search of every kilometre in it.")
+$null = $sm.Add(''); $null = $sm.Add("""Clear of snow"" is what the source says of the ground at the time: yes, partly (part snow, or thawing), no (snow-covered) or not stated. It is never guessed.")
+$null = $sm.Add(''); $null = $sm.Add('| Rank | Site | Records | Clear of snow | Partly | Under snow | Not stated | Searched on clear ground by | Of those, covering the position itself |'); $null = $sm.Add('|---|---|---|---|---|---|---|---|---|')
+$noClear = @(); $oneExp = @{}; $atNotes = @()
+foreach ($r in $top10) {
+    $x = $recOf[$r.site_id]; $yes = @($x | Where-Object snow_free -eq 'yes'); $yesAt = @($yes | Where-Object footprint_covers -eq 'the position itself'); $ex = @($yes | Group-Object expedition | Sort-Object { [regex]::Match($_.Name, '\d{4}').Value }, Name)
+    if ($yes.Count -eq 0) { $noClear += $r } elseif ($ex.Count -eq 1) { if (-not $oneExp.ContainsKey($ex[0].Name)) { $oneExp[$ex[0].Name] = @() }; $oneExp[$ex[0].Name] += $r }
+    if ($yes.Count -and $ex.Count -gt 1) { $exAt = @($yesAt | Group-Object expedition); if ($exAt.Count -eq 0) { $atNotes += "For rank $($r.rank) none of them covers the position itself: they reach only within $(Fmt $RadiusKm '0.#') km of it." } elseif ($exAt.Count -eq 1) { $atNotes += "For rank $($r.rank) the $($yesAt.Count) that cover the position itself are of one expedition, $($exAt[0].Name); the others reach only within $(Fmt $RadiusKm '0.#') km of it." } }
+    $by = if ($yes.Count) { (@($ex | ForEach-Object { "$($_.Name) ($($_.Count) record$(if ($_.Count -ne 1) { 's' }))" }) -join '; ') } else { '**none: no snow-free search on record**' }
+    $null = $sm.Add("| $($r.rank) | $($r.name) | $($x.Count) | $($yes.Count) | $(@($x | Where-Object snow_free -eq 'partly').Count) | $(@($x | Where-Object snow_free -eq 'no').Count) | $(@($x | Where-Object snow_free -eq 'not stated').Count) | $by | $(if ($yes.Count) { "$($yesAt.Count) of $($yes.Count)" } else { '-' }) |")
+}
+$t = if ($noClear.Count) { "**Flag: no search on snow-free ground is on record for $($noClear.Count) of the $($top10.Count): $(& $rankList $noClear).**" } else { "**Flag: none of the $($top10.Count) is without a search on snow-free ground on record.**" }
+foreach ($nm in @($oneExp.Keys | Sort-Object)) { $t += " For $($oneExp[$nm].Count) of them ($(& $rankList $oneExp[$nm])) every such record is of one expedition, $nm." }
+$null = $sm.Add(''); $null = $sm.Add($t + $(if ($atNotes.Count) { ' ' + ($atNotes -join ' ') }) + ' Read the flag with the limit stated above: it is about the zone a site lies in, not about the kilometre round it.')
+# the records themselves, once for each group of sites that share them
+$sets = [ordered]@{}; foreach ($r in $top10) { $sig = (@($recOf[$r.site_id] | ForEach-Object { $_.search_row } | Sort-Object) -join ','); if (-not $sets.Contains($sig)) { $sets[$sig] = New-Object Collections.ArrayList }; $null = $sets[$sig].Add($r) }
+$snowOrder = @{ 'yes' = 0; 'partly' = 1; 'no' = 2; 'not stated' = 3; 'seen from the air' = 4; 'not applicable' = 5 }
+foreach ($sig in $sets.Keys) {
+    $members = @($sets[$sig]); $x = $recOf[$members[0].site_id]; if ($x.Count -eq 0) { $null = $sm.Add(''); $null = $sm.Add("**$((& $rankList $members) -replace '^r', 'R'): no record of the table reaches within $(Fmt $RadiusKm '0.#') km.**"); continue }
+    $zs = @($members | ForEach-Object { $recOf[$_.site_id] } | ForEach-Object { $_.zone_reaching_the_site -split ' ' } | Where-Object { $_ } | Sort-Object -Unique)
+    $null = $sm.Add(''); $null = $sm.Add("**$((& $rankList $members) -replace '^r', 'R')** ($($members.Count) $(if ($members.Count -eq 1) { 'entry' } else { 'entries' }), $($x.Count) records; search zones: $(@($zs | ForEach-Object { "$_ $($znName[$_])" }) -join '; '))"); $null = $sm.Add('')
+    $null = $sm.Add('| Who | When | Ground clear of snow? | Method | Records | Sources |'); $null = $sm.Add('|---|---|---|---|---|---|')
+    foreach ($grp in @($x | Group-Object expedition, snow_free | Sort-Object { [regex]::Match(($_.Group[0].year_searched), '\d{4}').Value }, { $_.Group[0].expedition }, { $snowOrder[$_.Group[0].snow_free] })) {
+        $q = $grp.Group; $kinds = @($q | Group-Object kind | Sort-Object { -$_.Count }, Name | ForEach-Object { "$($_.Name) ($($_.Count))" }) -join ', '
+        $null = $sm.Add("| $($q[0].expedition) | $(@($q | ForEach-Object { $_.year_searched } | Sort-Object -Unique) -join '; ') | $($q[0].snow_free) | $kinds | $(@($q | ForEach-Object { $_.search_row }) -join ', ') | $(@($q | ForEach-Object { $_.source } | Sort-Object -Unique) -join '; ') |")
+    }
+    $left = @($members | ForEach-Object { $leftOf[$_.site_id] } | Sort-Object search_row -Unique)
+    if ($left.Count) { $null = $sm.Add(''); $null = $sm.Add("Not counted above, because the project's review gives them no weight as a search of this ground: " + (@($left | Group-Object kind | Sort-Object Name | ForEach-Object { "$($_.Name) ($(@($_.Group | ForEach-Object { "$($_.search_row), $($_.expedition)" }) -join '; '))" }) -join '; ') + '. They are in the file named below.') }
+}
+$null = $sm.Add(''); $null = $sm.Add("Every record above, with who went, the method and the conditions in full, the zone, and its source and page, is in [``results/top10_site_searches.csv``](results/top10_site_searches.csv) ($($sr.Count) lines: one for each site and record, the records not counted among them).")
+$rt = [IO.File]::ReadAllText($readme); $done = @()
+foreach ($blk in @(@('distance10', $dm), @('searches10', $sm))) { $new = Set-Block $rt $blk[0] $blk[1]; if ($null -ne $new) { $rt = $new; $done += $blk[0] } }
+if ($done.Count) { [IO.File]::WriteAllText($readme, $rt, (New-Object Text.UTF8Encoding $false)); "README.md: blocks rewritten: $($done -join ', ')" } else { 'README.md: no distance10 or searches10 markers, blocks not written' }
+"results\top10_site_searches.csv: $($sr.Count) lines for $($top10.Count) entries"
 if ($notListed.Count) { "runs whose best kilometre is not on the list: " + ($notListed -join '; ') }
 "results\ranked_sites.csv: $($rows.Count) rows, $(@($rows | Where-Object status -eq 'scored').Count) ranked; $NR runs counted; $([int]$sw.Elapsed.TotalSeconds) s"
