@@ -1,0 +1,223 @@
+{
+  "about": "Every weight used by scripts/build_scores.ps1 to score north-west King William Island for a LAND burial of Sir John Franklin. Change a number here and run the script again. Each block says what the number does and where it comes from. 'Judgement' means no source fixes it. The result is a relative score under these weights, not a probability.",
+
+  "grid": {
+    "cell_m": 500,
+    "basis": "The terrain raster of progress.md section 10f (Cape Felix to Erebus Bay, 117 by 32 km, EPSG:3413) in cells of 500 m. Positions of the testimony are uncertain by kilometres, so finer cells would be false precision. Must be a multiple of 50."
+  },
+
+  "ships": {
+    "lat": 70.08333,
+    "lon": -98.38333,
+    "source": "Victory Point Note, first entry, dated 28 May 1847: 'wintered in the ice in lat. 70 deg 05 min N.; long. 98 deg 23 min W.' McClintock 1859, ch. XV; text L7136 (E0114). The same entry wrongly says the winter of 1846-47 was spent at Beechey Island (CLAUDE.md rule 2).",
+    "shift_east_minutes": 0,
+    "basis": "The user's instruction: use the May 1847 position, two weeks before the death on 11 June 1847. Copied from the source, not corrected; kept so on 2026-12-23 (stress_test.md section 10, call 1). Old longitudes on the west coast run about 20 minutes too far west: the Note's own landing place of 1848 is printed 23 minutes west of the modern position of Crozier's Landing (E0118, McClintock 1859, ch. XV; text L7200, against gazetteer RECCAIRN, Stenton 2020, p. 2, fig. 1), and the 1859 positions of the boat in Erebus Bay 19 to 23 minutes west (gazetteer NGLJ3). But Hobson's longitude for the cairn at the Cape Felix camp, 98 deg 00 min W, is within a minute of the modern one (Hobson 1859, p. 515; text L44, against gazetteer CFCAMP, Stenton 2020, p. 2, fig. 1), and the landing place was taken for the site of Ross's pillar (McClintock 1859, ch. XV; text L7222), so its figure may be Ross's and not a new observation: the sources held do not say. How far out the ships' own figure is, if at all, is therefore not known. The side run 'ships_20min_east' sets shift_east_minutes to 20 to show the largest correction."
+  },
+
+  "combine": {
+    "rule": "score = terrain^w * distance^w * testimony^w * visibility^w * searches^w, then scaled so all cells sum to 1",
+    "weights": { "terrain": 1.0, "distance": 1.0, "testimony": 1.0, "visibility": 1.0, "searches": 1.0 },
+    "basis": "Judgement: all five count equally. 0 switches a factor off; 2 doubles its pull; a negative weight on visibility turns it round (hidden ground favoured)."
+  },
+
+  "terrain": {
+    "vault_ground": 1.0,
+    "other_land": 0.2,
+    "low_land": 0.05,
+    "steep_land": 0.02,
+    "basis": "Factor = share of the cell that is vault ground, plus the other kinds of land at these fractions. Vault ground is as defined in progress.md section 10f (crest, high ground or ground between beach crests; slope 5 degrees or less; at least 2 m above the 1847 shore). other_land = land 2 m or more above the 1847 shore that failed that test; low_land = less than 2 m above the 1847 shore (storm and ice-push reach); steep_land = over 10 degrees. Land under water in 1847 counts 0. The fractions are judgements: the classes are shape only, so ground that failed the test is made unlikely, not impossible."
+  },
+
+  "distance": {
+    "efold_km": 40,
+    "floor": 0.01,
+    "basis": "Factor = exp(-(d - d_nearest) / efold_km), d = distance from the ships to the cell, d_nearest = distance to the nearest land in the grid. Judgement. The reasoning: a party hauling a coffin over the ice goes to the nearest fit ground unless it has a reason not to. The one sourced sign that men from the ships used the nearest land is the camp near Cape Felix (E0184, Hobson 1859, p. 514; text L37; that it dates from before the desertion is presumed, E1147, Stenton 2020, p. 8; text L112, an inference), which is why the camp is cited here and no longer counted as testimony. The record Gore's party left near Victory Point is dated 28 May 1847, four days after the party left the ships on Monday 24 May (E0114, E0115, McClintock 1859, ch. XV; text L7136, L7139), so the whole coast to Victory Point was within a few days' reach (the Note does not say on which day the party got there). efold_km was 20 until 2026-12-23 and is now 40 (stress_test.md section 10, call 2): the factor has no source, it carried most of the spread of the score, and at 20 km it made Victory Point a third as likely as Cape Felix on nearness alone, though both were within a few days of the ships. At 40 km, ground 20 km farther than the nearest is 0.61 as likely, and Victory Point (47 km against 25) 0.58. The side run 'distance_20km' gives the old setting."
+  },
+
+  "testimony": {
+    "class_weights": { "firsthand": 1.0, "secondhand": 0.5, "unclear": 0.25, "inference": 0.0 },
+    "class_basis": "CLAUDE.md rule 3 and the evidence.csv protocol. Firsthand = the informant saw it. Secondhand = repeating others. Unclear = the source does not say. Inference rows are never weighed as evidence of what was seen (CLAUDE.md), so their weight is 0; the side run 'inference_counted' sets it to 0.25 to show what that would change.",
+    "floor": 0.05,
+    "floor_basis": "Factor = floor + (1 - floor) * fit / best fit in the run. Judgement: ground no account points to is a twentieth as likely, area for area, as the best-attested ground. It was a quarter until 2026-12-23 (stress_test.md section 10, call 5). The floor can be read as a mixture of two cases: 'the accounts between them point at the right ground' and 'they tell nothing, so any land is as likely as any other'. On that reading a quarter gave the accounts about 6% of the weight in run A, which is not 'weighted heavily' (CLAUDE.md rule 3); a twentieth gives them about 27% in run A and about 44% in run B (figures of the build of 2026-12-23; gis/scoring/testimony_weight.csv). It is not set lower because no account names Franklin's grave: the one account of a burial from the ships is secondhand and was sixty years in the telling (E0850, Burwash 1931, p. 115; text L1214), and the one structure seen at first hand had no body in it (E0934, E0935, Taichman 2023, p. 3 and p. 7; text L45, L75). Side runs 'floor_025' and 'floor_002' give the old setting and a fiftieth.",
+    "kernel": "Each account is spread over its places: full strength on the point or line named, falling off with distance as a bell curve of width sigma_km. Where the account itself says the thing was near the shore, shore_km keeps it there (a bell curve on distance from the 1847 shore). Each place is then scaled so that it sums to 1 over the land of the grid, so a vague account supports each cell less than a sharp one. A place outside the grid gives nothing. Places are gazetteer ids (first candidate position) or names in gis/anchor_points.csv; no coordinates are set here.",
+    "relevance_basis": "relevance (0 to 1) = how directly the account bears on the burial of a man from the ships. Judgement, stated for each account.",
+    "accounts": [
+      {
+        "id": "SUP",
+        "name": "Su-pung-er's stone-covered place with a wooden pillar, near a large fallen tent",
+        "class": "firsthand",
+        "relevance": 0.7,
+        "relevance_basis": "He and his uncle saw it themselves (about 1862). A walled hole longer than a man, human bones near by (E0934, E0935); but no body is reported in it, and Hall read it as a records vault (E0933). So less than 1.",
+        "evidence": "E0925, E0927, E0934 (Taichman 2023, p. 3; text L38, L39, L45); E0935 (Taichman 2023, p. 7; text L75); E1132 (Stenton 2020, p. 5; text L89); E0936 (Taichman 2023, p. 3; text L46); E0937 (Taichman 2023, p. 4; text L53); E0366 (Nourse 1879, p. 417 (inferred); text L4628)",
+        "chain": "Su-pung-er -> Hall's interpreters (Too-koo-li-too) -> Hall's journal, 4 May and 4 June 1866 -> printed by Taichman 2023 and Stenton 2020",
+        "places_by_run": {
+          "A": [
+            { "anchors": [ "CFELIX" ], "sigma_km": 5, "shore_km": 1.0, "share": 0.25, "basis": "'near the North extreme of King William's Land', the only place words in the 4 May entry (E0925). Which side of Cape Felix is not stated; the grid reaches about as far east as Cape Sidney. shore_km: the tent was 'near the sea ice' and the stones a little way inland from it (E0925, E0926)." },
+            { "anchors": [ "VICTORY", "BACKB" ], "sigma_km": 4, "shore_km": 1.0, "share": 0.75, "basis": "The tent 'close by the coast above Back's Bay, not far from Victory Point', marked by him on Hall's chart (E1132); 'near Victory point' in the 1871 catalogue (E0937); Hall's 'vault a little way inland or eastward of Cape Victory' (E0366). No source says this tent and the tent by the stones are one." }
+          ],
+          "B": [
+            { "anchors": [ "LEV", "PAYER", "NGLJ2", "LITTLE" ], "sigma_km": 4, "shore_km": 1.0, "share": 1.0, "basis": "ASSUMED at the user's request: 'he meant Erebus Bay'. No row in evidence.csv places his structure there. The line follows the bay shore from Le Vesconte Point by Payer Point and the boat places to Little Point." }
+          ]
+        },
+        "share_basis": "Run A: a quarter to the north extreme, three quarters to Victory Point and Back Bay (half to each until 2026-12-23; stress_test.md section 10, call 4). Judgement. 'Near the North extreme' are the only place words of 4 May and on a chart of the whole island they fit either reading (E0925). The place above Back's Bay is the only one he fixed himself, on the chart Hall put before him on 4 June, the day he also described the walled hole (E1132; E0934). Hall's own later words and the catalogue entry point the same way, at second hand (E0366, E0937). Not all to Victory Point, because no source says the tent he marked and the tent by the stones are one. Hall's journal for 4 June 1866 may settle it. Side runs 'supunger_half_and_half' and 'supunger_all_victory' give the old setting and the other extreme."
+      },
+      {
+        "id": "BAYNE",
+        "name": "Bayne story: one man who died on the ships was brought ashore and buried in an opening in the rock, covered with something that became 'all same stone'",
+        "class": "secondhand",
+        "relevance": 1.0,
+        "relevance_basis": "The only account of a body brought ashore from the ships. Secondhand at its source: the informant was away sealing and was told by others (E0850, E0907). First written down in 1928, sixty years after Bayne heard it.",
+        "evidence": "E0850, E0851 (Burwash 1931, p. 115; text L1214); E0852 (Burwash 1931, p. 115; text L1215); E0844 (Burwash 1931, p. 112; text L1184); E0846 (Burwash 1931, p. 114; text L1207)",
+        "chain": "the older Boothia man -> Bayne and Coleman, 1868 -> Jamme's report, 1928 -> Burwash 1931 and Taichman 2024",
+        "places": [
+          { "anchors": [ "CFELIX", "WALLB", "CML", "VICTORY" ], "sigma_km": 4, "shore_km": 1.0, "share": 0.7, "basis": "'the north end of the island', where the informant says he was (E0851). Read as the coast from Cape Felix to Victory Point, as the row's own estimate does. shore_km: Bayne reckoned the camp a quarter of a mile back from the beach, the graves on the ridge by it (E0852)." },
+          { "anchors": [ "VICTORY" ], "sigma_km": 4, "shore_km": 1.0, "share": 0.3, "basis": "'the Victory Point area': Burwash's placing (E0844) and the label on Jamme's sketch, his copy from memory of Bayne's lost map (E0846). That sketch misses fixed points by 19 km on average (progress.md section 10d)." }
+        ],
+        "share_basis": "Judgement: the informant's own words get most of the weight, the later placing the rest."
+      },
+      {
+        "id": "CFCAMP",
+        "name": "The Cape Felix camp (NlLf-7): three tents, a large cairn, officers' gear",
+        "class": "firsthand",
+        "relevance": 0,
+        "relevance_basis": "Seen by Hobson in 1859 and by Schwatka's party in 1879. It shows men lived ashore there; that they did so near June 1847 is only presumed (E1147, an inference by Stenton and Park). No grave was seen, and it is the one place searched for this grave on bare ground (E0594, Gilder 1881, ch. IX; text L3080). Set to 0 on 2026-12-23 (was 0.3; stress_test.md section 10, call 3): it is a camp, not an account of a burial, and it stands on the nearest land to the ships, which the distance factor already rewards. It is now cited as the ground for that factor. Kept in this list so that the side run 'camp_counted' can give the old setting.",
+        "evidence": "E0184, E0188 (Hobson 1859, p. 514; text L37, L39); E0590 (Gilder 1881, ch. VIII; text L3018); E1147 (Stenton 2020, p. 8; text L112)",
+        "chain": "searchers' own observations",
+        "places": [ { "anchors": [ "CFCAMP" ], "sigma_km": 3, "shore_km": 1.5, "share": 1.0, "basis": "The camp's first gazetteer position (high confidence). Judgement: a burial tied to the camp would be within a short walk of it." } ]
+      },
+      {
+        "id": "VPMON",
+        "name": "In-nook-poo-zhee-jook: a monument at Point Victory 'erected by white men and found by the Innuits'",
+        "class": "secondhand",
+        "relevance": 0.15,
+        "relevance_basis": "A monument, not a burial, and it may be the record cairn Hobson opened in 1859. Kept so that it is seen to have been considered. Very low.",
+        "evidence": "E0441 (Nourse 1879, p. 609; text L22478)",
+        "chain": "unnamed Inuit -> In-nook-poo-zhee-jook -> interpreter Ar-mou -> Hall, 5 July 1869 -> Nourse 1879",
+        "places": [ { "anchors": [ "VICTORY" ], "sigma_km": 3, "share": 1.0, "basis": "'Point Victory': Hall's equation." } ]
+      },
+      {
+        "id": "SUPMON",
+        "name": "See-pung-er's stone monument with a tin cup of paper, between Port Parry and Cape Sabine",
+        "class": "firsthand",
+        "relevance": 0.3,
+        "relevance_basis": "A different structure from SUP (progress.md section 7), with one unburied skeleton near it (E0292). Nothing ties it to a burial. It lies on the north-east coast, OUTSIDE the grid, so it adds nothing to any cell; it is listed so the gap is on record.",
+        "evidence": "E0291, E0292, E0294 (Nourse 1879, p. 276; text L3276)",
+        "chain": "See-pung-er -> Hall's interpreters -> Hall 1866 -> Nourse's paraphrase, 1879",
+        "outside_grid": true,
+        "places": [ { "anchors": [ "PARRY", "Cape Sabine" ], "sigma_km": 6, "share": 1.0, "basis": "'somewhere between Port Parry and Cape Sabine' (E0294)." } ]
+      },
+      {
+        "id": "KLUT",
+        "name": "Klutschak's reasoning: if the dead were brought ashore, their burial place must lie between Cape Felix and Irving Bay",
+        "class": "inference",
+        "relevance": 1.0,
+        "relevance_basis": "An argument made on the ground in 1879, not a sighting.",
+        "evidence": "E0700 (Klutschak 1881, p. 101; text L791)",
+        "chain": "Klutschak's own reasoning",
+        "places": [ { "anchors": [ "CFELIX", "WALLB", "CML", "VICTORY", "IRVING" ], "sigma_km": 3, "shore_km": 2.0, "share": 1.0, "basis": "'Kuestenstrecke zwischen Cap Felix und Irving Bai'." } ]
+      },
+      {
+        "id": "TAICH",
+        "name": "Taichman's reading: a camp and burials at or near Victory Point, at Cape Felix, or at another prominent point of the west coast",
+        "class": "inference",
+        "relevance": 0.5,
+        "relevance_basis": "A modern author's analysis of the Jamme Report; he does not choose a place.",
+        "evidence": "E0875 (Taichman 2024, sec. Discussion; text L75)",
+        "chain": "Taichman's own analysis, 2024",
+        "places": [
+          { "anchors": [ "VICTORY" ], "sigma_km": 4, "share": 0.5, "basis": "named" },
+          { "anchors": [ "CFELIX" ], "sigma_km": 4, "share": 0.5, "basis": "named" }
+        ]
+      }
+    ]
+  },
+
+  "visibility": {
+    "eye_height_m": 2.0,
+    "target_height_m": 1.5,
+    "range_km": 10,
+    "refraction": 0.13,
+    "floor": 0.3,
+    "basis": "Factor = floor + (1 - floor) * share of the sea ice within range_km from which the highest spot in the cell can be seen. Lines of sight are traced over the DEM in 50 m steps with the earth's curve and standard refraction; the eye is a man standing on the ice, the target the top of a vault, cairn or post. ASSUMPTION about intent, kept as set on 2026-12-23 (stress_test.md section 10, call 7): the builders chose ground that could be seen from the ice. No source says so. What the accounts do say is that the structures were close to the shore, on raised ground and marked by something upright: a tent near the sea ice and the stones a little way inland of it, with a post about 6 feet high when whole (E0925, E1162, Taichman 2023, p. 3; text L38, L39, which is where 1.5 to 2 m comes from); a burial on a hill, by a camp reckoned a quarter of a mile from the beach at the foot of a ridge (E0850, E0852, Burwash 1931, p. 115; text L1214, L1215). The factor generalises from those to ground that no account names. The floor is high for that reason. Only ice inside the terrain raster is sampled."
+  },
+
+  "searches": {
+    "detect": { "1": 0.05, "2": 0.33, "3": 0.33 },
+    "inland_efold_km": 2.0,
+    "hidden_share": 0.33,
+    "hidden_basis": "Chance that the grave shows nothing a walker would notice, so that no number of walk-over searches could find it. Judgement, about one in three. Grounds: the stones lay flat on sandy ground (E0927, Taichman 2023, p. 3; text L39) and Su-pung-er took the post down (E0882, Taichman 2024, sec. Discussion; text L89); at Kungearkbeearu the archaeologists could see no purposeful arrangement of stones where a grave was reported (E1035, Stenton 2024, p. 418; text L63, their assessment); at Victory Point ice-pushed mounds 'might almost have been the work of man' (E0830, Burwash 1931, p. 92; text L951). Without this, five searches at Victory Point would multiply as if each were an independent test, which they are not.",
+    "basis": "Factor = hidden_share + (1 - hidden_share) * product over expeditions of (1 - detect * cover) = chance that a vault on this ground is still unfound. The class of each search (1 weak: under snow, in passing or one spot; 2 moderate: on foot on clear ground, or a modern survey; 3 a known site dug) comes from data/searched_areas_review.csv, the strongest row of each expedition in each zone, so an expedition counts once. cover = 1 at the shore of a zone the expedition worked, falling off inland by inland_efold_km, because nearly all searching was at the shore (progress.md section 5.5); in the interior zone it is 1 throughout. detect for class 2 is the one measured figure there is: Beattie's 1982 survey found one site in southern Erebus Bay and missed two within about 3 km (S287, Stenton 2017, p. 215; text L289), a third. Until 2026-12-23 it stood at 0.25, below that figure for no stated reason (stress_test.md section 10, call 6). It is not set higher for the searches that were looking for this grave, because the one measured figure is itself for a survey that was looking for Franklin sites. Class 1 (0.05) is a judgement. A class 3 row clears its own site only, so for the zone it counts as class 2.",
+    "limits": [
+      { "expedition": "McClintock 1859", "zone": "Z02", "anchors": [ "Wall Bay", "Cape Maria Louisa", "Victory Point" ], "basis": "He left the west coast at Wall Bay and crossed the island (S064, McClintock 1859, ch. XVI; text L7688), so he saw nothing between Wall Bay and Cape Felix." },
+      { "expedition": "Beattie and Savelle 1982", "zone": "Z02", "anchors": [ "Cape Maria Louisa", "Victory Point" ], "basis": "The survey ran 'from Cape Maria Louisa south' (S285, Stenton 2017, p. 208; text L86), so it did not cover Wall Bay to Cape Maria Louisa." },
+      { "expedition": "Dyke and Savelle 2006", "zone": "Z04", "anchors": [ "Cape Jane Franklin", "Collinson Inlet" ], "basis": "Victory Point to the north shore of Collinson Inlet only (S360, Dyke 2009, p. 372; text L20)." },
+      { "expedition": "McClintock 1859", "zone": "Z13", "anchors": [ "Port Parry", "Cape Sabine" ], "basis": "Added by the stress test of 2026-12-23. He met the east coast near the entrance of Port Parry and followed it for Cape Sabine (S016, McClintock 1859, ch. XIII; text L6545), and came back to it about 8 miles south of Cape Sabine (S065, McClintock 1859, ch. XVI; text L7711). He never saw the coast between Cape Sidney and Cape Felix, which the whole-zone band had credited to him." },
+      { "expedition": "Hobson 1859", "zone": "Z13", "anchors": [ "Cape Sidney", "Cape Felix" ], "basis": "Added by the stress test of 2026-12-23. He came in from the ice near Cape Sidney on 30 April and reached Cape Felix the next evening (S071, Hobson 1859, p. 513; text L32), so he saw nothing east or south of Cape Sidney." },
+      { "expedition": "Schwatka 1879", "zone": "Z13", "anchors": [ "Cape Sidney", "Cape Felix" ], "basis": "Added by the stress test of 2026-12-23. One sled trip on the ice from Cape Felix toward Cape Sidney, given up in fog before the cape was reached (S161, Gilder 1881, ch. VIII; text L3046)." }
+    ]
+  },
+
+  "zones": {
+    "radius_km": 3,
+    "count": 5,
+    "also_list": 12,
+    "basis": "A zone is the ground within radius_km of a cell centre. The five with the largest summed score are taken, no two overlapping. Judgement: 3 km is about what one party can walk over in a few days."
+  },
+
+  "report_areas": {
+    "basis": "Decision of the user, 2026-12-23, after the stress test (notes/stress_test.md, section 7, item 8): the result is reported as one northern block with Cape Felix as its core, not as five ranked discs, because the discs were one patch of high score cut up by the size of the disc. An area is a search zone of gis/zones.csv, or the part of one nearest a named stretch of its coast (anchors); the split falls at the headland the two stretches share. Areas with the same group are added together. ranked false = listed apart from the ranking: ground that no account names and that the search record barely touches (passing visits only), which scores on terrain, nearness and the absence of evidence. Nothing here changes a score; it only says how the cells are added up. The limits are named headlands at their database positions, so they are estimates good to about 2 km.",
+    "groups": { "N": "Northern block: the coast from Cape Maria Louisa round Cape Felix to Cape Sidney" },
+    "areas": [
+      { "id": "N1", "group": "N", "ranked": true, "name": "Core: Cape Felix and the camp, within 5 km of the cape", "zone": "Z01", "basis": "Search zone Z01. The Cape Felix camp lies in it (E0184, Hobson 1859, p. 514; text L37)." },
+      { "id": "N2", "group": "N", "ranked": true, "name": "West flank: Cape Felix by Wall Bay to Cape Maria Louisa", "zone": "Z02", "anchors": [ "Cape Felix", "Wall Bay", "Cape Maria Louisa" ], "basis": "The part of zone Z02 north of Cape Maria Louisa, where the 1982 survey began (S285, Stenton 2017, p. 208; text L86). North of that cape the only bare-ground search on record is that of 1879 (S156, Gilder 1881, ch. VIII; text L2988; S165, Gilder 1881, ch. X; text L3333)." },
+      { "id": "N3", "group": "N", "ranked": true, "name": "North flank: Cape Felix to Cape Sidney", "zone": "Z13", "anchors": [ "Cape Felix", "Cape Sidney" ], "basis": "The part of zone Z13 that Hobson and Schwatka's party passed (S071, Hobson 1859, p. 513; text L32; S161, Gilder 1881, ch. VIII; text L3046)." },
+      { "id": "S1", "group": "", "ranked": true, "name": "Cape Maria Louisa to Victory Point", "zone": "Z02", "anchors": [ "Cape Maria Louisa", "Victory Point" ], "basis": "The part of zone Z02 that the 1982 survey also covered (S285, Stenton 2017, p. 208; text L86)." },
+      { "id": "S2", "group": "", "ranked": true, "name": "Victory Point and Crozier's Landing", "zone": "Z03", "basis": "Search zone Z03." },
+      { "id": "S3", "group": "", "ranked": true, "name": "Cape Jane Franklin, Back Bay and Collinson Inlet", "zone": "Z04", "basis": "Search zone Z04." },
+      { "id": "S4", "group": "", "ranked": true, "name": "Franklin Point to Le Vesconte Point", "zone": "Z05", "basis": "Search zone Z05." },
+      { "id": "S5", "group": "", "ranked": true, "name": "Erebus Bay", "zone": "Z06", "basis": "Search zone Z06." },
+      { "id": "U1", "group": "", "ranked": false, "name": "East coast south of Cape Sidney, as far as the grid reaches", "zone": "Z13", "anchors": [ "Cape Sidney", "Port Parry", "Cape Sabine" ], "basis": "No account names it. Beyond Cape Sidney itself the only visit on record inside the grid is Rasmussen's sledge journey of 1923 (S359, Rasmussen 1931, p. 44; text L497). The grid ends part of the way to Port Parry. Listed apart by the same test as the interior; confirmed by the user, 2026-12-23." },
+      { "id": "U2", "group": "", "ranked": false, "name": "Interior: ground outside the coastal zones", "zone": "Z14;Inl", "basis": "Zone Z14 and the ground in no search zone. No account reaches it. One crossing in 1859 and one hill visited in 1879 are all that is on record (S064, McClintock 1859, ch. XVI; text L7688; S168, Gilder 1881, ch. X; text L3378). It also takes in about 3 km2 of land in the north-east corner of the grid that lies outside every coastal zone." }
+    ]
+  },
+
+  "decisions": {
+    "basis": "The judgement calls of notes/stress_test.md section 7, as settled on 2026-12-23. The reporting by block and the listing of the east coast apart were decided by the user. The other eight were decided by Claude on the user's instruction of that day to apply its own recommendation for each without asking; the reasoning is in stress_test.md section 10. Each is a judgement that the sources do not make, and each can be undone by the side run named.",
+    "list": [
+      { "call": "1", "question": "Ships' position: as printed, or 20 minutes east?", "decided_by": "Claude", "was": "as printed", "now": "as printed (no change)", "why": "The grounds for a correction are mixed: the Note's landing place is 23 minutes too far west, but Hobson's longitude at Cape Felix is right to a minute, and the landing figure may be Ross's. A correction of unknown size is not better than the printed figure.", "undo": "ships_20min_east" },
+      { "call": "2", "question": "Distance: keep the 20 km fall-off?", "decided_by": "Claude", "was": "20 km", "now": "40 km", "why": "No source fixes it, it carried most of the spread, and the whole coast to Victory Point was within a few days of the ships.", "undo": "distance_20km" },
+      { "call": "3", "question": "Count the Cape Felix camp as testimony of a burial?", "decided_by": "Claude", "was": "yes, relevance 0.3", "now": "no, relevance 0", "why": "It is a camp, not an account of a burial; it repeats what distance already says; it is the one place searched for this grave on bare ground.", "undo": "camp_counted" },
+      { "call": "4", "question": "Su-pung-er in run A: half at Cape Felix, or more at Victory Point?", "decided_by": "Claude", "was": "half and half", "now": "a quarter at Cape Felix, three quarters at Victory Point and Back Bay", "why": "The place above Back's Bay is the only one he fixed himself, on a chart; 'near the North extreme' fits either.", "undo": "supunger_half_and_half" },
+      { "call": "5", "question": "Testimony floor 0.25?", "decided_by": "Claude", "was": "0.25", "now": "0.05", "why": "At a quarter the accounts carried about 6% of the weight, against CLAUDE.md rule 3. Not lower, because no account names Franklin's grave.", "undo": "floor_025" },
+      { "call": "6", "question": "Search weights: should a clear-ground search count for more, and should S348 and S360 be lowered?", "decided_by": "Claude", "was": "class 2 finds 0.25; S348 and S360 class 2", "now": "class 2 finds 0.33; S348 class 1; S360 class 2", "why": "0.33 is the one measured figure (S287). S348 gives no ground, dates or conditions. S360 has the best-stated method of any search of that ground and was looking for stone features.", "undo": "detect_025 (S348 is in data/searched_areas_review.csv)" },
+      { "call": "7", "question": "Visibility: keep an assumption with no source?", "decided_by": "Claude", "was": "weight 1, floor 0.3", "now": "weight 1, floor 0.3 (no change)", "why": "It generalises from what the accounts say of the structures (near the shore, on raised ground, marked by a post), and no area changes place with it halved, doubled or removed.", "undo": "no_visibility" },
+      { "call": "8", "question": "How to report the result?", "decided_by": "user", "was": "five ranked 3 km discs", "now": "one northern block with Cape Felix as its core; the interior and the east coast south of Cape Sidney listed apart", "why": "The five discs were one patch cut into pieces and rearranged under small changes. The limits of the block, Cape Maria Louisa and Cape Sidney, were chosen by Claude and accepted by the user on 2026-12-24.", "undo": "report_areas" },
+      { "call": "9", "question": "Inference rows: 0 or 0.25?", "decided_by": "Claude", "was": "0", "now": "0 (no change)", "why": "CLAUDE.md: inference rows are never weighed as evidence of what was seen. Counting them changes nothing.", "undo": "inference_counted" }
+    ]
+  },
+
+  "runs": [
+    { "id": "A", "name": "Su-pung-er's place in the north of the island", "file": "run_A_north" },
+    { "id": "B", "name": "Su-pung-er's place in Erebus Bay (assumed)", "file": "run_B_erebus_bay" }
+  ],
+
+  "side_runs": [
+    { "id": "inference_counted", "name": "Inference rows given weight 0.25", "set": { "testimony.class_weights.inference": 0.25 } },
+    { "id": "ships_20min_east", "name": "Ships 20 minutes of longitude farther east", "set": { "ships.shift_east_minutes": 20 } },
+    { "id": "distance_20km", "name": "Distance falls off twice as fast (20 km, the setting before 2026-12-23)", "set": { "distance.efold_km": 20 } },
+    { "id": "no_visibility", "name": "Visibility switched off", "set": { "combine.weights.visibility": 0 } },
+    { "id": "visibility_reversed", "name": "Visibility turned round (hidden ground favoured)", "set": { "combine.weights.visibility": -1 } },
+    { "id": "no_searches", "name": "Searches switched off", "set": { "combine.weights.searches": 0 } },
+    { "id": "no_testimony", "name": "Testimony switched off", "set": { "combine.weights.testimony": 0 } },
+    { "id": "floor_025", "name": "Testimony floor 0.25 (the setting before 2026-12-23)", "set": { "testimony.floor": 0.25 } },
+    { "id": "floor_002", "name": "Testimony floor 0.02 (unattested ground counts a fiftieth)", "set": { "testimony.floor": 0.02 } },
+    { "id": "camp_counted", "name": "Cape Felix camp counted as testimony (relevance 0.3, the setting before 2026-12-23)", "set": { "testimony.accounts.2.relevance": 0.3 } },
+    { "id": "supunger_half_and_half", "name": "Run A only: Su-pung-er half at Cape Felix, half at Victory Point (the setting before 2026-12-23)", "set": { "testimony.accounts.0.places_by_run.A.0.share": 0.5, "testimony.accounts.0.places_by_run.A.1.share": 0.5 } },
+    { "id": "supunger_all_victory", "name": "Run A only: Su-pung-er wholly at Victory Point and Back Bay", "set": { "testimony.accounts.0.places_by_run.A.0.share": 0.0, "testimony.accounts.0.places_by_run.A.1.share": 1.0 } },
+    { "id": "detect_025", "name": "Clear-ground searches find a quarter, not a third (the setting before 2026-12-23)", "set": { "searches.detect.2": 0.25, "searches.detect.3": 0.25 } },
+    { "id": "settings_before", "name": "All five changed settings as they were before 2026-12-23 (search row S348 apart)", "set": { "distance.efold_km": 20, "testimony.floor": 0.25, "testimony.accounts.2.relevance": 0.3, "testimony.accounts.0.places_by_run.A.0.share": 0.5, "testimony.accounts.0.places_by_run.A.1.share": 0.5, "searches.detect.2": 0.25, "searches.detect.3": 0.25 } },
+    { "id": "no_distance", "name": "Distance from the ships switched off", "set": { "combine.weights.distance": 0 } },
+    { "id": "supunger_at_boat_places", "name": "Run B only: Su-pung-er's place at the Erebus Bay boat places, not the whole bay", "set": { "testimony.accounts.0.places_by_run.B.0.anchors": [ "NGLJ2", "NGLJ3" ] } },
+    { "id": "no_hidden_share", "name": "Searches treated as independent tests (hidden share 0)", "set": { "searches.hidden_share": 0 } }
+  ]
+}

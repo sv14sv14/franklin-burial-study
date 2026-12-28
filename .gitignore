@@ -1,0 +1,41 @@
+# What is kept out of the repository, and why. See README.md, "What is not here, and why".
+
+# The sources as downloaded, and their text. Several are in copyright, and one is held for
+# private research only. scripts/download_sources.ps1 fetches the public ones again.
+/raw/
+/text/
+
+# The working tables hold a verbatim quotation for every row, including quotations from sources
+# in copyright. The public copies are docs/evidence_public.csv and docs/searched_areas_public.csv.
+/data/evidence.csv
+/data/searched_areas.csv
+
+# Copies made before bulk edits. They hold the same tables.
+/data_backups/
+
+# Elevation tiles as downloaded (1.7 GB) and the 10 m rasters built from them
+# (one is over GitHub's 100 MB limit). The scripts make them again.
+/gis/arcticdem/
+/gis/terrain/*.tif
+
+# Ice charts and sea-floor depths as downloaded (94 MB). The analysis does not use them.
+/gis/ice/
+
+# The table that links every row to its place is made from the working tables and repeats
+# their wording, withheld quotations included. scripts/build_gazetteer.ps1 makes it again.
+/data/gazetteer_links.csv
+
+# The working notes: the state of the work, the ranked zones in full, the stress test, the list
+# of what is still to obtain. Kept out by the owner's decision of 2026-12-28. What the public
+# needs from them is in docs/ (the report, and the panels of the map).
+/notes/
+
+# Word's own copy of the report, if kept
+/docs/report.docx
+
+# Local settings and clutter
+/.claude/
+Thumbs.db
+desktop.ini
+~$*
+*.tmp

@@ -1,0 +1,3 @@
+# Keep every file byte for byte as it is. The tables are checked against line numbers and
+# exact text, so line endings must not be changed on the way in or out.
+* -text

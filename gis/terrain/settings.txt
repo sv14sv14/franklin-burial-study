@@ -1,0 +1,8 @@
+Built 2026-12-23 by scripts\build_terrain.ps1 from ArcticDEM v4.1 (10 m and 2 m mosaics, CC BY 4.0).
+Grid: EPSG:3413, corner -1862000 -1318000, 11700 x 3200 cells of 10 m.
+1847 shore: 0.9 m above today's sea level; storm reach 2 m; high ground 2.5 m above its 1 km square or 5 m above its 3 km square; steepest building ground 5 degrees.
+Sea level measured in the DEM 150-400 m off the shore:
+round 1: 59 of 61 blocks, level -1.05 + 0.17x + -2.04y (x, y in 100 km), scatter 0.27 m
+round 2: 50 of 60 blocks, level -0.13 + 0.17x + 0.62y (x, y in 100 km), scatter 0.16 m
+round 3: 52 of 61 blocks, level 0.04 + 0.00x + 0.28y (x, y in 100 km), scatter 0.19 m
+Classes, km2: 1 under water in 1847 55.96; 2 low 90.6634; 3 other 1136.2461; 4 beach crest 58.1811; 5 other crest 23.7784; 6 high ground 139.9241; 7 steep 0.475; 8 between beach crests 73.717

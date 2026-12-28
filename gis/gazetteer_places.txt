@@ -1,0 +1,385 @@
+# Input for scripts\build_gazetteer.ps1. Edit here, not in data\gazetteer.csv.
+# @place_id|name as written|variant spellings (;)|modern name|precision (site, area, region)|link pattern
+# c|method|source|page|confidence|note      one line per candidate position, best supported first
+# methods: db:<CGNDB id>      position from the Canadian Geographical Names Database (gis\cgndb_lookups.csv)
+#          pr:<lat>,<lon>     printed in the source; degrees, or d m s separated by blanks; west longitude
+#          bd:<place>,<bearing>,<km>   estimate from the first candidate of <place>
+#          to:<place>,<place>,<km>     estimate: so many km from the first towards the second
+#          nr:<place>,<km>    estimate: put at <place>; the true spot is within about <km>
+#          mp:<map>,<feature>  estimate: measured on a map in one of the PDFs (gis\map_points.csv, scripts\georeference_maps.ps1)
+#          mr:<map>,<feature>,<feature 2>,<place>   estimate: the step from feature 2 to feature on that map, laid off from <place>
+#          un                 unlocated
+# source|E0123 means: take source and page from that row (the build script checks the source agrees).
+# A pattern starting with ~ is a phrase that needs context ("the boat"). It is tried on the name only after
+# the row's own modern_location_estimate has been tried. Elsewhere the match that starts earliest in the
+# text wins, sites and areas before regions; ties go to the place listed first here.
+@SUPSITE|near the North extreme of King William's Land; near the sea ice|the place of the flat stones and pillar; the vault covered with stone; close by the coast above Back's Bay, not far from Victory Point; Sŭ-pung-er's vault|Su-pung-er's stone-covered place (not found)|area|North extreme of King|flat stones|vault covered with stone|vault a little way inland|pillar beside|stones at the place he described|place Sŭ-pung-er described|Sŭ-pung-er
+c|nr:CFELIX,20|Taichman 2023|E0925|low|'Near the North extreme' only; Hall's words, 4 May 1866
+c|nr:VICTORY,5|Nourse 1879|E0366|low|Hall in 1869: 'a little way inland or eastward of Cape Victory'. The row does not say this is the same vault
+@SUPMON|at another point somewhere between Port Parry and Cape Sabine|near this monument; Poil Parry (OCR)|See-pung-er's monument (not found)|area|between Port Parry and Cape Sabine|between Poi|monument \(between
+c|to:PARRY,SABINE,25|Nourse 1879|E0294|low|Put midway between the two named points, about 50 km apart; the source gives no nearer place
+@VAULTB|the "vault"|a cemented tomb; cemented vaults; several cemented vaults; the camp and the graves and the ridge|Bayne and Jamme's cemented vault (not found)|area|cemented|"vault"|No 1 cairn|~^the vault
+c|nr:VICTORY,8|Burwash 1931|E0844|low|'Victory Point' is Burwash's and Jamme's placing
+c|nr:CFELIX,20|Burwash 1931|E0850|low|The informant's own account names only the north end of the island
+@RECCAIRN|Point Victory (McClintock)|Ross Cairn; Ross's cairn; the site of Sir James Ross' pillar; Victory-Landspitze; the record cairn south of Victory Point|Crozier's Landing, NjLg-1|site|Ross.? ?[Cc]airn|Ross.s cairn|record cairn|cairn at Point Victory|cairn \(Point Victory\)|Crozier.s [Cc]amp|Crozier.s Landing|Crozier camp|NjLg|69 ?(deg\.|°) 37|Nördl\. Breite 699|pillar erected by Sir James|Dieſem Steindenkmale|dieſem Steindenkmale|Mitte dieſes Stein|camp just south of Victory|few kilom.{0,8}s south of Victory
+c|mp:ST20,RECCAIRN|Stenton 2020|p. 2, fig. 1|high|Dot 'Victory Point NjLg-1'. Stenton's maps of 2014 and 2017 put their mark within 1 km of it
+c|to:VICTORY,CJF,6.4|Gilder 1881|E0623|medium|'About four miles below Victory Point'; statute miles assumed; along the shore toward Cape Jane Franklin
+c|to:VICTORY,CJF,4.8|Gilder 1881|E0570|medium|'About three miles below'
+c|pr:69 37 42,98 41 0|McClintock 1859|E0118|low|The Note's own figure; longitude about 20 minutes too far west of the modern positions
+c|pr:69 38 0,98 41 0|Gilder 1881|ch. VIII; text L2842|low|Rounded form of the same figure
+@IRVING|the grave of Lieutenant John Irving|Grab des Lieut. John Irving; Irving's grave; the camp (near Lieutenant Irving's grave); Irving Bai; Irving Bay|Irving's grave, Irving Bay|site|Irving.s grave|grave of Lieut|Johann Irving|grave \(at Captain|grave between Victory Point and Cape Jane|Irving.[Bb]a[iy]|four miles below Victory
+c|mp:SCHW,IRVING|Schwatka 1880|map after p. 274|medium|Head of 'Irving B.'; the grave has no mark of its own. Klutschak's map (no. 4) and NjLg-1, which it lay beside, agree with it to a few km
+c|to:VICTORY,CJF,6.4|Gilder 1881|E0623|medium|'About four miles below Victory Point'; beside the 1848 camp
+c|to:VICTORY,CJF,4.8|Gilder 1881|E0570|medium|'About three miles below there'
+@NCAIRN3|a small cairn, about three miles north of Point Victory|2-1/2 or 2-3/4 miles to the north of Point Victory; a cairn about 4 miles to the North; a spot four miles to the northward|cairn near Victory Point|site|miles (to the )?north(ward|erly)?( of Point Victory)?|miles to the North|Meilen nördlich
+c|to:RECCAIRN,VICTORY,4.8|McClintock 1859|E0168|medium|Raised from low because the landing it is measured from is now fixed. About three miles north of McClintock's 'Point Victory', read here as Crozier's Landing; statute miles assumed
+c|to:RECCAIRN,VICTORY,6.4|McClintock 1859|E0120|low|Four miles north: where Gore's record was first left, 'near Point Victory'
+@CFCAMP|a large cairn (near Cape Felix)|the Northern Cairn; the North Cairn; three tent places; this station; about three miles south of Cape Felix|Cape Felix camp, NlLf-7|site|NlLf|cairn near Cape Felix|[Nn]orth(ern)? Cairn|Northern cairn|near Cape Felix\)|camp at Cape Felix|SWd\. of Cape Felix|south of Cape Felix|site \(Cape Felix|Three tent|temporary cache for the officer
+c|mp:ST20,CFCAMP|Stenton 2020|p. 2, fig. 1|high|Dot NlLf-7. Stenton's maps of 2014 and 2017 put their mark within about 1 km of it
+c|to:CFELIX,WALLB,4.8|Gilder 1881|E0590|medium|'About three miles south of Cape Felix'; statute miles assumed
+c|pr:69 55 0,98 0 0|Hobson 1859|E0192|low|Hobson: 'a very short distance to the SWd. of Cape Felix'; his figure falls in the sea north of the cape
+c|to:CFELIX,WALLB,1.6|Klutschak 1881|E0692|low|The land turned about a mile north of the find; statute mile assumed
+@CFHILL|a high hill about two miles back from the coast (near Cape Felix)|etwa zwei Meilen im Innern des Landes|Schwatka's seven-foot pillar near Cape Felix|site|two miles back|zwei Meilen im Innern|landeinw
+c|mp:SCHW,CFHILL|Schwatka 1880|map after p. 274|medium|Black triangle inland of the cape with the party's side-track round it. The map does not name it; read as the pillar because the triangles elsewhere mark graves and cairns
+c|nr:CFCAMP,4|Gilder 1881|E0592|low|About two miles inland of the camp; direction not stated, so it is put at the camp
+@CFELIX|Cape Felix|Cap Felix; C. Felix|Cape Felix|site|Ca[pb]e? Felix|Cap Felix|within twelve miles of the north|~north end of the island|Northern tip|northern tip
+c|db:OAFNX|CGNDB|id OAFNX|high|
+@WALLB|Wall Bay|Walls' Bay|Wall Bay|area|Walls?.? Bay
+c|db:OAROH|CGNDB|id OAROH|high|
+@CML|Cape Maria Louisa||Cape Maria Louisa|site|Maria Louisa
+c|db:OAKJM|CGNDB|id OAKJM|medium|Stenton's maps of 2014 and 2017 both put the name about 5 km further north
+c|mp:ST14,CML|Hobson 1859|p. 513, fig. 2|medium|Stenton's map of Hobson's track
+@RIDGE18|a point eighteen miles northwest of Victory point||ships locked in the ice (Burwash)|area|eighteen miles northwest
+c|bd:VICTORY,315,29|Burwash 1931|E0809|low|Statute miles assumed
+@BESET|the ships beset|in the ice in lat. 70° 05' N., long. 98° 23' W.; the ships' known position; im Eise; 5 leagues N.N.W. of this; seewärts von Cap Felix|the ships beset, Victoria Strait|area|70 ?(°|˚|deg)|98[°9] ?23|leagues N|beset|15 Meilen|15 miles N|~two ships were in the ice|~where the ships|ships known position|feewärts|eewärts von Cap|~im Eiſe|~in the ice$|~near the ships|Terror. were lost|few miles northwest of King|~sea wherein he was|ships were deserted|kilometres off the northwest|resting places of the Erebus|~off King William|~pack-ice|~beneath the ice|on board the (Erebus|ships)|~^the ships?$|~^the two ships|~at the ships|~\(the ships\)
+c|pr:70 5 0,98 23 0|McClintock 1859|E0114|low|The Note's figure, September 1846; longitude probably too far west
+c|pr:70 3 0,98 23 0|Schwatka 1880|p. 265; text L207|low|Schwatka's figure
+c|mp:ST24,DESERTED|Stenton 2024|p. 415, fig. 1|medium|Where Stenton and Park plot the ships deserted in April 1848; how they worked it out is not stated
+c|bd:RECCAIRN,337.5,27.8|McClintock 1859|E0118|medium|Where they were deserted on 22 April 1848: 5 leagues N.N.W. of the landing; 15 nautical miles, true bearing assumed
+c|mp:MCC,DESERTED|McClintock 1859 map|folding map at the end (scan leaf 499)|low|End of the label 'Erebus & Terror deserted 22 April 1848'. About 3 km from the position worked out from the Note, so the map adds no new information
+c|mp:MCC,FRDIED|McClintock 1859 map|folding map at the end (scan leaf 499)|low|End of the label 'Sir J. Franklin died 11 June 1847'. The map puts it on the drift between the two fixed dates; no source gives a position for that day, so it is Arrowsmith's interpolation
+c|pr:70 5 0,95 33 0|Hobson 1859|p. 515; text L48|low|Hobson's copy has 95 deg 33 min W, on Boothia: a slip
+@CJF|Cape Jane Franklin|Lady Jane Franklin Point; Lady Jane FrankXNin Point (OCR)|Cape Jane Franklin|site|Jane Fran
+c|db:OAIGL|CGNDB|id OAIGL|high|
+@BACKB|Back Bay|Back's Bay|Back Bay|area|Back.?s? [Bb]ay
+c|db:OABLK|CGNDB|id OABLK|high|
+@VICTORY|Victory Point|Point Victory; Cape Victory; Victory Pt.; I'niiit Victory (OCR); Pt. Victory; Victory Pf (OCR)|Victory Point|site|Victory|ictorv
+c|db:OARLP|CGNDB|id OARLP|high|Ross's 1830 point. McClintock's 'Point Victory' is often Crozier's Landing, about four miles south
+@COLLIN|Collinson Inlet|Collinsen Inlet|Collinson Inlet|area|Collins[oe]n
+c|db:OADQR|CGNDB|id OADQR|high|
+@GOREP|Gore Point||Gore Point|site|Gore Point
+c|db:OAGKR|CGNDB|id OAGKR|high|
+@FRANKP|Franklin Point|Franklin-Landspitze; Cape Franklin; Point Franklin|Franklin Point|site|Franklin.[Pp]oint|Point Franklin|Franklin-Land|Cape Franklin
+c|db:OAFZC|CGNDB|id OAFZC|high|
+@LVHILL|a hill where we encamped, about four miles below this point (Point Le Vesconte)||grave on a hill south of Le Vesconte Point|site|four miles below this point
+c|mp:SCHW,LVHILL|Schwatka 1880|map after p. 274|medium|Black triangle on the spit in Two Grave Bay. Klutschak's map puts his no. 7, a white man's grave found 18 July 1879, close by
+c|to:LEV,NGLJ2,6.4|Gilder 1881|E0600|low|Four statute miles along the line toward southern Erebus Bay
+c|db:OAMPH|Schwatka 1880|E0481|low|If this is the grave Schwatka puts on 'Payer point' (E0481); modern Payer Point
+@PAYER|Payer point||Payer Point|site|Payer
+c|db:OAMPH|CGNDB|id OAMPH|high|
+@TWOGR|Two Grave Bay||Two Grave Bay|area|Two Grave
+c|db:OARCS|CGNDB|id OARCS|high|
+@LEV|Point Le Vesconte|Le Visconte; Point LeVesconte|Le Vesconte Point|site|[Ll]e ?Ves|Le Visc
+c|db:OAJSE|CGNDB|id OAJSE|high|
+@NGLJ1|NgLj-1|Bays 2, 3, and 4|NgLj-1|site|NgLj-1\b|Bays 2|head of Bay 3
+c|bd:NGLJ2,90,1.2|Stenton 2017|E0978|medium|NgLj-2 lies 1.2 km west of it
+@NGLJ8|NgLj-8||NgLj-8|site|NgLj-8
+c|bd:NGLJ3,202.5,0.365|Thacher 2018|E1010|medium|365 m south-south-west of NgLj-3
+@NGLJ9|NgLj-9|Feature 1|NgLj-9|site|NgLj-9
+c|bd:NGLJ8,180,0.85|Stenton 2020|E1127|medium|NgLj-8 lies 850 m north of it
+@NGLJ2|NgLj-2|the second boat; the other boat; Inook-poo-zhe-jook's second site|NgLj-2|site|NgLj-2|[Tt]hird boat|~second boat|Site 2\)|~other boat|~second site|~another not far from that boat|quarter of a mile from the one|little way westward|~did not find
+c|pr:69 8 30,99 2 17|Keenleyside 1997|E1094|high|Modern survey. That this is the Inuit 'second boat' is the authors' view
+c|bd:NGLJ3,90,0.8|Stenton 2017|E0965|low|Inuit testimony puts the second boat about 800 m east of McClintock's
+c|bd:NGLJ3,270,0.6|Nourse 1879|E0362|low|A quarter to a half mile away; the direction 'a little way westward' is from E0341, p. 405
+@NGLJ3|the boat place on Erebus Bay|McClintock's boat; the boat found by McClintock; the "Boat Place"|NgLj-3, McClintock's boat place|site|NgLj-3|[Bb]oat found|boat \(eastward|~large boat upon|~boat place|“Boat Place|McClintock boat|69° 08|69˚ 09|~abandoned boat|~two boats|[Bb]ootplatz|boat at Erebus|~boat and sledge|~^the boat|~bow of the boat|~stern|~thwart|~^this boat|~sledge \(under|~boat.s location|~part of the boat|~Erebus. boats|~across the boat
+c|bd:NGLJ2,270,1.7|Stenton 2017|S291|high|1.7 km west of NgLj-2
+c|pr:69 8 43,99 24 42|McClintock 1859|E0162|low|Longitude about 20 minutes too far west
+c|pr:69 9 0,99 24 0|McClintock 1859|Appendix III; text L9239|low|McClintock's second figure
+c|pr:69 9 0,99 28 0|Hobson 1859|E0226|low|Hobson's figure
+c|mp:MCC,NGLJ3|McClintock 1859 map|folding map at the end (scan leaf 499)|low|Where the note about the boat meets the shore. About 13 km from the surveyed site: a measure of the map, not of the site
+@TERRTENT|a big tent|the tenting-place; the 'Hospital Tent'; the shore at the head of Terror Bay; der Ort wo das Gros der Franklin-Leute endete|the tent place, Terror Bay (not found again)|area|head of Terror|bottom of Terror|[Hh]ospital [Tt]ent|~big tent|~tenting.place|~tent place|~Gros der Franklin|~large tent
+c|mp:ST14,TERRHEAD|Hobson 1859|p. 513, fig. 2|medium|The head of the bay on Stenton's map; the text (E0363) says 'a little way inland' from it
+c|mp:KLU,TERRTENT|Klutschak 1881|folding map|low|No. 9 on Klutschak's bird's-eye map, by Inuit account
+c|nr:TERRORB,10|Nourse 1879|E0363|medium|'A little way inland from the head of Terror Bay'. Searched for in 1879 and not found (S134, S176)
+@TOONOO|Too-noo-nee|Toonoonee|Too-noo-nee|area|Too-noo
+c|nr:TERRORB,10|Stenton 2024|E1023|medium|Stenton and Park: the tent site at Terror Bay
+c|nr:NGLJ3,5|Nourse 1879|E0312|low|Nourse: where In-nook-poo-zhe-jook found the two boats
+@EREBUSB|Erebus Bay|Erebus-Bai; South Erebus bay|Erebus Bay|area|Erebus.[Bb]a[iy]
+c|db:OAFGD|CGNDB|id OAFGD|high|
+@HORNBY|near Hornby Island on Graham Gore peninsula||Hornby Island|site|Hornby
+c|db:OAHJK|CGNDB|id OAHJK|high|
+@CROZIER|Cape Crozier|Cap Crozier; Cap Erozier (OCR); the extreme west point; the western extreme of King William's Island|Cape Francis Crozier|site|Ca[pb]e? Crozier|western extrem|extreme west point|most westerly
+c|db:OAFYM|CGNDB|id OAFYM|medium|Within 2 km of the island's westernmost point on Natural Earth's coastline
+c|pr:69 8 0,100 8 0|McClintock 1859|ch. XV; text L7282|low|McClintock's western extreme; falls about 24 km out to sea
+@BURWC|the area around the head of this bay|its former site; the ridge, or first beach; about 600 feet back from the water's edge|Burwash's 1930 cairn and camp, head of the bay between Victory Point and Cape Jane Franklin|site|head of this bay|600 feet back
+c|mp:BUR96,BURWC|Burwash 1931|p. 96|medium|'Camp' on Burwash's own sketch. It falls within about 1.5 km of NjLg-1, so it is very likely the same ground; Burwash does not say so
+c|to:VICTORY,CJF,3.9|Burwash 1931|E0835|low|Midway between the two points, whose bay it heads. Perhaps the same ground as Crozier's Landing; Burwash does not say so
+@TERRORB|Terror Bay|Terror-Bai|Terror Bay|area|Terror.[Bb]a[iy]
+c|db:OAQIM|CGNDB|id OAQIM|high|
+@TWOISL|the southern of two small islands in Lat. 68° [54'] N, Long. 99° 36' W||Hobson's southern camp islands|site|southern of two small
+c|bd:NGLJ3,190.9,28.3|Hobson 1859|S088|low|The step between Hobson's two printed figures, the boat (E0226) and these islands, laid off from the boat place, so that his error in longitude drops out. The minutes of latitude are the editor's
+c|pr:68 54 0,99 36 0|Hobson 1859|S088|low|Minutes of latitude supplied by the editor
+@H48|a cairn (at Hobson's farthest point; rough latitude 68° 48' N)||Hobson's farthest point|area|Hobson.s farthest|12 miles from Cape Herschel
+c|to:HERSCHEL,WASHB,19|McClintock 1859|E0113|medium|Raised from low now that Cape Herschel is fixed: distance and latitude meet. Stenton's map instead ends the track of 20 May on Adelaide Peninsula, where McClintock could not have found the cairn. McClintock: about 12 miles from Cape Herschel; Hobson's latitude 68° 48' N agrees; statute miles assumed
+@HCAIRN|a large cairn, which I supposed might be Simpson's cairn|a large cairn of massive stones|Hobson's large cairn (not found again)|area|supposed might be Simpson
+c|mp:ST14,CAMP19|Hobson 1859|p. 513, fig. 2|low|Put at the island camp of 19 May as Stenton maps it. Hobson passed the cairn four hours' sledging before that camp (1 PM to 5 PM, S090), so it stood back along the coast to the north-west, short of Washington Bay and Cape Herschel
+@WASHB|Washington Bay|Washington-Bai|Washington Bay|area|Wa[sſ]hington
+c|db:OARQG|CGNDB|id OARQG|high|
+@ABOVEH|the west shore of King William's Land, a little way above Cape Herschel||meeting place of Ag-loo-ka and the Inuit|area|little way above Cape Herschel|meeting above Cape|Ow-wer|~their own tent|~Aglooka.s camp|camp (near|above) Cape Herschel
+c|nr:HERSCHEL,20|Nourse 1879|E0347|low|'A little way above' (north-west of) Cape Herschel
+c|nr:WASHB,10|Gilder 1881|E0543|low|Ahlangyah put her meeting on the eastern coast of Washington Bay. It may not be the same meeting
+@HERSCHEL|Cape Herschel|Cap Herschel; Simpson's cairn; Point Herschel|Cape Herschel|site|Her[sſ]chel|Simpson.s (conspicuous )?cairn|Sease und Simpson
+c|mp:ST14,HERSCHEL|Hobson 1859|p. 513, fig. 2|medium|Headland on Stenton's map; his map of 2017 puts it within about 2 km. No CGNDB entry
+c|pr:68 41 0,98 22 0|Burwash 1931|E0805|low|Falls about 7 km offshore on Natural Earth; longitude about 16 minutes too far west
+c|mp:MCC,HERSCHEL|McClintock 1859 map|folding map at the end (scan leaf 499)|low|Shore at the label 'C. Herschel'; about 10 km from the first candidate, inside the map's error
+@GSKEL|the skeleton, 9 miles eastward of Cape Herschel|a gravel ridge near the beach; the site where the Peglar skeleton was discovered|McClintock's skeleton (the "Peglar" skeleton)|site|9 miles eastward|gravel ridge|skeleton east of|Peglar skel|tip of Gladman|skeleton \(east
+c|bd:GLADMAN,135,5.5|Stein 2024|E1057|medium|5.5 km south-east of the tip of Gladman Point
+c|to:HERSCHEL,GLADMAN,16.7|McClintock 1859|E0176|medium|Nine miles east of Cape Herschel, nautical miles assumed. With Cape Herschel corrected it falls about 5 km from the modern placing; before, 15 km
+@GLADMAN|Gladman Point|Point Gladman; Gladman-Landspitze; Gladman's Point|Gladman Point|site|Gladman
+c|db:OAGHZ|CGNDB|id OAGHZ|high|
+@MALER|Malerualik|Kangerarfigdluk; Kangerarfigluk; Kangerarfigssuaq|Malerualik, south coast|area|Maleru|Kangerarf
+c|db:OAKGN|CGNDB|id OAKGN|medium|Malerualik River; Kangerarfigdluk lies a few km from it (Rasmussen 1931, p. 49)
+@SEAF|cape Seaforth||Cape Seaforth|site|[Cc]ape Seaforth
+c|db:OAOQK|CGNDB|id OAOQK|high|
+@TULLOCH|Tulloch Point|Tallock Point|Tulloch Point|site|Tulloch|Tallock
+c|db:OAQXP|CGNDB|id OAQXP|high|
+@DOUGLAS|Douglas Bay||Douglas Bay|area|Douglas Bay
+c|db:OAEOL|CGNDB|id OAEOL|high|
+@SETTU|Set-tume-num|Setteeumenun; Set-tūme-num|Set-tu-me-num, east of the Peffer River|area|Set-t|Setteeu|eastward of Pfeffer|east of Pfeffer
+c|mp:ST24IN,SETTU|Stenton 2024|p. 415, fig. 1 inset|medium|Square on the inset map. Hall's own inset map says '2 1/2 miles' east of the river, the same distance
+c|bd:PEFFER,90,4.8|Nourse 1879|E0360|medium|'About three miles eastward of Pfeffer River'; statute miles assumed. That the two graves there are Set-tu-me-num is from Stenton 2024 (E1026, E1041)
+@PEFFER|Peffer River|Pfeffer River|Peffer River|area|Pf?effer
+c|db:OAMQS|CGNDB|id OAMQS|high|
+@KUNG|Kungearkbeearu|Kung-e-ark-le-ar-u; Kung-e-ark-bee-ar-u; Kun-ne-ark-be-ar-u; Kun-near-be-ar-u; a long, low point|Kungearkbeearu, NcLa-1|site|Kung.?e|Kun-ne|NcLa|long, low point|lonely spit|southeastern coast of King|due north of Kee
+c|bd:BOOTH,270,2|Stenton 2024|E1018|high|Two km west of Booth Point
+@TODD|Kee-u-na|Keuna; Keeuna; Todd's Island; Todd Island; Todd-Inseln; Todd's Islets; Todd's Islands; Kee-ŭ-na|Todd Islets|site|Kee-[uŭ]|Ke+u?una|Keuna|Todd
+c|bd:KUNG,180,3|Stenton 2024|E1018|high|Three km south of Kungearkbeearu
+@BOOTH|Booth Point|Point Booth; Booth-Landspitze|Booth Point|site|Booth
+c|db:OACLQ|CGNDB|id OACLQ|high|
+@HALLP|Point C. F. Hall|Hall Point|Point C. F. Hall|site|Hall Point|C\. ?F\. Hall
+c|un|Amundsen 1908 v2|E0783|low|South coast of King William Island west of Gjoa Haven. The CGNDB's Hall Points are elsewhere
+@GJOA|Gjoa Haven|Gjoahavn|Gjoa Haven|site|Gj[oø]a|observatory for absolute
+c|db:OAGHM|CGNDB|id OAGHM|high|
+@LATROBE|Livingston Point, south side of Latrobe Bay|Livingstone point; Cape Livingston; La Trobe Bay|Livingstone Point|site|Livingstone?|La ?[Tt]robe
+c|db:OAJVW|CGNDB|id OAJVW|high|
+@NORTON|Cape Norton||Cape Norton|site|Norton
+c|db:OALXI|CGNDB|id OALXI|high|
+@BLENKY|the Blinkey Island area|a low flat island northeast of Matty island; a reef off the east coast of Matty island|Blenky Island|site|Blinkey|low flat island|~cache was found|~site of the cache|~found the cache|reef off the east|northeastern extremity of Matty
+c|db:OACIE|Burwash 1931|E0827|medium|Burwash's 'Blinkey Island'; that the cache lay there is his reading
+@PEELI|Peel Inlet||Peel Inlet|area|Peel Inlet
+c|db:OAMQN|CGNDB|id OAMQN|high|Camp and survey area of Dyke and Savelle, 2006
+@MATTY|Matty Island|Matty Islands archipelago|Matty Island|area|Matty
+c|db:OAKMM|CGNDB|id OAKMM|high|
+@SABINE|Cape Sabine||Cape Sabine|site|Cape Sabine
+c|db:OAOGK|CGNDB|id OAOGK|high|
+@PARRY|Port Parry||Port Parry|area|Port Parry
+c|db:OAMNH|CGNDB|id OAMNH|high|
+@SIDNEY|Cape Sidney||Cape Sidney|site|Sidney
+c|db:OAOYH|CGNDB|id OAOYH|high|
+@THUNDER|Thunder Cove||Thunder Cove|site|Thunder Cove
+c|db:OAQMM|CGNDB|id OAQMM|high|
+@TIKER|Tikeraniyou||Tikeraniyou, Adelaide Peninsula|site|Tikeran
+c|to:STARV,THUNDER,21.7|Learmonth 1948|E0943|medium|12 to 15 miles west of Starvation Cove; midpoint, statute miles, along the coast
+@INLAND5|about five miles inland from Starvation Cove|Hügel etwa fünf Meilen südlich und etwas östlich von der Hungerbucht; about four miles due south|skeleton inland of Starvation Cove|site|five miles inland|five miles further inland|fünf Meilen|5 Meilen von der|four miles d[iu]+e south
+c|mr:SCHW,INLAND5,STARV,STARV|Schwatka 1880|map after p. 274|medium|Black triangle beside a small inlet, as the text says: 'on the head of a little inlet' (E0485)
+c|bd:STARV,170,8|Klutschak 1881|E0761|low|'Five miles south and a little east'; statute miles assumed
+c|bd:STARV,180,6.4|Schwatka 1880|E0485|low|About four miles due south
+@QAVD|Qavdlunarsiorfik|Qavdktaar~siorfik; Qavlunarsiorfik; nuvuteroq; qablunarsiorfik; Qavlunårsiorfik; Qavdlunaxsiorfik (OCR)|Qavdlunarsiorfik, near Starvation Cove|site|Qav[dl]|qablun|nuvut
+c|nr:STARV,15|Rasmussen 1931|E1178|medium|'Near Starvation Cove', on the east coast of Adelaide Peninsula
+@STARV|Starvation Cove|Hungerbucht; Hunger-Bucht; Hunger Bay; the boat place west of Richardson Point; the inlet west side of Point Richardson|Starvation Cove|site|Starvation|Hunger.?[Bb]|west of Richardson|Point Richardson|Richardſon|Richardso|boat west of Point|west from the present camp
+c|db:OAPPR|CGNDB|id OAPPR|high|
+c|bd:KUNG,225,25|Stenton 2024|E1056|low|25 km south-west of NcLa-1. The charts of Schwatka, Klutschak and Burwash all fall nearer the database position
+c|pr:68 9 0,96 20 0|Klutschak 1881|S220|low|Klutschak's figure
+@RAEISL|an island near it (the island)|an adjacent island; the island where five bodies were found|the island of Rae's informants|site|island near it|adjacent island|~island where they died
+c|nr:MONT,10|Rae 1854|E0005|medium|Rae thought the description fitted Montreal Island; his informants gave no name
+@RAESITE|on the continent, about a long day's journey to the north-west of the mouth of a large stream|the place where the bodies were found; the scene of the sad event; the place where the party of men died of famine; beyond a large river|the death place of Rae's informants|area|long day's journey|sad event|where the bodies were found|bodies of the persons reported|men died of fam|corpses were found|beyond a large river|to the west of where we then|^purchased from (the natives|those)
+c|nr:OGLE,40|Rae 1854|E0005|low|Rae compared it to the shore near Point Ogle. His informants had the account from others
+@OGLE|Point Ogle||Ogle Point|site|Ogle
+c|db:OAMCV|CGNDB|id OAMCV|high|
+@MONT|Montreal Island|Insel Montreal; Ke-ki-tuk-ju-a; Ki-ki-tuk-ju-a; the island where they died|Montreal Island|site|Montreal|tuk-ju-a|~island where they died|Mündung des Back
+c|db:OAKZV|CGNDB|id OAKZV|medium|Rae's 'island' of 1854 is usually taken as Montreal Island; Rae himself does not name it
+@USHIP|the ship off Grant Point|Ook-joo-lik; Ook-goo-lik; Oot-loo-lik; Utjulik; Kee-wee-woo; eight miles due west of Grant Point; very near O'Reilly Island|the ship at Utjulik (Erebus found 2014; exact position not in the sources held)|area|E:Grant.Point|[Oo]ok-[gj]oo|Oot-loo|Kee-wee|E:O.Reilly|ship at Wilmot|Ogluli|~ship was driven|~drifted (on shore|ashore)|ship lay stranded|stranded ship|ship went down|Adelaide.{1,12}geſtr|~HMS Erebus|~under the deck|~houses underneath|~ship was lost|~ship sank|~gesunken|~^the wreck|~this ship|~land where the ship|~come ashore farther
+c|mp:ST24,USHIP|Stenton 2024|p. 415, fig. 1|high|Circle 'Wreck of HMS Erebus'. Good for the wreck; the ship may have lain elsewhere when the Inuit first boarded it
+c|bd:GRANTP,270,8|Gilder 1881|E0530|low|Near an island about five miles due west of Grant Point; statute miles assumed
+c|bd:GRANTP,270,12.9|Schwatka 1880|E0460|low|Eight miles due west of Grant Point
+c|db:OAMGA|Nourse 1879|E0334|medium|'Very near O'Reilly Island'
+c|pr:68 30 0,99 0 0|Nourse 1879|E0370|low|Hall's figure for the ship near O'Reilly Island; the text file misreads 68 as 08
+@GRANTP|Grant Point||Grant Point|site|main ?land, near Grant|mainland .near Grant|S:Grant.Point|S:Grant.Land
+c|db:OAGMP|CGNDB|id OAGMP|high|
+@GEDDES|Cape Geddes||Cape Geddes|site|Geddes
+c|db:OAGEK|CGNDB|id OAGEK|high|
+@NWSHIP|to the northwest of Qeqertaq (King William's Land)||the ship seen by two brothers|area|northwest of Qeqertaq
+c|un|Rasmussen 1931|E1170|low|North-west of the island, distance not given
+@SIMPS|Simpson Strait|Dease and Simpson's Strait|Simpson Strait|area|Simpson.?s? Strait
+c|db:OAPAT|CGNDB|id OAPAT|high|
+@FRLAKE|near the rapids at the eastern outlet of Franklin Lake|Franklin Rapids; Lake Franklin; Itivnarssuk|Franklin Lake|area|Franklin Lake|Lake Franklin|Franklin Rapids
+c|db:OAFYZ|CGNDB|id OAFYZ|high|
+@BACKR|Back's Great Fish River|Oot-koo-hi-ca-lik; Oot-ko-hi-ca-lik; Ook-koo-seek-ka-lik; Backs-Fluss; Grosser Fischfluss; the Great River; Kunajuk; Back's Fish River; Back's River; Fish River; Doot-ko-hi-calik (misprint); Oot-koo-ish-ee-lee|Back River (mouth: Chantrey Inlet)|area|Fish [Rr]iver|~large river|Back.?s?.?s? (Fish )?River|Great [Rr]iver|Fiſchfluß|Backs
+c|db:OADHH|CGNDB|id OADHH|medium|Chantrey Inlet, for the river mouth
+@HAYES|Hayes-Fluss||Hayes River|area|Hayes
+c|db:OAHAE|CGNDB|id OAHAE|high|
+@BRITAN|Cape Britannia||Cape Britannia|site|Britannia
+c|db:OACRF|CGNDB|id OACRF|high|
+@CPR|Castor and Pollux River|Castor and Pollox river|Castor and Pollux River|site|Castor
+c|db:OADFV|CGNDB|id OADFV|high|
+c|pr:68 28 37,93 42 0|Admiralty 1855|p. 841; text L31709|low|Rae's figure
+c|pr:68 28 37,94 14 0|Admiralty 1855|p. 841; text L31709|low|Simpson's longitude as given by Rae
+@GUICHE|Point de la Guiche||De la Guiche Point|site|de la Guiche
+c|db:OAEGS|CGNDB|id OAEGS|high|
+c|pr:68 57 52,94 21 58|Admiralty 1855|p. 841; text L31716|medium|Rae's figure
+@CVICT|Cape Victoria||Cape Victoria|site|Cape Victoria
+c|db:OARKV|CGNDB|id OARKV|high|
+@MAGP|Ross' cairn at the Magnetic Pole|the Boothian Esquimaux, near the Magnetic Pole|Cape Adelaide Regina|site|Magnetic Pole
+c|db:OAAKA|CGNDB|id OAAKA|medium|James Ross's pole of 1831. The match to Cape Adelaide Regina is general knowledge, not from a source held here
+@NEITCH|Neitchille|Neitch-il-le; Netchille; Netchilli; Neit-tee-lik; Netchelli country; Netsilik Lake; Neit-cliil-le (OCR); Xeit-tee-lik (OCR)|Netsilik country, Boothia Isthmus|region|Ne[iu]?t.?ch|Netsilik|Neit-|\^eitch|IsTeit
+c|db:OALON|CGNDB|id OALON|low|Netsilik Lake stands for a wide country
+@FINLAY|the east side of the largest Finlayson Island|the Einiayson islands (OCR); Finlayson Islands|Finlayson Islands|area|[FE]in[li]ayson
+c|db:OAFPN|CGNDB|id OAFPN|high|
+c|pr:69 2 0,105 56 0|Admiralty 1855|p. 947; text L33460|medium|Collinson's figure
+@INGLIS|Inglis Bay||Inglis Bay|area|Inglis Bay
+c|db:OAHVC|CGNDB|id OAHVC|high|
+@NEUM|the Neumayer Peninsula|Neumayer Peninsula|Neumayer Peninsula|area|Neumayer
+c|db:OALOS|CGNDB|id OALOS|high|
+@SIEVE|Point Sieveright, on the sea of Ak-koo-lee||Point Sieveright, Committee Bay|site|Sieveright
+c|un|Nourse 1879|E0352|low|West shore of Committee Bay; no database entry
+@CLOUST|Points J. & R. Clouston|Clouston point|Clouston Points, Simpson Peninsula|site|Clouston
+c|db:OADNY|CGNDB|id OADNY|high|
+@SIMPP|Simpson's Peninsula|the shores of Simpson's Peninsula|Simpson Peninsula|area|Simpson.s Peninsula
+c|db:OAPAP|CGNDB|id OAPAP|high|
+@CHRIST|Christie Lake|Koong-wa; Nu-ker-ta|Christie Lake|area|Christie Lake
+c|db:OADKZ|CGNDB|id OADKZ|high|Koong-wa and Nu-ker-ta are named only as either side of it
+@WINTER|Winter Island||Winter Island|site|Winter Island
+c|db:OASAL|CGNDB|id OASAL|high|
+@IGLOO|Ig-loo-lik|Igloolik|Igloolik|site|[Ii]g-?loo-?lik
+c|db:OAHOZ|CGNDB|id OAHOZ|high|
+@ELLICE|near Cape Ellice of Rae|Cape Ellice|Cape Ellice|site|Cape Ellice
+c|db:OAFCI|CGNDB|id OAFCI|high|
+@PARRYB|the monument (Parry Bay)|Perry bay; the southeast angle of Parry Bay|Parry Bay, Melville Peninsula|area|P[ae]rry [Bb]ay
+c|db:OAMMU|CGNDB|id OAMMU|medium|The database also has a Parry Bay far to the west (107 W)
+@ENGLEF|an island N. W. of Cape Englefield|Cape Englefield; Cape Inglefield|Cape Englefield|site|Eng[le]*field|Inglefield
+c|db:OAFET|CGNDB|id OAFET|high|
+@CROZM|the cairn mentioned by Barry||a Cape Crozier on Melville Peninsula|site|mentioned by Barry
+c|un|Schwatka 1880|E0514|low|Not the Cape Crozier of King William Island; no position in the sources held
+@AMITOK|Am-i-toke|Amitioke|Amitioke Peninsula|area|Am-i-toke
+c|db:OAAUN|CGNDB|id OAAUN|medium|
+@GULFB|the Gulf of Boothia||Gulf of Boothia|region|Gulf of Boothia
+c|db:OACLJ|CGNDB|id OACLJ|high|
+@BELLOT|Ik-ke-hi-suk|Bellot Strait|Bellot Strait|area|Ik-ke-hi|Bellot
+c|db:OABYJ|CGNDB|id OABYJ|high|
+@CYORK|Cape York||Cape York, north-west Greenland|site|Cape York
+c|un|Hall 1865|E0239|low|Outside Canada, so not in the database. Cape York on Baffin Island is a different place
+@CWALK|Cape Walker||Cape Walker|site|Cape Walker
+c|db:OARNO|CGNDB|id OARNO|high|
+@CGRANT|Cape Grant on Russell Island|Russell Island|Cape Grant, Russell Island|site|Cape Grant|Russell Island
+c|db:OAGMF|CGNDB|id OAGMF|high|
+@CDUND|Cape Dundas||Cape Dundas, Prince of Wales Island|site|Cape Dundas
+c|db:OAERU|CGNDB|id OAERU|high|
+@COWPER|Cowper Point on Prince of Wales Island|Prince of Wales Island|Cowper Point|site|Cowper
+c|db:OADWN|CGNDB|id OADWN|high|
+@MCCHAN|McClintock Channel||M'Clintock Channel|region|Mc?.?Clintock Channel
+c|db:OAKPZ|CGNDB|id OAKPZ|high|
+@STEFAN|Stefansson Island||Stefansson Island|area|Stefansson
+c|db:OAPQG|CGNDB|id OAPQG|high|
+@GOLDS|Goldsmith Channel||Goldsmith Channel|area|Goldsmith
+c|db:OAGJK|CGNDB|id OAGJK|high|
+@KILIAN|Kilian Island||Kilian Island|area|Kilian
+c|db:OAIXW|CGNDB|id OAIXW|high|
+@GEELM|Cape Geelmuyden||Cape Geelmuyden|site|Geelmuyden
+c|db:OAGEM|CGNDB|id OAGEM|high|
+@GLENEL|Glenelg Bay||Glenelg Bay|area|Glenelg
+c|db:LAJEC|CGNDB|id LAJEC|high|
+@COLLP|the Collinson Peninsula region||Collinson Peninsula|area|Collinson Peninsula
+c|db:OADQT|CGNDB|id OADQT|high|
+@KENT|the Kent Peninsula||Kent Peninsula|region|Kent Peninsula
+c|db:OAIVA|CGNDB|id OAIVA|high|
+@QMG|Queen Maud gulf||Queen Maud Gulf|region|Queen Maud
+c|db:OANPE|CGNDB|id OANPE|high|
+@VICISL|Victoria Island|Victoria Land|Victoria Island|region|Victoria (Island|Land)
+c|db:OAUKA|CGNDB|id OAUKA|high|
+@VSTRAIT|Victoria Strait|Victoria channel; Victoria-Strasse|Victoria Strait|region|Victoria.Stra|Victoria [Ss]trait|Victoria channel
+c|db:OARLK|CGNDB|id OARLK|high|
+@ADMIR|Admiralty Inlet (Hall, west of King William Island)||not identified|area|Admiralty Inlet
+c|un|Nourse 1879|E0383|low|Hall's 'between Cape Crozier and Admiralty Inlet'. The database's Admiralty Inlet is on Baffin Island and is not this one
+@FITZJ|Fitz James Inlet|the point adjacent to Fitz James Inlet|not identified; near Terror Bay|area|Fitz James Inlet$
+c|un|Nourse 1879|E0342|low|Hall's chart name; no database entry. Fitzjames Island (68.83 N, 99.18 W) is nearby
+@WELL|a strait leading from Prince George's Bay into Wellington Strait, about 8 miles south of Cape Sabine|Wellington Strait|Wellington Strait|area|Wellington Strait
+c|db:OARSK|CGNDB|id OARSK|high|
+@PGB|Prince George's Bay||Prince George Bay|area|~Prince George
+c|db:OANEE|CGNDB|id OANEE|medium|
+@SHEP|Shepherd's Bay|Shepherd Bay|Shepherd Bay|area|Shepherd.?s? Bay
+c|db:OAOVL|CGNDB|id OAOVL|high|
+@DRYDEN|Point Sir H. Dryden|Point Dryden|Dryden Point|site|Dryden
+c|db:OAEQD|CGNDB|id OAEQD|high|
+c|pr:68 44 0,94 0 0|Admiralty 1855|p. 841; text L31714|low|Rae's figure
+@COLV|Cape Colvile||Cape Colville|site|Colvill?e
+c|db:OADRD|CGNDB|id OADRD|high|
+c|pr:68 45 0,94 27 50|Admiralty 1855|p. 841; text L31715|low|Rae's figure
+@STANL|Stanley Island||Stanley Island|site|Stanley Island
+c|db:OAPOX|CGNDB|id OAPOX|high|
+@PORTER|Cape Porter||Cape Porter|site|Cape Porter
+c|db:OANCA|CGNDB|id OANCA|high|
+@MURCH|Sir Roderick Murchison's Islands||islets off west Boothia|area|Murchison
+c|un|Hobson 1859|S103|low|Granite islets north of Cape Victoria; no database entry
+@MATHI|Mathison Island||Matheson Point|site|Mathison
+c|db:OAKLY|CGNDB|id OAKLY|medium|Rae's 'island'. Taking it as today's Matheson Point follows the project's reading in S023
+@BARROW|Barrow's Inlet||Barrow Inlet|area|Barrow.s Inlet
+c|db:OABQX|CGNDB|id OABQX|high|
+@DUNCAN|Point Duncan||east side of the Ogle Point peninsula|site|Point Duncan
+c|un|McClintock 1859|S035|low|No database entry
+@ELLIOT|Elliot Bay||Elliot Bay|area|Elliot Bay
+c|db:OAFCS|CGNDB|id OAFCS|high|
+@LITTLE|Point Little|Little Point|Little Point|site|Point Little|Little Point
+c|db:OAJVO|CGNDB|id OAJVO|high|
+@OREIL|O'Reilly Island||O'Reilly Island|site|S:O.Reilly
+c|db:OAMGA|CGNDB|id OAMGA|high|Evidence rows that use the name are about the ship and are linked to USHIP
+@WILMOT|Wilmot and Crampton Bay|Wilmot bay; Wilmot-Bai; Welmot-Bai|Wilmot and Crampton Bay|area|W[ei]lmot
+c|db:OARZE|CGNDB|id OARZE|high|
+@SMITHP|Smith Point|Smith's Land-spitze|Smith Point|site|Smith Point|Smith.s Land|Smith and Grant
+c|db:OAPGE|CGNDB|id OAPGE|high|
+@SPENCE|Spence Bay||Spence Bay, Taloyoak|area|Spence Bay
+c|db:OAADP|CGNDB|id OAADP|high|
+@CCF|Cape Christian Frederik||Cape Christian Frederik|site|Christian Fred
+c|un|Amundsen 1908 v1|E0769|low|West Boothia opposite Matty Island; no CGNDB entry
+@PELLY|Pelly Bay|Ook-kee-bee-jee-lua; Shar-too near Pelly Bay|Pelly Bay|area|Pelly Bay|Ook-kee
+c|db:OAMRM|CGNDB|id OAMRM|high|
+@SHARTOO|Shartoo|Shar-too|Wales Island, Committee Bay|area|Shar-?too
+c|db:OARNH|Nourse 1879|E0270|medium|Nourse: the island called Prince of Wales Island on Rae's chart
+@COMMIT|Committee Bay|Akkoolee; the sea of Ak-koo-lee; Akkoolee Bay|Committee Bay|region|Committee|Ak-?koo
+c|db:OADRU|CGNDB|id OADRU|high|
+@REPULSE|Repulse Bay|Iwillik; Talloon camp|Repulse Bay, Naujaat|area|Repulse|Iwillik|Talloon
+c|db:OANWS|CGNDB|id OANWS|high|
+@MELV|Melville Peninsula||north-west Melville Peninsula|region|Melville|Parry.s old region
+c|db:OAKSI|CGNDB|id OAKSI|high|
+@CHESTER|Chesterfield Inlet|Kin-na-pa-toos|Chesterfield Inlet|region|Chesterfield|Kin-na
+c|db:OADJR|CGNDB|id OADJR|high|
+@BEECHEY|Beechey Island|Beechy-Insel|Beechey Island|site|Beechy|Beechey
+c|db:OABWW|CGNDB|id OABWW|high|
+@CAMBR|Cambridge Bay|Cambridge Bay|Cambridge Bay|area|Cambridge Bay
+c|db:OADAE|CGNDB|id OADAE|high|
+@RGSI|the north side of the Royal Geographical Society Islands||Royal Geographical Society Islands|area|Royal Geographical
+c|db:OAOET|CGNDB|id OAOET|high|
+@PEEL|the Peel Sound - Franklin Strait route||Peel Sound|region|Peel Sound|Franklin Strait
+c|db:OAMQP|CGNDB|id OAMQP|low|One point stands for a long route
+@COMFORT|comfort cove|Comfort Cove, Ascension Island|not fixed|region|[Cc]omfort [Cc]ove
+c|un|Stein 2024|E1064|low|Ascension Island, or an Arctic place given the same name
+@BACKTENT|a large tent close by the coast above Back's Bay, not far from Victory Point|the stove and the tent|tent above Back Bay (not found)|area|above Back's Bay, not far
+c|nr:BACKB,8|Stenton 2020|E1132|low|Hall's notes of 4 June 1866, quoted by the paper. No source says this tent and the stone-covered place are one
+@ADEL|Adelaide Peninsula|Adelaide-Halbinsel; the mainland; the continent; the Arctic coast|Adelaide Peninsula|region|Adelaide|~main-?land|~[Cc]ontinent|~Arctic coast
+c|db:OAAJZ|CGNDB|id OAAJZ|high|
+@KWNW|the north-west coast of King William Island|nordwestliche Küste; between Cape Felix and Cape Crozier|north-west coast of King William Island|region|[Nn]orth-?west(ern)? (shore|coast|region)|between Cape Felix and Cape Crozier|nordweſtl|[Ww]est ?(ern)? ?(coast|shore|side) of (the island|K|above)|~west(ern)? (coast|shore|side)|Weſtküſte
+c|un||not applicable|low|A stretch of coast, not a point
+@KWS|the south shore of the island||south coast of King William Island|region|[Ss]outh(ern)? (shore|coast) of (the island|K)|~[Ss]outh(ern)? (shore|coast)
+c|un||not applicable|low|A stretch of coast, not a point
+@KWI|King William's Land|King William Land; King William Island; König Wilhelms-Land; Ki-ki-tuk; Ki-ki-tung; Kee-ik-tung; Kikituk; Qeqertaq; KWI; Ki-ik-tung; K. W. Land|King William Island|region|King William|K\. ?W\. Land|Wilhelms|Ki-ki-t|Ki-ik|Kee-ik|KWI|Qeqertaq|tunorri
+c|db:OAJBV|CGNDB|id OAJBV|high|
+@BOOTHIA|Boothia|Boothia Felix Peninsula|Boothia Peninsula|region|Boothia
+c|db:OACLL|CGNDB|id OACLL|high|
+@KARM|Karmoioong|a place farther down (at Karmoioong)|not identified; north shore of Hudson Strait|site|Karmoioong
+c|un|Hall 1865|E0240|low|Far outside the King William Island area
+@LONDON|London||London, England|region|^London
+c|un||not applicable|low|Outside the area; not needed on the map
+# Links set by hand, where a phrase alone cannot decide: !rows|places|reason
+!E0844 E0845 E0847 E0848 E0850 E0852 E0853 E0855 E0861 E0865 E0869 E0872 E0877 E0879 E0903 E0906 E0907 E0909 E0910 E0911 E0913 E0918 E0919 E0921|VAULTB|Bayne and Jamme's camp, graves and vault: one story about one unlocated place
+!E0834 E0836 E0838|BURWC|Burwash's 1930 cairn and camp
+!E0063|RAESITE RAEISL KWI|Rae's summary names all three
+!E0931 E0934|SUPSITE|Su-pung-er's own description of the same spot

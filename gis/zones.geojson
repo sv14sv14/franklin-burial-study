@@ -1,0 +1,743 @@
+{
+    "type":  "FeatureCollection",
+    "features":  [
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              -97.966667,
+                                                              69.9
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z01",
+                                            "name":  "Cape Felix and the summer camp",
+                                            "clear_ground_searches":  1,
+                                            "last_clear_ground_search":  "1879",
+                                            "all_expeditions":  4,
+                                            "gap":  "One bare-ground search (Schwatka, four days in July 1879, two of them foggy). Beattie\u0027s 1982 survey began further south, at Cape Maria Louisa. No row here records a later ground search.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Cape Felix",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -97.966667,
+                                                                  69.9
+                                                              ],
+                                                              [
+                                                                  -98.094444,
+                                                                  69.820833
+                                                              ],
+                                                              [
+                                                                  -98.25,
+                                                                  69.75
+                                                              ],
+                                                              [
+                                                                  -98.3,
+                                                                  69.666667
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z02",
+                                            "name":  "Wall Bay to Victory Point",
+                                            "clear_ground_searches":  2,
+                                            "last_clear_ground_search":  "1982",
+                                            "all_expeditions":  6,
+                                            "gap":  "Walked on melting and bare ground in 1879 and surveyed in 1982 from Cape Maria Louisa south. The 1982 results for this stretch are not in the paper we hold.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Cape Felix;Wall Bay;Cape Maria Louisa;Victory Point",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.3,
+                                                                  69.666667
+                                                              ],
+                                                              [
+                                                                  -98.35,
+                                                                  69.6
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z03",
+                                            "name":  "Victory Point and Crozier\u0027s Landing",
+                                            "clear_ground_searches":  5,
+                                            "last_clear_ground_search":  "2017",
+                                            "all_expeditions":  8,
+                                            "gap":  "The most often searched ground on the north-west coast, but nearly always at the shore and the camp. How far inland each party went is rarely stated.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Victory Point;Cape Jane Franklin",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.35,
+                                                                  69.6
+                                                              ],
+                                                              [
+                                                                  -98.166667,
+                                                                  69.516667
+                                                              ],
+                                                              [
+                                                                  -98.483333,
+                                                                  69.583333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z04",
+                                            "name":  "Cape Jane Franklin, Back Bay and Collinson Inlet",
+                                            "clear_ground_searches":  4,
+                                            "last_clear_ground_search":  "2006",
+                                            "all_expeditions":  7,
+                                            "gap":  "Shore searched in 1879 and in part in 1930; the 1982 survey passed through. The head and south shore of the inlet are hardly described.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Cape Jane Franklin;Collinson Inlet;Gore Point",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.483333,
+                                                                  69.583333
+                                                              ],
+                                                              [
+                                                                  -98.533333,
+                                                                  69.583333
+                                                              ],
+                                                              [
+                                                                  -98.4667,
+                                                                  69.3667
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z05",
+                                            "name":  "Franklin Point to Le Vesconte Point",
+                                            "clear_ground_searches":  2,
+                                            "last_clear_ground_search":  "1982",
+                                            "all_expeditions":  6,
+                                            "gap":  "Walked in 1879 and surveyed in 1982. The 1982 results here are not in the paper we hold.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Gore Point;Franklin Point;Le Vesconte Point",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.4667,
+                                                                  69.3667
+                                                              ],
+                                                              [
+                                                                  -99.03806,
+                                                                  69.14167
+                                                              ],
+                                                              [
+                                                                  -99.266667,
+                                                                  69.166667
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z06",
+                                            "name":  "Erebus Bay",
+                                            "clear_ground_searches":  4,
+                                            "last_clear_ground_search":  "2016",
+                                            "all_expeditions":  8,
+                                            "gap":  "The best studied ground on the island, and the best warning: Hobson, McClintock, Schwatka and Beattie\u0027s team each missed a site here that others found.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Le Vesconte Point;NgLj-2 (Erebus Bay);Little Point",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -99.266667,
+                                                                  69.166667
+                                                              ],
+                                                              [
+                                                                  -99.55,
+                                                                  69.033333
+                                                              ],
+                                                              [
+                                                                  -99.533333,
+                                                                  68.933333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z07",
+                                            "name":  "Graham Gore Peninsula and Cape Crozier",
+                                            "clear_ground_searches":  1,
+                                            "last_clear_ground_search":  "1879",
+                                            "all_expeditions":  6,
+                                            "gap":  "One bare-ground search (Schwatka, August 1879, much fog). No later ground search is in the table.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Little Point;Cape Francis Crozier;Hornby Island",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -99.533333,
+                                                                  68.933333
+                                                              ],
+                                                              [
+                                                                  -98.95,
+                                                                  68.866667
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z08",
+                                            "name":  "Terror Bay",
+                                            "clear_ground_searches":  1,
+                                            "last_clear_ground_search":  "1879",
+                                            "all_expeditions":  5,
+                                            "gap":  "Searched in August 1879, when the tent place could not be found. Burwash rebuilt one grave in 1930.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Hornby Island;Terror Bay",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.95,
+                                                                  68.866667
+                                                              ],
+                                                              [
+                                                                  -98.333333,
+                                                                  68.8
+                                                              ],
+                                                              [
+                                                                  -98.0987,
+                                                                  68.6789
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z09",
+                                            "name":  "Washington Bay to Cape Herschel",
+                                            "clear_ground_searches":  1,
+                                            "last_clear_ground_search":  "1879",
+                                            "all_expeditions":  6,
+                                            "gap":  "Walked once on bare ground (Klutschak\u0027s division, August 1879).",
+                                            "half_width_km":  4,
+                                            "anchors":  "Terror Bay;Washington Bay;Cape Herschel",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.0987,
+                                                                  68.6789
+                                                              ],
+                                                              [
+                                                                  -97.716667,
+                                                                  68.633333
+                                                              ],
+                                                              [
+                                                                  -97.116667,
+                                                                  68.516667
+                                                              ],
+                                                              [
+                                                                  -96.6,
+                                                                  68.483333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z10",
+                                            "name":  "South coast: Cape Herschel to the Peffer River",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  9,
+                                            "gap":  "No thorough bare-ground search is in the table; the 1879 march met dense fog and near starvation.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Cape Herschel;Gladman Point;Tulloch Point;Peffer River",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -96.6,
+                                                                  68.483333
+                                                              ],
+                                                              [
+                                                                  -96.25,
+                                                                  68.483333
+                                                              ],
+                                                              [
+                                                                  -95.881944,
+                                                                  68.625
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z11",
+                                            "name":  "Peffer River, Booth Point, Todd Islets, Gjoa Haven",
+                                            "clear_ground_searches":  3,
+                                            "last_clear_ground_search":  "2016",
+                                            "all_expeditions":  11,
+                                            "gap":  "Known sites surveyed in 1981-82 and dug in 2016. The ground between them is not described.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Peffer River;Booth Point;Gjoa Haven",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -95.881944,
+                                                                  68.625
+                                                              ],
+                                                              [
+                                                                  -95.156944,
+                                                                  68.869444
+                                                              ],
+                                                              [
+                                                                  -95.916667,
+                                                                  69.05
+                                                              ],
+                                                              [
+                                                                  -96.033333,
+                                                                  69.233333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z12",
+                                            "name":  "East coast: Gjoa Haven to Cape Norton",
+                                            "clear_ground_searches":  1,
+                                            "last_clear_ground_search":  "2006",
+                                            "all_expeditions":  4,
+                                            "gap":  "Only passing visits. No tradition of a Franklin burial points here.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Gjoa Haven;Matheson Point;LaTrobe Bay;Cape Norton",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -96.166667,
+                                                                  69.583333
+                                                              ],
+                                                              [
+                                                                  -97.416667,
+                                                                  69.65
+                                                              ],
+                                                              [
+                                                                  -97.666667,
+                                                                  69.85
+                                                              ],
+                                                              [
+                                                                  -97.966667,
+                                                                  69.9
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z13",
+                                            "name":  "North-east coast: Cape Sabine to Cape Felix",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  7,
+                                            "gap":  "Never searched on clear ground beyond the first few miles from Cape Felix, although one version of Su-pung-er\u0027s story puts the monument between Port Parry and Cape Sabine (S114).",
+                                            "half_width_km":  4,
+                                            "anchors":  "Cape Sabine;Port Parry;Cape Sidney;Cape Felix",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "Polygon",
+                                          "coordinates":  [
+                                                              [
+                                                                  [
+                                                                      -98.094444,
+                                                                      69.820833
+                                                                  ],
+                                                                  [
+                                                                      -97.416667,
+                                                                      69.65
+                                                                  ],
+                                                                  [
+                                                                      -96.166667,
+                                                                      69.583333
+                                                                  ],
+                                                                  [
+                                                                      -98.166667,
+                                                                      69.516667
+                                                                  ],
+                                                                  [
+                                                                      -98.094444,
+                                                                      69.820833
+                                                                  ]
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z14",
+                                            "name":  "Northern interior",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  2,
+                                            "gap":  "One crossing in poor conditions (1859) and one hill about six miles inland (1879). Almost unsearched.",
+                                            "half_width_km":  0,
+                                            "anchors":  "Wall Bay;Port Parry;Cape Sabine;Collinson Inlet",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "Polygon",
+                                          "coordinates":  [
+                                                              [
+                                                                  [
+                                                                      -98.4667,
+                                                                      69.3667
+                                                                  ],
+                                                                  [
+                                                                      -96.033333,
+                                                                      69.233333
+                                                                  ],
+                                                                  [
+                                                                      -95.916667,
+                                                                      69.05
+                                                                  ],
+                                                                  [
+                                                                      -96.6,
+                                                                      68.483333
+                                                                  ],
+                                                                  [
+                                                                      -97.116667,
+                                                                      68.516667
+                                                                  ],
+                                                                  [
+                                                                      -97.716667,
+                                                                      68.633333
+                                                                  ],
+                                                                  [
+                                                                      -98.333333,
+                                                                      68.8
+                                                                  ],
+                                                                  [
+                                                                      -98.95,
+                                                                      68.866667
+                                                                  ],
+                                                                  [
+                                                                      -99.03806,
+                                                                      69.14167
+                                                                  ],
+                                                                  [
+                                                                      -98.4667,
+                                                                      69.3667
+                                                                  ]
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z15",
+                                            "name":  "Southern interior",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  1,
+                                            "gap":  "One crossing in the 1879 thaw. Almost unsearched, and no evidence points here.",
+                                            "half_width_km":  0,
+                                            "anchors":  "Le Vesconte Point;Cape Norton;LaTrobe Bay;Peffer River;Tulloch Point;Gladman Point;Washington Bay;Terror Bay;NgLj-2 (Erebus Bay)",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -97.95,
+                                                                  68.533333
+                                                              ],
+                                                              [
+                                                                  -96.6,
+                                                                  68.2
+                                                              ],
+                                                              [
+                                                                  -96.383333,
+                                                                  68.333333
+                                                              ],
+                                                              [
+                                                                  -95.876389,
+                                                                  68.298611
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z16",
+                                            "name":  "North coast of Adelaide Peninsula, Starvation Cove",
+                                            "clear_ground_searches":  2,
+                                            "last_clear_ground_search":  "1942",
+                                            "all_expeditions":  5,
+                                            "gap":  "Searched on bare ground by Inuit and Klutschak in 1879 and by Learmonth in 1942. Bones were removed or reburied, so little is left in place.",
+                                            "half_width_km":  4,
+                                            "anchors":  "Cape Geddes;Starvation Cove;Richardson Point;Ogle Point",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -98.666667,
+                                                                  68.4
+                                                              ],
+                                                              [
+                                                                  -98.483333,
+                                                                  68.366667
+                                                              ],
+                                                              [
+                                                                  -98.75,
+                                                                  68.183333
+                                                              ],
+                                                              [
+                                                                  -99,
+                                                                  68.033333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z17",
+                                            "name":  "West coast of Adelaide Peninsula (Utjulik, Erebus wreck area)",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  3,
+                                            "gap":  "No ground search of the shore on clear ground is in the table, only a winter journey in 1879 and photographs from the air in 1930.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Grant Point;Smith Point;Wilmot and Crampton Bay;O\u0027Reilly Island",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -95.876389,
+                                                                  68.298611
+                                                              ],
+                                                              [
+                                                                  -96.083333,
+                                                                  67.816667
+                                                              ],
+                                                              [
+                                                                  -96.233333,
+                                                                  67.516667
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z18",
+                                            "name":  "Chantrey Inlet and Montreal Island",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  4,
+                                            "gap":  "One summer canoe visit (1855); all later searches in the table were under snow.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Ogle Point;Montreal Island;Elliot Bay",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "Point",
+                                          "coordinates":  [
+                                                              -98.38333,
+                                                              70.08333
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z19",
+                                            "name":  "Victoria Strait, where the ships lay beset",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  2,
+                                            "gap":  "Sea ice in 1847, sea bed now. No row records a sea-bed search for human remains, and a burial through the ice would leave nothing on the surface.",
+                                            "half_width_km":  10,
+                                            "anchors":  "Ships beset, as printed",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -105.223333,
+                                                                  68.956592
+                                                              ],
+                                                              [
+                                                                  -101.4,
+                                                                  69.71667
+                                                              ],
+                                                              [
+                                                                  -101,
+                                                                  70.05
+                                                              ],
+                                                              [
+                                                                  -100.75,
+                                                                  70.43333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z20",
+                                            "name":  "East coast of Victoria Island",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  3,
+                                            "gap":  "Travelled in 1851, 1853 and 1905. No sign of the expedition was reported.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Cape Colborne;Rae\u0027s boats stopped, as printed;Rae\u0027s cairn, as printed;Collinson\u0027s farthest islet, as printed",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -93.888889,
+                                                                  68.477778
+                                                              ],
+                                                              [
+                                                                  -93.833333,
+                                                                  68.833333
+                                                              ],
+                                                              [
+                                                                  -94.36611,
+                                                                  68.96444
+                                                              ],
+                                                              [
+                                                                  -94.3,
+                                                                  69.166667
+                                                              ],
+                                                              [
+                                                                  -96.2,
+                                                                  69.866667
+                                                              ],
+                                                              [
+                                                                  -96.466667,
+                                                                  70.083333
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z21",
+                                            "name":  "West coast of Boothia and Rae Strait",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  4,
+                                            "gap":  "Travelled under snow in 1854 and 1859.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Castor and Pollux River;Shepherd Bay;Point de la Guiche, as printed;Cape Porter;Cape Victoria;Cape Adelaide Regina",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     },
+                     {
+                         "type":  "Feature",
+                         "geometry":  {
+                                          "type":  "LineString",
+                                          "coordinates":  [
+                                                              [
+                                                                  -97.333333,
+                                                                  69.916667
+                                                              ],
+                                                              [
+                                                                  -96.5,
+                                                                  69.5
+                                                              ],
+                                                              [
+                                                                  -95.6667,
+                                                                  69.4833
+                                                              ],
+                                                              [
+                                                                  -95.716667,
+                                                                  69.3
+                                                              ]
+                                                          ]
+                                      },
+                         "properties":  {
+                                            "zone":  "Z22",
+                                            "name":  "Islands of James Ross Strait, Matty Island",
+                                            "clear_ground_searches":  0,
+                                            "last_clear_ground_search":  null,
+                                            "all_expeditions":  5,
+                                            "gap":  "Passing visits under snow; Burwash was turned back by cloud in 1930.",
+                                            "half_width_km":  5,
+                                            "anchors":  "Clarence Islands;Tennent Islands;Matty Island;Beverly Islands",
+                                            "geometry_basis":  "estimate: drawn between the named anchor points (gis/anchor_points.csv); not a surveyed boundary and not the exact ground walked"
+                                        }
+                     }
+                 ]
+}

@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searched ground and evidence, King William Island</title>
+<style>
+:root { color-scheme: light; --page:#f9f9f9; --surface:#fff; --ink:#191919; --ink2:#666; --line:#e7e7e7; --s0:#fff; --s0line:#8a8a8a; --s1:#84b9f3; --s2:#257de0; --s3:#0f4a96; --mark:#191919; --none:rgba(110,110,120,.22); --land:#eeebe3; --shore:#8f8a7c; --grave:#b3261e; --vault:#6a4ce2; --cairn:#00a37a; --camp:#f2a600; --relic:#ee7fac; --bodies:#5c5c5c; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+main { max-width:1240px; margin:0 auto; padding:28px 20px 60px; }
+h1 { font-size:24px; line-height:1.25; margin:0 0 8px; }
+h2 { font-size:17px; margin:32px 0 8px; }
+p { max-width:75ch; margin:0 0 10px; }
+.muted { color:var(--ink2); }
+.bar { display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; margin:18px 0 12px; }
+select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--s0line); border-radius:6px; padding:6px 8px; max-width:100%; }
+.key { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--ink2); }
+.key span { display:inline-flex; align-items:center; gap:6px; }
+.key i { width:22px; height:12px; border-radius:3px; border:1px solid transparent; }
+.maps { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
+@media (max-width:860px) { .maps { grid-template-columns:minmax(0,1fr); } }
+figure { margin:0; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px; }
+figcaption { font-size:13px; color:var(--ink2); padding:0 4px 6px; }
+svg { display:block; width:100%; height:auto; }
+.z { cursor:pointer; transition:opacity .15s; }
+.z.dim { opacity:.13; }
+.z:focus { outline:none; }
+.z:focus .hl, .z.on .hl { stroke-opacity:1; }
+.hl { stroke:var(--ink); stroke-opacity:0; }
+text { fill:var(--ink); font-family:inherit; }
+.place { fill:var(--ink2); }
+.halo { paint-order:stroke; stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; }
+#tip { position:fixed; z-index:5; pointer-events:none; max-width:340px; background:var(--surface); color:var(--ink); border:1px solid var(--s0line); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 4px 16px rgba(0,0,0,.18); display:none; }
+#tip b { display:block; margin-bottom:4px; }
+#tip ul { margin:4px 0 0; padding-left:16px; }
+.wrap { overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+table { border-collapse:collapse; width:100%; min-width:820px; font-size:13.5px; }
+th,td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+th { color:var(--ink2); font-weight:600; }
+td.n { font-variant-numeric:tabular-nums; }
+tr.on td { background:var(--page); }
+.sw { display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid var(--s0line); margin-right:6px; vertical-align:-1px; }
+ul.notes { max-width:75ch; padding-left:20px; }
+fieldset { border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; }
+legend { float:left; margin-right:12px; font-weight:600; }
+fieldset label { display:inline-flex; align-items:center; gap:6px; }
+.k { width:15px; height:15px; flex:none; }
+.wide { grid-column:1/-1; }
+.mk { cursor:pointer; }
+.nozones .z, .nozones [data-l], .noalt .alt { display:none; }
+.evmap .z { opacity:.38; } .evmap .z.dim { opacity:.08; }
+details { margin-top:8px; } summary { cursor:pointer; font-weight:600; }
+.wrap.tall { max-height:520px; overflow:auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>Where searchers have looked, and where the evidence points</h1>
+<p>Each mark is a kind of evidence recorded for a place. Its colour is what was reported and its shape is who reported it. Marks for one place sit together in a circle, with a line to the position when the circle had to be moved. Point at a mark for the rows behind it.</p>
+<p class="muted"><strong>Many positions are weak.</strong> A solid circle means a high-confidence position, a dashed one medium, a dotted one low. Small open rings are other positions the sources give for the same place. A crowd of marks shows where people looked and wrote most, not where Franklin is likely to lie.</p>
+<p>On the ground itself, blue shows how many separate expeditions searched a zone on foot with the ground clear, or surveyed it as archaeologists. Searches under snow, passing journeys and flights are listed but do not add colour, because they could not have shown a low grave or vault.</p>
+<p class="muted"><strong>The zones are estimates.</strong> They are bands drawn between named headlands. They do not follow every bend of the shore, and they are not the exact ground walked. A dark zone has been searched more often; it has not been cleared.</p>
+<div class="bar" id="evbar">
+  <fieldset id="ft"><legend>Reported</legend></fieldset>
+  <fieldset id="fc"><legend>By</legend></fieldset>
+  <fieldset><legend>Show</legend><label><input type="checkbox" id="shz" checked>searched ground</label><label><input type="checkbox" id="sha" checked>other candidate positions</label></fieldset>
+</div>
+<div class="bar">
+  <label>Expedition <select id="sel"><option value="">All expeditions</option></select></label>
+  <div class="key" aria-label="Key">
+    <span><i style="background:var(--none);border:1.5px dashed var(--s0line)"></i>no clear-ground search on record</span>
+    <span><i style="background:var(--s1)"></i>one</span><span><i style="background:var(--s2)"></i>two</span><span><i style="background:var(--s3)"></i>three or more</span>
+    <span><svg style="width:14px;height:14px" viewBox="0 0 14 14"><path d="M3 3L11 11M11 3L3 11" stroke="var(--mark)" stroke-width="2"/></svg>position as printed in an old source</span>
+  </div>
+</div>
+<div class="maps">
+  <figure><figcaption>King William Island and neighbouring coasts: searched ground, numbered as in the table. Evidence inside the two frames is on the enlarged maps.</figcaption><svg id="m1" role="img" aria-label="Map of search zones and outlying evidence"></svg></figure>
+  <figure class="evmap"><figcaption>A. North-west coast, Cape Felix to Erebus Bay</figcaption><svg id="m2" role="img" aria-label="Enlarged map of the north-west coast with evidence points"></svg></figure>
+  <figure class="evmap wide"><figcaption>B. South coast, Terror Bay to Starvation Cove</figcaption><svg id="m3" role="img" aria-label="Enlarged map of the south coast with evidence points"></svg></figure>
+</div>
+<p class="muted" id="off"></p>
+<h2>Evidence place by place</h2>
+<details><summary>Show the table</summary><div class="wrap tall"><table><thead><tr><th>Place</th><th>Position</th><th>Confidence</th><th>How it was worked out</th><th>Source</th><th>Evidence rows</th></tr></thead><tbody id="te"></tbody></table></div></details><h2>Zone by zone</h2>
+<div class="wrap"><table><thead><tr><th>Zone</th><th>Clear-ground searches</th><th>Last one</th><th>All expeditions on record</th><th>What is still open</th></tr></thead><tbody id="tb"></tbody></table></div>
+<h2>How to read this</h2>
+<ul class="notes" id="notes"></ul>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D = /*DATA*/null, LAND = /*LAND*/[];
+const BOX={A:[-99.75,69.0,-97.2,70.2],B:[-99.3,68.05,-95.7,68.98]};
+const NS='http://www.w3.org/2000/svg', el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const num=id=>String(+id.slice(1)), cls=z=>Math.min(z.clear,3), KM=111.2, W=['no weight','weak','moderate','strong'];
+const tip=document.getElementById('tip'), tb=document.getElementById('tb'), sel=document.getElementById('sel');
+function draw(svg,box,width,opt){
+  const cos=Math.cos((box[1]+box[3])/2*Math.PI/180), s=width/((box[2]-box[0])*KM*cos), H=(box[3]-box[1])*KM*s;
+  svg.setAttribute('viewBox',`0 0 ${width} ${H.toFixed(0)}`);
+  const X=o=>(o-box[0])*KM*cos*s, Y=a=>(box[3]-a)*KM*s;
+  el('path',{d:LAND.map(r=>'M'+r.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')+'Z').join(''),fill:'var(--land)',stroke:'var(--shore)','stroke-width':1,'fill-rule':'evenodd','stroke-linejoin':'round'},svg);
+  const order=[...D.zones].sort((a,b)=>(b.shape==='polygon')-(a.shape==='polygon'));
+  const labels=[];
+  for(const z of order){
+    const c=cls(z), P=z.c.map(q=>[X(q[0]),Y(q[1])]), w=2*z.w*s, g=el('g',{class:'z','data-z':z.id,tabindex:0,'aria-label':`Zone ${num(z.id)}, ${z.name}, ${z.clear} clear-ground searches`},svg);
+    const d='M'+P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'), J={'stroke-linejoin':'round','stroke-linecap':'butt',fill:'none'};
+    if(z.shape==='polygon'){
+      el('path',{d:d+'Z',fill:c?`var(--s${c})`:'transparent',stroke:'var(--s0line)','stroke-dasharray':'5 4','stroke-width':1.2},g);
+      el('path',{d:d+'Z',fill:'none',class:'hl','stroke-width':2.5},g);
+    } else if(z.shape==='point'){
+      el('circle',{cx:P[0][0],cy:P[0][1],r:w/2+2,class:'hl',fill:'none','stroke-width':2.5},g);
+      el('circle',{cx:P[0][0],cy:P[0][1],r:w/2,fill:c?`var(--s${c})`:'var(--none)',stroke:c?'var(--surface)':'var(--s0line)','stroke-width':c?2:1.4,...(c?{}:{'stroke-dasharray':'5 4'})},g);
+    } else {
+      el('path',{d,...J,class:'hl','stroke-width':w+5},g);
+      if(c) el('path',{d,...J,stroke:'var(--surface)','stroke-width':w+2},g);
+      el('path',{d,...J,stroke:c?`var(--s${c})`:'var(--none)','stroke-width':w-1},g);
+      if(!c) el('path',{d,...J,stroke:'var(--s0line)','stroke-width':1.2,'stroke-dasharray':'5 4'},g);
+    }
+    let L;
+    if(z.shape==='polygon'){ L=[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length]; }
+    else if(P.length===1) L=P[0];
+    else { let T=0; const seg=P.slice(1).map((p,i)=>{const l=Math.hypot(p[0]-P[i][0],p[1]-P[i][1]);T+=l;return l;}); let h=T/2,i=0; while(h>seg[i]){h-=seg[i];i++;} const f=h/seg[i]; L=[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]; }
+    labels.push([z,L,g]);
+    g.addEventListener('pointermove',e=>show(z,e.clientX,e.clientY)); g.addEventListener('pointerleave',hide);
+    g.addEventListener('focus',()=>{const r=g.getBoundingClientRect();show(z,r.right,r.top);}); g.addEventListener('blur',hide);
+    g.addEventListener('click',()=>document.getElementById('row'+z.id).scrollIntoView({block:'center',behavior:'smooth'}));
+  }
+  el('path',{d:LAND.map(r=>'M'+r.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L')+'Z').join(''),fill:'none',stroke:'var(--ink)','stroke-opacity':.55,'stroke-width':opt.big?1.1:.8,'stroke-linejoin':'round','pointer-events':'none'},svg);
+  const inside=(x,y)=>x>4&&x<width-4&&y>4&&y<H-4;
+  for(const p of D.points){
+    const x=X(p.lon), y=Y(p.lat); if(!inside(x,y)) continue;
+    if(p.k==='printed'){ if(!opt.big&&!p.l.includes('*'))continue; el('path',{d:`M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}`,stroke:'var(--mark)','stroke-width':2,'pointer-events':'none'},svg); }
+    const t=opt.places[p.n]; if(!t) continue;
+    if(p.k!=='printed') el('circle',{cx:x,cy:y,r:2.6,fill:'var(--mark)',stroke:'var(--surface)','stroke-width':1.5,'pointer-events':'none'},svg);
+    const e=el('text',{x:x+t[0],y:y+t[1],class:'place halo','font-size':opt.fs,'text-anchor':t[2]||'start','pointer-events':'none'},svg); e.textContent=t[3]||p.n;
+  }
+  if(opt.frames) for(const [z,L,g] of labels){ const o=(opt.off||{})[z.id]||[0,0]; if(!inside(L[0]+o[0],L[1]+o[1])) continue;
+    const q=el('g',{'pointer-events':'none','data-l':z.id},svg); el('circle',{cx:L[0]+o[0],cy:L[1]+o[1],r:opt.fs*.86,fill:'var(--surface)',stroke:'var(--ink)','stroke-width':1.2},q);
+    el('text',{x:L[0]+o[0],y:L[1]+o[1]+opt.fs*.34,'text-anchor':'middle','font-size':opt.fs*.95,'font-weight':600},q).textContent=num(z.id); }
+  if(opt.frames) for(const [n,q] of Object.entries(BOX)){ const x0=X(q[0]),y0=Y(q[3]); el('rect',{x:x0,y:y0,width:X(q[2])-x0,height:Y(q[1])-y0,fill:'none',stroke:'var(--ink)','stroke-width':1.2,'pointer-events':'none'},svg); el('text',{x:x0+6,y:y0+15,class:'halo','font-size':13,'font-weight':700},svg).textContent=n; }
+  evidence(svg,X,Y,width,H,opt);
+  const kx=opt.km, bx=opt.right?width-16-kx*s:16, by=H-18; el('path',{d:`M${bx} ${by-5}V${by}H${bx+kx*s}V${by-5}`,fill:'none',stroke:'var(--ink)','stroke-width':1.5},svg); el('text',{x:bx,y:by-10,'font-size':opt.fs,class:'halo'},svg).textContent=kx+' km (north up)';
+}
+const TY=[['grave','grave'],['vault','vault'],['cairn','cairn'],['camp','camp or boat place'],['relic','relic or record'],['bodies','bodies found (extra)']], CL=[['firsthand','firsthand'],['secondhand','secondhand'],['inference','inference'],['unclear','not clear which']];
+const HID=new Set(['bodies']), VIEWS=[];
+function shape(c,x,y,r){ if(c==='firsthand') return ['circle',{cx:x,cy:y,r:r}]; if(c==='secondhand') return ['rect',{x:x-r*.9,y:y-r*.9,width:r*1.8,height:r*1.8}];
+  return ['path',{d:c==='inference'?`M${x} ${y-r*1.15}L${x+r*1.1} ${y+r*.85}H${x-r*1.1}Z`:`M${x} ${y-r*1.25}L${x+r*1.25} ${y}L${x} ${y+r*1.25}L${x-r*1.25} ${y}Z`}]; }
+const SH={SUPSITE:'Su-pung-er\u2019s place',VAULTB:'Bayne\u2019s vault',CFCAMP:'Cape Felix camp',CFHILL:'Schwatka\u2019s pillar',BACKTENT:'tent, Hall 1866',NCAIRN3:'cairn 3 miles north',LVHILL:'hill grave',BURWC:'Burwash\u2019s cairn',ABOVEH:'meeting, Ag-loo-ka',H48:'Hobson\u2019s farthest',RAESITE:'Rae\u2019s death place',RAEISL:'Rae\u2019s island',USHIP:'ship at Utjulik',GSKEL:'McClintock\u2019s skeleton',INLAND5:'inland skeleton',TERRTENT:'the big tent',IRVING:'Irving\u2019s grave',TWOISL:'two small islands',WILMOT:'Wilmot & Crampton Bay',SUPMON:'Su-pung-er\u2019s monument'};
+const nice=p=>SH[p.id]||p.n.split(/[,(]/)[0].trim(), rowsOf=p=>new Set(p.m.flatMap(m=>m.ids)).size;
+function evidence(svg,X,Y,W0,H0,opt){
+  const top=el('g',{},svg), inB=(c,b)=>c.lon>b[0]&&c.lon<b[2]&&c.lat>b[1]&&c.lat<b[3];
+  const paint=()=>{ top.textContent=''; const R=5.2, G=[];
+    for(const p of D.ev){ const c=p.c[0], x=X(c.lon), y=Y(c.lat); if(x<0||y<0||x>W0||y>H0) continue; if(opt.frames&&Object.values(BOX).some(b=>inB(c,b))) continue;
+      const m=p.m.filter(q=>!HID.has(q.t)&&!HID.has(q.c)); if(!m.length) continue;
+      m.sort((a,b)=>TY.findIndex(t=>t[0]===a.t)-TY.findIndex(t=>t[0]===b.t));
+      const pos=[]; if(m.length===1) pos.push([0,0]); else for(let i=0,k=0,n=0,q=m.length>6?0:1;i<m.length;i++){ const cap=q?Math.max(m.length>6?q*6:m.length,1):1, rr=m.length>6?q*13.4:Math.max(7.4,6.9/Math.sin(Math.PI/m.length)); const a=2*Math.PI*n/Math.min(cap,m.length>6?Math.min(cap,m.length-k):cap)-Math.PI/2; pos.push(q?[rr*Math.cos(a),rr*Math.sin(a)]:[0,0]); if(++n>=cap){k+=n;n=0;q++;} }
+      const r=Math.max(...pos.map(q=>Math.hypot(q[0],q[1])))+R+3.5; G.push({p,c,m,pos,r,ax:x,ay:y,x,y}); }
+    for(let k=0;k<700;k++){ for(const g of G){ g.x+=(g.ax-g.x)*.03; g.y+=(g.ay-g.y)*.03; }
+      for(let i=0;i<G.length;i++) for(let j=i+1;j<G.length;j++){ const a=G[i],b=G[j]; let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy); const need=a.r+b.r+(opt.frames?4:19); if(d<need){ if(d<.01){ const w=i*2.4+j; dx=Math.cos(w);dy=Math.sin(w);d=1; } const s=(need-d)/2/d; a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s; } }
+      for(const g of G){ g.x=Math.min(W0-g.r-3,Math.max(g.r+3,g.x)); g.y=Math.min(H0-g.r-(opt.frames?3:14),Math.max(g.r+3,g.y)); } }
+    for(const g of G){ for(const o of g.p.c.slice(1)){ const x=X(o.lon),y=Y(o.lat); if(x<0||y<0||x>W0||y>H0) continue; const q=el('g',{class:'alt'},top);
+        el('path',{d:`M${g.ax} ${g.ay}L${x} ${y}`,stroke:'var(--ink)','stroke-opacity':.4,'stroke-width':1,'stroke-dasharray':'1.5 3',fill:'none','pointer-events':'none'},q); const e=el('circle',{cx:x,cy:y,r:4,fill:'var(--surface)',stroke:'var(--ink)','stroke-width':1.3},q);
+        hover(e,()=>[`${g.p.n}: other candidate position`,`${o.lat.toFixed(3)} N, ${(-o.lon).toFixed(3)} W, confidence ${o.conf}`,o.how,o.s]); } }
+    for(const g of G){ if(Math.hypot(g.x-g.ax,g.y-g.ay)>2) el('path',{d:`M${g.ax} ${g.ay}L${g.x} ${g.y}`,stroke:'var(--ink)','stroke-width':1,'stroke-opacity':.7,'pointer-events':'none'},top); el('circle',{cx:g.ax,cy:g.ay,r:2.4,fill:'var(--ink)','pointer-events':'none'},top); }
+    for(const g of G){ const q=el('g',{},top), all=g.p.c.length>1?`${g.p.c.length} candidate positions; drawn at the first`:'one position';
+      const h=el('circle',{cx:g.x,cy:g.y,r:g.r,fill:'var(--surface)','fill-opacity':.93,stroke:'var(--ink)','stroke-width':1.1,...(g.c.conf==='high'?{}:{'stroke-dasharray':g.c.conf==='medium'?'5 3':'1.5 2.6'})},q);
+      hover(h,()=>[g.p.n,`${g.c.lat.toFixed(3)} N, ${(-g.c.lon).toFixed(3)} W, confidence ${g.c.conf}`,g.c.how,g.c.s,all]);
+      g.m.forEach((m,i)=>{ const [n,a]=shape(m.c,g.x+g.pos[i][0],g.y+g.pos[i][1],R); const e=el(n,{...a,class:'mk',fill:`var(--${m.t})`,stroke:'var(--surface)','stroke-width':1},q);
+        hover(e,()=>[`${g.p.n}: ${TY.find(t=>t[0]===m.t)[1]}, ${CL.find(t=>t[0]===m.c)[1]}`,`${m.ids.length} row${m.ids.length>1?'s':''}: ${m.ids.slice(0,14).join(' ')}${m.ids.length>14?' and more':''}`,`Position confidence ${g.c.conf}: ${g.c.how}`,g.c.s]); });
+    }
+    const L=[]; for(const g of [...G].sort((a,b)=>b.r-a.r)){ if(opt.frames&&(g.p.m.length<2||opt.places[nice(g.p)])) continue; const s=nice(g.p), F=opt.frames?11:12, w=s.length*F*.53, h=F+1;
+      const C=[[g.x,g.y+g.r+F,'middle'],[g.x,g.y-g.r-4,'middle'],[g.x+g.r+4,g.y+4,'start'],[g.x-g.r-4,g.y+4,'end'],[g.x+g.r*.72+4,g.y-g.r*.72,'start'],[g.x+g.r*.72+4,g.y+g.r*.72+8,'start'],[g.x-g.r*.72-4,g.y-g.r*.72,'end'],[g.x-g.r*.72-4,g.y+g.r*.72+8,'end']].map(([x,y,a],i)=>{ const b=[a==='middle'?x-w/2:a==='end'?x-w:x,y-F+2]; const B=[b[0],b[1],b[0]+w,b[1]+h]; let k=i*2;
+        for(const o of G){ const dx=Math.max(B[0]-o.x,0,o.x-B[2]),dy=Math.max(B[1]-o.y,0,o.y-B[3]),d=Math.hypot(dx,dy); if(o!==g&&d<o.r) k+=60+3*(o.r-d); }
+        for(const q of L){ const ox=Math.min(B[2],q[2])-Math.max(B[0],q[0]),oy=Math.min(B[3],q[3])-Math.max(B[1],q[1]); if(ox>0&&oy>0) k+=40+ox; }
+        if(B[0]<2||B[2]>W0-2||B[1]<2||B[3]>H0-2) k+=200; return {x,y,a,B,k}; }).sort((a,b)=>a.k-b.k)[0];
+      if(C.k>60&&g.m.length<2) continue;
+      L.push(C.B); el('text',{x:C.x,y:C.y,'text-anchor':C.a,'font-size':F,class:'halo','pointer-events':'none'},top).textContent=s; }
+  }; VIEWS.push(paint); paint(); }
+function hover(e,f){ e.addEventListener('pointermove',v=>{ tip.textContent=''; f().forEach((s,i)=>{const d=document.createElement(i?'div':'b');d.textContent=s;tip.append(d);}); place(v.clientX,v.clientY); }); e.addEventListener('pointerleave',hide); }
+function place(x,y){ tip.style.display='block'; const r=tip.getBoundingClientRect(); tip.style.left=Math.max(8,Math.min(x+16,innerWidth-r.width-8))+'px'; tip.style.top=Math.max(8,Math.min(y+16,innerHeight-r.height-8))+'px'; }
+draw(document.getElementById('m1'),[-102.4,67.4,-93.4,70.62],760,{frames:true,fs:12.5,km:50,off:{Z03:[-26,0],Z04:[24,14],Z02:[-22,-4],Z13:[-28,-24],Z14:[-34,6],Z20:[60,-60]},places:{'Cape Felix':[12,-12],'Cape Francis Crozier':[-12,-12,'end','Cape Crozier'],'Cape Herschel':[-10,18,'end'],'Gjoa Haven':[12,14],'Montreal Island':[14,4],"O'Reilly Island":[-16,4,'end'],'Starvation Cove':[-12,20,'middle'],'Matty Island':[14,-10],'Cape Victoria':[14,-4],'Ships beset, as printed':[-14,-34,'middle','ships beset'],'Cape Colborne':[4,24],'Gladman Point':[0,26,'middle'],'Terror Bay':[-16,24,'end']}});
+draw(document.getElementById('m2'),BOX.A,620,{big:true,fs:11.5,km:20,places:{}});
+draw(document.getElementById('m3'),BOX.B,1180,{big:true,fs:11.5,km:20,places:{}});
+for(const [id,list] of [['ft',TY],['fc',CL]]) for(const [k,name] of list){ const l=document.createElement('label'), c=document.createElement('input'); c.type='checkbox'; c.checked=!HID.has(k); c.addEventListener('change',()=>{ c.checked?HID.delete(k):HID.add(k); VIEWS.forEach(v=>v()); });
+  const s=el('svg',{class:'k',viewBox:'0 0 16 16'}); const [n,a]=shape(id==='ft'?'firsthand':k,8,8,6); el(n,{...a,fill:id==='ft'?`var(--${k})`:'var(--ink2)'},s); l.append(c,s,name); document.getElementById(id).append(l); }
+document.getElementById('shz').addEventListener('change',e=>document.body.classList.toggle('nozones',!e.target.checked));
+document.getElementById('sha').addEventListener('change',e=>document.body.classList.toggle('noalt',!e.target.checked));
+for(const p of [...D.ev].sort((a,b)=>rowsOf(b)-rowsOf(a))) p.c.forEach((c,i)=>{ const r=document.createElement('tr'); [i?`${p.n} (candidate ${i+1})`:p.n,`${c.lat.toFixed(3)} N, ${(-c.lon).toFixed(3)} W`,c.conf,c.how,c.s,i?'as above':p.m.map(m=>`${m.t}, ${m.c}: ${m.ids.join(' ')}`).join('; ')].forEach(h=>{const d=document.createElement('td');d.textContent=h;r.append(d);}); document.getElementById('te').append(r); });
+document.getElementById('off').textContent=`Of ${D.tally.total} evidence rows, ${D.tally.plotted} are drawn in the five types and ${D.tally.bodies} more report bodies (off by default). Not drawn: ${D.tally.other} about ships, survivors, deaths, later searchers and other matters; ${D.tally.vague} that name only a stretch of coast, a region or no place; ${D.tally.unlocated} at places that could not be located; ${D.tally.excluded} set aside in the review. Places beyond the map edge are in the table only.`;
+function show(z,x,y){
+  tip.textContent=''; const b=document.createElement('b'); b.textContent=`${num(z.id)}. ${z.name}`; tip.append(b);
+  const p=document.createElement('div'); p.textContent=z.clear?`Clear-ground searches: ${z.clear}, last ${z.last}`:'No clear-ground search on record'; tip.append(p);
+  const u=document.createElement('ul'); for(const e of z.exp){const l=document.createElement('li'); l.textContent=`${e.name}, ${e.years}: ${W[e.weight]}`; u.append(l);} tip.append(u);
+  place(x,y);
+  mark(z.id,true);
+}
+function hide(){tip.style.display='none';mark(null);}
+function mark(id){document.querySelectorAll('.z').forEach(g=>g.classList.toggle('on',g.dataset.z===id));document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('on',r.id==='row'+id));}
+for(const z of D.zones){
+  const r=document.createElement('tr'); r.id='row'+z.id; const td=(h,c)=>{const t=document.createElement('td'); if(c)t.className=c; t.textContent=h; r.append(t); return t;};
+  const a=td(''); const i=document.createElement('span'); i.className='sw'; i.style.background=`var(--s${cls(z)})`; a.append(i,`${num(z.id)}. ${z.name}`);
+  td(z.clear||'none','n'); td(z.last||'-','n'); td(z.exp.map(e=>`${e.name} (${e.years}, ${W[e.weight]})`).join('; ')); td(z.gap); tb.append(r);
+  r.addEventListener('pointerenter',()=>mark(z.id)); r.addEventListener('pointerleave',()=>mark(null));
+}
+[...new Set(D.zones.flatMap(z=>z.exp.map(e=>e.name)))].sort().forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;sel.append(o);});
+sel.addEventListener('change',()=>document.querySelectorAll('.z').forEach(g=>{const z=D.zones.find(q=>q.id===g.dataset.z);g.classList.toggle('dim',!!sel.value&&!z.exp.some(e=>e.name===sel.value));}));
+[`Of ${D.count.rows} rows in the table, ${D.count.mapped} name ground that could be placed in a zone. ${D.count.repeats} repeat a search already in another row. The rest are plans, general remarks, places never reached, or ground outside the area.`,
+ 'Evidence types come from the first words of each row\u2019s description. Boat places count as camps, records and caches as relics, markers and monuments as cairns, \u201cvault or grave\u201d as a vault. Ships are not drawn.',
+ 'Evidence positions come from data/gazetteer.csv. Some are database or printed positions; others are estimates worked out from a cited distance and bearing. Where sources disagree, the first candidate carries the marks and the others are open rings; that order is a judgement, not a finding.',
+ 'One find can appear in several rows, because several people described it. Count places, not marks.',
+ 'Weights: weak = under snow, in passing, or one spot; moderate = on foot with the ground mostly or wholly clear, or a modern survey; strong = a known site dug or recorded in detail. A strong mark covers that site only, not the zone. Visits by Inuit to known places are listed with no weight: they are testimony, not searches.',
+ 'Many modern papers do not state the season or snow. Those surveys are counted as clear ground; that is an assumption.',
+ 'Missed sites are on record even on clear ground. In Erebus Bay, Schwatka missed two sites in July 1879 and the 1982 survey missed two within about 3 km. A search that found nothing lowers a zone\u2019s chance; it does not remove it.',
+ 'Headland positions come from the Canadian Geographical Names Database. Crosses are positions as printed in the old sources. Those longitudes run about 20\u2032 too far west here, so the ships\u2019 position probably does too.',
+ 'The coastline is Natural Earth 1:10 million (public domain). It is generalised: headlands sit up to about 2 km from its shore, and small islands such as the Todd Islets are missing. Use it for orientation, not to place a site.',
+ 'Cape Herschel is measured from Stenton\u2019s 2014 map (about 2 km). Burwash\u2019s printed longitude, used before, is about 16 minutes too far west.',
+ 'Cape Crozier is placed at the gazetteer\u2019s \u201cCape Francis Crozier\u201d, which lies within 2 km of the island\u2019s westernmost point on this coastline. McClintock\u2019s printed position for the western extreme, 69\u00b0 08\u2032 N, 100\u00b0 08\u2032 W, falls well out to sea.'
+].forEach(t=>{const l=document.createElement('li');l.textContent=t;document.getElementById('notes').append(l);});
+</script>
+</body>
+</html>

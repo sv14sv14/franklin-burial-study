@@ -1,0 +1,327 @@
+{
+  "about": "Text of the click panels of docs/index.html (built by scripts/build_final_map.ps1). One entry per report area of data/scoring_weights.json (N, N1, N2, N3, S1 to S5, U1, U2) and three entries that are not scored (SEA, ABOARD, OUTSIDE). The For and Against points are transcribed from notes/ranked_zones.md sections 1, 3, 4 and 6; do not add a claim here that is not there. Every citation gives the row id, the source and the page. A token in braces is filled in by the build script from gis/scoring/run_A_north_areas.csv (A) or run_B_erebus_bay_areas.csv (B), so the figures cannot disagree with the tables: {A.N1.land_km2} is column land_km2 of row N1 in run A; {A.S2.times_grid_average:1} is rounded to one decimal; {A.N1.from.SUP} is the percentage for SUP in column testimony_from. Figures typed as plain numbers come from the stress test and are not in those tables. Two asterisks mark bold. 'The analyst' is the AI assistant (Claude) that did the analysis; 'the project owner' is the person who directed it.",
+  "written_for": { "A.N.share_pct": "38.5", "B.N.share_pct": "37.7" },
+  "against_all": {
+    "title": "Against every land area alike",
+    "points": [
+      "Captain Kilmer, who knew Hall and had met Su-pung-er, wrote in 1868 that there was “not one word of truth” in the story of a body carried ashore (E0878, Taichman 2024, sec. Discussion; text L79), and he did not believe Su-pung-er (E0941, Taichman 2023, p. 4; text L47).",
+      "Schwatka found no trace of the graves of any of the 24 dead of 1846-48 between Cape Felix and Collinson Inlet (E0470, Schwatka 1880, p. 253; text L120)."
+    ]
+  },
+  "apart_note": "No account names this ground, and the search record for it is a few passing visits. It scores on terrain, nearness to the ships and the absence of evidence, so its share measures how much such ground there is, not how likely it is.",
+  "areas": [
+    {
+      "id": "N",
+      "kind": "area",
+      "name": "Northern block: the coast from Cape Maria Louisa round Cape Felix to Cape Sidney",
+      "summary": "Nearest land to the ships; the camp; good ground; one bare-ground search (1879), which was for this grave and found nothing; no account names Cape Felix.",
+      "limits": "The coast from Cape Maria Louisa round Cape Felix to Cape Sidney, in three parts. The core (N1) is the ground within 5 km of Cape Felix. The west flank (N2) is the coastal band from the core by Wall Bay to Cape Maria Louisa. The north flank (N3) is the coastal band from the core to Cape Sidney. The bands reach 4 km from the line of the coast.",
+      "limits_basis": [
+        "Cape Maria Louisa is where the 1982 survey began (S285, Stenton 2017, p. 208; text L86), so the search record changes there. Cape Sidney is as far along the north coast as Hobson and Schwatka's party are recorded (S071, Hobson 1859, p. 513; text L32; S161, Gilder 1881, ch. VIII; text L3046).",
+        "The headlands are placed as the Canadian Geographical Names Database gives them: Cape Felix 69.9 N, 97.967 W; Cape Maria Louisa 69.75 N, 98.25 W; Cape Sidney 69.85 N, 97.667 W. The database rounds its positions, so the limits are estimates, good to about 2 km.",
+        "The limits were chosen by the analyst and accepted by the project owner on 2026-12-24. The block is a way of adding up, not a finding: move the southern limit and the share moves with it. Its southern neighbour scores as much per km², so the limit at Cape Maria Louisa does not divide high score from low."
+      ],
+      "for": [
+        "**Nearest land to the ships.** Its ground is 25 to 40 km from the printed position of 28 May 1847 (E0114, McClintock 1859, ch. XV; text L7136), two weeks before the death. That position is from the Victory Point Note. The same entry of the Note says the winter of 1846-47 was spent at Beechey Island, which is its known error: the Beechey winter was 1845-46.",
+        "**The one shore site presumed to predate the desertion is in it:** the Cape Felix camp (E1147, Stenton 2020, p. 8; text L112). “Presumed” is the authors' word, and the row is an inference. The camp is not scored as testimony: it is a camp, not an account of a burial. It is the reason for having a distance factor at all.",
+        "**Both vault stories can be read as pointing here.** Su-pung-er's stones and pillar were “near the North extreme” of the island (E0925, Taichman 2023, p. 3; text L38), firsthand, through Hall's interpreters; a quarter of his weight is put here in run A, none in run B. The Bayne informant was “at the north end of the island” (E0851, Burwash 1931, p. 115; text L1214); he is secondhand for the burial itself (E0850, Burwash 1931, p. 115; text L1214).",
+        "**About a third of its land is vault ground** ({A.N.vault_ground_km2} of {A.N.land_km2} km²).",
+        "**One bare-ground search on record,** that of 1879. The 1982 survey began at its southern limit (S285, Stenton 2017, p. 208; text L86)."
+      ],
+      "against": [
+        "**That one search was for exactly this grave, and found nothing** (see the core, N1).",
+        "**It leads on nearness, terrain and its size more than on what was said.** With testimony and searches switched off it still holds 27% of the score. On testimony and searches alone it holds 16% (run A) and 13% (run B), which is 1.9 and 1.6 times the average, and Victory Point with Crozier's Landing scores 3.5 and 2.5 times (figures from the stress test of the weights).",
+        "**Hall understood Su-pung-er's place to be near Victory Point,** which is outside the block (see S2). Three quarters of his weight goes there in run A.",
+        "**“Thinly searched” is partly a gap in what is held.** About a dozen reports of fieldwork on this coast after 1930 have been listed and not yet read."
+      ],
+      "notes": [
+        "**How firm is it?** The block is the largest ranked area in 59 of 59 variations of the weights in run A and in 57 of 59 in run B. The two exceptions are run B on testimony alone and on testimony and searches alone, where Erebus Bay holds more.",
+        "Its lead per km² is not firm. The block as a whole is first per km² in only 21 (run A) and 26 (run B) of the 59 variations; in the others the stretches south of it are denser. That depends on how far the ships' nearness is allowed to count, on where Su-pung-er's place is put, and on how much ground with no account counts for. The second of these is the one a source could settle (Hall's journal for 4 June 1866)."
+      ]
+    },
+    {
+      "id": "N1",
+      "kind": "area",
+      "name": "Core: Cape Felix and the camp, within 5 km of the cape",
+      "summary": "The nearest part of the block and its best ground. Searched for exactly this grave on bare ground in 1879, and nothing found. No account of a burial names Cape Felix.",
+      "limits": "The ground within 5 km of Cape Felix, which takes in the camp.",
+      "limits_basis": [
+        "Search zone Z01. The Cape Felix camp lies in it (E0184, Hobson 1859, p. 514; text L37).",
+        "Cape Felix is placed at 69.9 N, 97.967 W, as the Canadian Geographical Names Database gives it. The database rounds its positions, so the limit is an estimate, good to about 2 km."
+      ],
+      "for": [
+        "The nearest part of the block: about {A.N1.km_from_ships} km from the ships.",
+        "Men lived ashore here. Hobson found three tent places with officers' gear and a cairn first built not less than 8 feet high (E0184, E0188, E0182, Hobson 1859, p. 514; text L37, L39, L35).",
+        "Schwatka took down a well-built pillar seven feet high on a prominent hill about two miles back from the coast (E0592, Gilder 1881, ch. VIII; text L3052). Its position is an estimate (gazetteer place CFHILL, medium confidence), and that estimate falls in the core.",
+        "The best ground in the block: {A.N1.vault_ground_km2} of {A.N1.land_km2} km² is vault ground.",
+        "The densest ground in the grid in both runs, and in 49 (run A) and 51 (run B) of the 59 variations of the weights."
+      ],
+      "against": [
+        "**Searched for exactly this, on bare ground, and nothing found.** Schwatka's party spent 3 to 7 July 1879 here and left “reluctantly satisfied that Sir John Franklin had not been buried in that vicinity” (E0594, Gilder 1881, ch. IX; text L3080). Limits: two of the days were foggy (S158, S159, Gilder 1881, ch. VIII; text L3029, L3038), and it is the only bare-ground search on record here.",
+        "Hobson dug round the cairn in 1859 and found nothing buried (E0183, Hobson 1859, p. 514; text L36), but under snow (E0184, Hobson 1859, p. 514; text L37).",
+        "**No account of a burial names Cape Felix.** The core's testimony is the edge of two loose placings: Su-pung-er's “north extreme” ({A.N1.from.SUP}% of it in run A) and the Bayne informant's “north end of the island” ({A.N1.from.BAYNE}%, and all of it in run B). Its testimony factor is {A.N1.testimony} (run A) and {B.N1.testimony} (run B), against {A.S2.testimony} and {B.S2.testimony} at Victory Point and Crozier's Landing. It leads on nearness and ground.",
+        "The Bayne story has the body put in “an opening in the rock”. Whether Cape Felix has rock in place is not known from the sources held; at Victory Point Burwash found none (E0831, Burwash 1931, p. 92; text L951)."
+      ]
+    },
+    {
+      "id": "N2",
+      "kind": "area",
+      "name": "West flank: Cape Felix by Wall Bay to Cape Maria Louisa",
+      "summary": "Rests on one secondhand account, the Bayne story. Walked twice on bare ground in 1879. The least vault ground in the block.",
+      "limits": "The coastal band from the core by Wall Bay to Cape Maria Louisa, reaching 4 km from the line of the coast.",
+      "limits_basis": [
+        "The part of search zone Z02 north of Cape Maria Louisa, where the 1982 survey began (S285, Stenton 2017, p. 208; text L86). North of that cape the only bare-ground search on record is that of 1879 (S156, Gilder 1881, ch. VIII; text L2988; S165, Gilder 1881, ch. X; text L3333).",
+        "Cape Maria Louisa is placed at 69.75 N, 98.25 W, as the Canadian Geographical Names Database gives it. The database rounds its positions, so the limit is an estimate, good to about 2 km."
+      ],
+      "for": [
+        "{A.N2.km_from_ships} km from the ships, on the stretch the Bayne informant's “north end of the island” covers (E0851, Burwash 1931, p. 115; text L1214).",
+        "The 1982 survey began at Cape Maria Louisa (S285, Stenton 2017, p. 208; text L86), so 1879 is the only bare-ground search of the flank on record."
+      ],
+      "against": [
+        "**It rests on one secondhand account.** The Bayne story supplies {A.N2.from.BAYNE}% (run A) and all (run B) of its testimony, and that story reached paper sixty years after Bayne heard it.",
+        "Walked on bare ground twice in 1879: north on 30 June to 3 July, finding no traces until the camp (S156, Gilder 1881, ch. VIII; text L2988), and south from 7 July in three lines about a mile apart (S165, Gilder 1881, ch. X; text L3333). Three lines a mile apart can miss a flat grave between them.",
+        "The least vault ground in the block: {A.N2.vault_ground_km2} of {A.N2.land_km2} km²."
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "area",
+      "name": "North flank: Cape Felix to Cape Sidney",
+      "summary": "In the block on nearness, good ground and the absence of searching. A place worth looking at, not a place with evidence.",
+      "limits": "The coastal band along the north coast from the core to Cape Sidney, reaching 4 km from the line of the coast.",
+      "limits_basis": [
+        "The part of search zone Z13 that Hobson and Schwatka's party passed (S071, Hobson 1859, p. 513; text L32; S161, Gilder 1881, ch. VIII; text L3046).",
+        "Cape Sidney is placed at 69.85 N, 97.667 W, as the Canadian Geographical Names Database gives it. The database rounds its positions, so the limit is an estimate, good to about 2 km."
+      ],
+      "for": [
+        "As near the ships as the west flank ({A.N3.km_from_ships} km), and Su-pung-er's words do not say which side of the cape he was on (E0925, Taichman 2023, p. 3; text L38).",
+        "Hardly searched. Hobson sledged along this shore from Cape Sidney to Cape Felix on 30 April and 1 May 1859, over lately fallen snow (S071, Hobson 1859, p. 513; text L32). In 1879 one detachment went “around the point toward Cape Sidney” on a day of thick fog (S159, Gilder 1881, ch. VIII; text L3038). Rasmussen sledged past on spring ice in 1923 and was not looking (S359, Rasmussen 1931, p. 44; text L497). No bare-ground search beyond the first few miles from Cape Felix is in the table (search zone Z13).",
+        "Good ground: {A.N3.vault_ground_km2} of {A.N3.land_km2} km² is vault ground, nearly the share of the core."
+      ],
+      "against": [
+        "No account names this side. No camp, cairn or relic is recorded here in the tables held.",
+        "It has {A.N3.share_of_testimony_pct}% (run A) and {B.N3.share_of_testimony_pct}% (run B) of the testimony in the grid. In run A, {A.N3.from.SUP}% of that is the outer edge of Su-pung-er's “north extreme”, placed by the analyst at Cape Felix with a 5 km spread.",
+        "So it is in the block on nearness, good ground and the absence of searching. That makes it a place worth looking at, not a place with evidence. In proportion it lost most when the settings were decided: from 9.7% to {A.N3.share_pct}% in run A, and from 8.8% to {B.N3.share_pct}% in run B."
+      ]
+    },
+    {
+      "id": "S1",
+      "kind": "area",
+      "name": "Cape Maria Louisa to Victory Point",
+      "summary": "It takes the spread of the accounts centred on Victory Point and on “the north end of the island”. No account names this stretch itself.",
+      "limits": "The coastal band from Cape Maria Louisa to Victory Point, reaching 4 km from the line of the coast.",
+      "limits_basis": [
+        "The part of search zone Z02 that the 1982 survey also covered (S285, Stenton 2017, p. 208; text L86).",
+        "The headlands are placed as the Canadian Geographical Names Database gives them, rounded, so the limits are estimates, good to about 2 km."
+      ],
+      "for": [
+        "It holds {A.S1.share_of_testimony_pct}% (run A) and {B.S1.share_of_testimony_pct}% (run B) of all the testimony weight in the grid, nearly as much as the whole block. It is the southern end of the stretch on which the Bayne story is placed (E0851, Burwash 1931, p. 115; text L1214). It takes the northern side of Su-pung-er's place “above Back's Bay, not far from Victory Point” (E1132, Stenton 2020, p. 5; text L89), which is {A.S1.from.SUP}% of its testimony in run A. And it is within reach of the monument at Point Victory that In-nook-poo-zhee-jook spoke of at second hand (E0441, Nourse 1879, p. 609; text L22478).",
+        "38 to 48 km from the ships."
+      ],
+      "against": [
+        "No account names this stretch itself. Its testimony is the spread of accounts centred on Victory Point and on the “north end of the island”.",
+        "Walked in 1879 (S165, Gilder 1881, ch. X; text L3333) and surveyed in 1982 (S285, Stenton 2017, p. 208; text L86). The 1982 results for it are not in the paper held (search zone Z02). The searches of 1930 and 2006 reach about a third of it.",
+        "Little vault ground: {A.S1.vault_ground_km2} of {A.S1.land_km2} km²."
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "area",
+      "name": "Victory Point and Crozier's Landing",
+      "summary": "Where Hall understood Su-pung-er's place to be. The most searched ground on this coast, and more searches not yet read.",
+      "limits": "The coastal band from Victory Point to Cape Jane Franklin, which takes in Crozier's Landing; it reaches 4 km from the line of the coast.",
+      "limits_basis": [
+        "Search zone Z03.",
+        "The headlands are placed as the Canadian Geographical Names Database gives them, rounded, so the limits are estimates, good to about 2 km."
+      ],
+      "for": [
+        "**It is where Hall understood Su-pung-er's place to be.** Su-pung-er marked a tent “above Back's Bay, not far from Victory Point” on Hall's chart (E1132, Stenton 2020, p. 5; text L89); Hall wrote of a vault “a little way inland or eastward of Cape Victory” (E0366, Nourse 1879, p. 417 (inferred); text L4628); the pillar model was catalogued as found “near Victory point” (E0937, Taichman 2023, p. 4; text L53). Burwash and Jamme's sketch put the Bayne vault here too (E0844, E0846, Burwash 1931, p. 112, p. 114; text L1184, L1207).",
+        "The highest testimony factor of any area: {A.S2.testimony} (run A) and {B.S2.testimony} (run B).",
+        "Per km² it scores {A.S2.times_grid_average:1} (run A) and {B.S2.times_grid_average:1} (run B) times the average, more than the block as a whole."
+      ],
+      "against": [
+        "Victory Point is 47 km from the ships. Its distance factor is {A.S2.distance}, against {A.N1.distance} in the core.",
+        "**It is the most searched ground on this coast.** Schwatka's party “made a particularly extended search” and saw no grave (E0570, Gilder 1881, ch. VII; text L2556); Burwash searched the higher ground on 5-6 September 1930 and found no trace of the cairns or graves of the Jamme document (E0832, S240, Burwash 1931, p. 92; text L951); Beattie surveyed in 1982 (S285, Stenton 2017, p. 208; text L86); Dyke and Savelle drove the raised beaches in July 2006 (S360, Dyke 2009, p. 372; text L20). Its searches factor is {A.S2.searches} (run A) and {B.S2.searches} (run B), the lowest in the north.",
+        "**And the searches held are not all there are.** The ground around Victory Point and Crozier's Landing has been searched many times over the years (S269, Taichman 2023, p. 3; text L46), in reports that are listed and not yet read. They can only lower it.",
+        "Burwash found no rock in place (E0831, Burwash 1931, p. 92; text L951)."
+      ],
+      "notes": [
+        "**This is the area that the decisions on the settings raised most:** from 2.6% of the score to {A.S2.share_pct}% in run A, and from 1.7 to {A.S2.times_grid_average:1} times the average. It rests on two of those decisions. With Su-pung-er put half at Cape Felix and half here it holds 6.9%; with ground that no account names counted at a quarter, 3.7%. With the searches made twice as telling it holds 4.8%."
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "area",
+      "name": "Cape Jane Franklin, Back Bay and Collinson Inlet",
+      "summary": "The crews were on this shore in May 1847. It ranks by share only because it is large.",
+      "limits": "The coastal band from Cape Jane Franklin round Back Bay and Collinson Inlet to Gore Point, reaching 4 km from the line of the coast.",
+      "limits_basis": [
+        "Search zone Z04.",
+        "The headlands are placed as the Canadian Geographical Names Database gives them, rounded, so the limits are estimates, good to about 2 km."
+      ],
+      "for": [
+        "The crews were on this shore in May 1847. McClintock records a second paper left by Gore's party “upon the south side of Back Bay” (McClintock 1859, ch. XVI; text L7579); where on that shore is not stated.",
+        "In run A it takes the southern side of Su-pung-er's placing above Back Bay (E1132, Stenton 2020, p. 5; text L89), which is {A.S3.from.SUP}% of its testimony."
+      ],
+      "against": [
+        "About {A.S3.km_from_ships} km from the ships on average.",
+        "The shore was searched in 1879 and in part in 1930 and 2006, and the 1982 survey passed through; the head and south shore of the inlet are hardly described (search zone Z04).",
+        "Per km² it scores about the average for the grid in run A and below it in run B. It ranks by share only because it is large."
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "area",
+      "name": "Franklin Point to Le Vesconte Point",
+      "summary": "No account names it.",
+      "limits": "The coastal band from Gore Point by Franklin Point to Le Vesconte Point, reaching 4 km from the line of the coast.",
+      "limits_basis": [
+        "Search zone Z05.",
+        "The headlands are placed as the Canadian Geographical Names Database gives them, rounded, so the limits are estimates, good to about 2 km."
+      ],
+      "points": [
+        "No account names it.",
+        "Walked in 1879 and surveyed in 1982; the 1982 results for it are not in the paper held (search zone Z05).",
+        "About {A.S4.km_from_ships} km (run A) and {B.S4.km_from_ships} km (run B) from the ships on average, and little vault ground ({A.S4.vault_ground_km2} of {A.S4.land_km2} km²).",
+        "Per km² it scores {A.S4.times_grid_average:1} (run A) and {B.S4.times_grid_average:1} (run B) of the grid average."
+      ]
+    },
+    {
+      "id": "S5",
+      "kind": "area",
+      "name": "Erebus Bay",
+      "summary": "Counts only in run B, the what-if. No source places Su-pung-er's structure there.",
+      "limits": "The coastal band from Le Vesconte Point round the bay shore, by the boat place NgLj-2, to Little Point, reaching 5 km from the line of the coast.",
+      "limits_basis": [
+        "Search zone Z06.",
+        "The headlands are placed as the Canadian Geographical Names Database gives them, rounded, so the limits are estimates, good to about 2 km."
+      ],
+      "for_title": "For, in run B only",
+      "for": [
+        "It is the assumed position of Su-pung-er's place in run B. That run is a what-if: no row of the evidence table puts his structure there."
+      ],
+      "against": [
+        "About 108 km from the ships at the boat places; the core of the block is about {A.N1.km_from_ships} km. The bay's distance factor is {A.S5.distance}, against {A.N1.distance} in the core.",
+        "The best-studied ground on the island, and the most searched: four expeditions on clear ground or digging.",
+        "Little vault ground: {A.S5.vault_ground_km2} of {A.S5.land_km2} km².",
+        "No source places Su-pung-er there.",
+        "Everyone found at NgLj-2 was put under 50 at death (E1103, Keenleyside 1997, p. 38; text L33, the authors' estimate)."
+      ],
+      "notes": [
+        "Moving Su-pung-er to Erebus Bay lifts the bay from {A.S5.share_pct}% to {B.S5.share_pct}% of the score, and it holds {B.S5.share_of_testimony_pct}% of all the testimony weight in that run. It still scores about half the grid average per km².",
+        "If Su-pung-er's structure really was in Erebus Bay, it was 108 km from where the ships lay when Franklin died, which argues that it was not Franklin's grave. That is the analyst's inference; no source says it."
+      ]
+    },
+    {
+      "id": "U2",
+      "kind": "area",
+      "name": "Interior: ground outside the coastal zones",
+      "summary": "The model's default: no account reaches it and it is hardly searched. It holds a large share because there is a lot of it.",
+      "limits": "All the ground in the grid outside the coastal areas: the northern interior (search zone Z14) and the ground in no search zone.",
+      "limits_basis": [
+        "Search zone Z14 and the ground in no search zone. It also takes in about 3 km² of land in the north-east corner of the grid that lies outside every coastal zone.",
+        "Listed apart from the ranking by decision of the project owner (2026-12-23)."
+      ],
+      "points": [
+        "No account reaches it. Both vault stories put the place close to the shore: the tent “near the sea ice” and the stones a little inland of it (E0925, Taichman 2023, p. 3; text L38; E0931, Taichman 2023, p. 7; text L73); the camp a quarter of a mile from the beach (E0852, Burwash 1931, p. 115; text L1215).",
+        "One crossing in 1859 and one hill visited in 1879 are all that is on record (S064, McClintock 1859, ch. XVI; text L7688; S168, Gilder 1881, ch. X; text L3378).",
+        "It holds {A.U2.share_pct}% of the score because there is a lot of it: {A.U2.land_km2} km², three fifths of the land in the grid. Per km² it scores {A.U2.times_grid_average:1} of the average. Treat it as the model's default, not a lead.",
+        "The testimony that spills into it is the outer edge of footprints centred on the shore. No account names inland ground.",
+        "Its best ground is the hills 7 km south-west of Cape Sidney."
+      ]
+    },
+    {
+      "id": "U1",
+      "kind": "area",
+      "name": "East coast south of Cape Sidney, as far as the grid reaches",
+      "summary": "No account names it, and it is hardly searched. Good ground, at the edge of the terrain raster.",
+      "limits": "The coastal band of the east coast from Cape Sidney toward Port Parry, reaching 4 km from the line of the coast. The grid ends part of the way to Port Parry.",
+      "limits_basis": [
+        "The part of search zone Z13 south of Cape Sidney that lies inside the grid.",
+        "Listed apart by the same test as the interior; confirmed by the project owner, 2026-12-23.",
+        "Cape Sidney is placed at 69.85 N, 97.667 W, as the Canadian Geographical Names Database gives it. The database rounds its positions, so the limit is an estimate, good to about 2 km."
+      ],
+      "points": [
+        "No account names it. Past Cape Sidney itself, the only visit on record inside the grid is Rasmussen's sledge journey of 1923 (S359, Rasmussen 1931, p. 44; text L497).",
+        "Good ground ({A.U1.vault_ground_km2} of {A.U1.land_km2} km² is vault ground), {A.U1.km_from_ships} km from the ships on average, and {A.U1.times_grid_average:1} (run A) and {B.U1.times_grid_average:1} (run B) times the average score per km².",
+        "It lies at the edge of the raster, so how much more ground like it there is beyond is not known. One version of Su-pung-er's story puts a monument farther along this coast, “between Port Parry and Cape Sabine” (E0294, Nourse 1879, p. 276; text L3276), which is outside the grid."
+      ]
+    },
+    {
+      "id": "SEA",
+      "kind": "set_aside",
+      "name": "Sea burial through the ice in Victoria Strait",
+      "summary": "Set aside by decision, not scored. The evidence held neither supports nor excludes it.",
+      "status": "Set aside by decision of the project owner (2026-12-23). Not modelled, not scored and not ranked. It stays on the list until evidence removes it.",
+      "sections": [
+        {
+          "title": "The reason given for setting it aside",
+          "points": [
+            "Nothing would be recoverable. A body put through the ice in Victoria Strait in June 1847 leaves no site. No search can test it, so a model of it could not change where anyone looks. The ice-drift step of the analysis was skipped for the same reason."
+          ]
+        },
+        {
+          "title": "How far that reason goes",
+          "points": [
+            "It is a reason to stop modelling. It is not evidence about what happened, and it should not be read as if it were. “Not recoverable” says nothing about likelihood.",
+            "The evidence held neither supports nor excludes a sea burial."
+          ]
+        },
+        {
+          "title": "What the evidence table holds",
+          "points": [
+            "The idea rests on four statements, none from a witness: Schwatka's inference from finding no graves (E0471, Schwatka 1880, p. 253; text L120), Murchison's passing phrase (E0070, McClintock 1859, Preface; text L302), Taichman's argument from naval custom (E0870, Taichman 2024, sec. Discussion; text L71), and an unnamed clergyman-historian reported by Jamme (E0920, Taichman 2024, sec. Appendix 2, [Jamme's] DISCUSSION; text L270).",
+            "No Inuit account describes a burial through the ice.",
+            "The only contemporary record of the death says nothing of burial at all (E0118, McClintock 1859, ch. XV; text L7200)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ABOARD",
+      "kind": "set_aside",
+      "name": "Body kept aboard HMS Erebus",
+      "summary": "Set aside by decision, not scored. The wreck is only partly excavated.",
+      "status": "Set aside by decision of the project owner (2026-12-23). Not modelled, not scored and not ranked. It stays on the list until evidence removes it.",
+      "sections": [
+        {
+          "title": "The reason given for setting it aside",
+          "points": [
+            "HMS Erebus has been explored by Parks Canada."
+          ]
+        },
+        {
+          "title": "How far that reason goes",
+          "points": [
+            "It is a reason to stop modelling. It is not evidence about what happened, and it should not be read as if it were.",
+            "The wreck has been only partly excavated. **Not yet sourced:** a web check on 2026-12-23 found that Parks Canada's season pages report excavation through 2024 in parts of the lower deck only (two officers' cabins, the captain's steward's pantry, a seaman's chest), report no excavation of the captain's cabin at the stern, and do not say whether human remains have been found. That is silence, not a negative. Those pages are not among the sources held by the project and were read by a research helper, so treat this statement as unchecked."
+          ]
+        },
+        {
+          "title": "What the evidence table holds",
+          "points": [
+            "The testimony held speaks of one dead man aboard the ship that reached Utjulik, a very large man (E0083, McClintock 1859, ch. XIII; text L6443; E0141, McClintock 1859, ch. XV; text L7500; E0332, Nourse 1879, p. 404; text L4524; E0339, Nourse 1879, p. 405; text L4530). All four accounts are secondhand or unclear, and nothing identifies the man.",
+            "Other accounts differ: no body about the ship (E0402, Nourse 1879, p. 592; text L22360), or many dead in their beds (E1172, Rasmussen 1931, p. 130; text L1953)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OUTSIDE",
+      "kind": "not_scored",
+      "name": "Ground outside the grid",
+      "summary": "Not scored because there is no terrain raster for it, not because it is unlikely.",
+      "status": "Not scored. The scoring covers only the ground inside the terrain raster: Cape Felix to Erebus Bay, and the north coast as far east as about Cape Sidney.",
+      "sections": [
+        {
+          "title": "What this means",
+          "points": [
+            "The grid is not the island. Ground outside it scores nothing because it was not scored, not because it is unlikely.",
+            "That includes the north-east coast past Cape Sidney, where one version of Su-pung-er's story puts a monument “between Port Parry and Cape Sabine” (E0294, Nourse 1879, p. 276; text L3276); Terror Bay; and the rest of the island.",
+            "The east coast south of Cape Sidney (U1) lies at the edge of the raster, so how much more ground like it there is beyond is not known."
+          ]
+        }
+      ]
+    }
+  ]
+}

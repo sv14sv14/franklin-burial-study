@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is Sir John Franklin buried? Candidate burial zones on King William Island</title>
+<meta name="description" content="An interactive map of candidate burial zones for Sir John Franklin on north-west King William Island: a relative score for every 500 m cell, the evidence behind each area, the ground already searched, the wrecks and the ships' positions. The zones are the ranking; the numbered pins are single positions inside them, and none is offered as the grave.">
+<!-- Built by scripts/build_final_map.ps1 from scripts/final_map_template.html. Do not edit docs/index.html by hand. -->
+<style>
+:root{color-scheme:light;--page:#f5f5f3;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#e4e4e0;--rule:#c8c8c3;--out:#d9dde0;--sea:#e8f1f8;--land:#f7f6f2;--shore:#86837a;--track:#ebe9e3;
+--h0:#d69865;--h1:#c97e42;--h2:#b76524;--h3:#a14f11;--h4:#863b05;--h5:#672905;--h6:#461906;
+--z0:rgba(110,112,120,.16);--z1:#77aae3;--z2:#4081d2;--z3:#1759ae;--z4:#0a3673;
+--direct:#6a4ce2;--practice:#008a17;--ship:#f2a600;--retreat:#ee7fac;--search:#2b2b2b;--exclude:#7d7d7d;--focus:#1757ac;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+a{color:#0f4a96}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:8px 12px;z-index:20}
+.skip:focus{left:8px;top:8px}
+header.top{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+h1{font-size:19px;line-height:1.25;margin:0;font-weight:650}
+.brand p{margin:1px 0 0;color:var(--ink2);font-size:13.5px}
+nav.files{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;align-items:center}
+button{font:inherit;color:inherit}
+.btn{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;cursor:pointer}
+.btn:hover{background:var(--page)}
+main{flex:1;min-height:0;display:flex}
+.mapwrap{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;background:var(--out);overflow:hidden}
+.mapbox{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+#map.dragging{cursor:grabbing}
+#map.point{cursor:pointer}
+#map:focus-visible{box-shadow:inset 0 0 0 3px var(--focus)}
+#svg{display:block;width:100%;height:100%}
+.ns{vector-effect:non-scaling-stroke}
+#heat{image-rendering:pixelated}
+text{font-family:inherit;fill:var(--ink)}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:3.2px;stroke-linejoin:round}
+.lab{font-size:11.5px;fill:#3d3d3d;pointer-events:none}
+.lab.big{font-size:12.5px;letter-spacing:.14em;fill:#6a6a6a;font-style:italic}
+.lab.sea{fill:#5a7184}
+.tag{cursor:pointer}
+.tag rect{fill:#fff;stroke:var(--ink);stroke-width:1}
+.tag text{font-size:11px;font-weight:650}
+.tag.block rect{fill:var(--ink)}
+.tag.block text{fill:#fff;font-size:12px}
+.tag.soft rect{fill:rgba(255,255,255,.9);stroke:var(--ink2);stroke-dasharray:3 2}
+.tag.soft text{font-weight:500;fill:var(--ink2)}
+.pin{cursor:pointer}
+.pin text{font-size:9.5px;font-weight:650;fill:#191919;pointer-events:none;font-variant-numeric:tabular-nums}
+.pin.top text{font-size:11px;fill:#fff}
+.pin .ring{display:none}
+.pin.sel .ring{display:inline}
+aside{width:452px;max-width:44vw;overflow:auto;background:var(--surface);border-left:1px solid var(--line);scroll-behavior:auto}
+aside:focus{outline:none}
+.view{padding:16px 18px 40px}
+h2{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:650}
+h3{font-size:14.5px;margin:20px 0 6px;font-weight:650}
+h4{font-size:13.5px;margin:14px 0 4px;font-weight:650}
+p{margin:0 0 9px}
+ul{margin:0 0 10px;padding-left:19px}
+li{margin:0 0 6px}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.first{background:#faf6ee;border:1px solid #eadfca;border-radius:8px;padding:12px 14px 6px;margin-bottom:18px}
+.first h2{font-size:15.5px}
+.first ul{font-size:13.5px;padding-left:17px}
+.first li{margin-bottom:5px}
+.alist{list-style:none;margin:0;padding:0}
+.alist li{margin:0}
+.grp{font-size:12.5px;color:var(--ink2);margin:14px 0 4px;font-weight:600}
+.aitem{display:grid;grid-template-columns:44px 1fr;gap:0 8px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:7px 6px;cursor:pointer;border-radius:0}
+.aitem:hover,.aitem.hov{background:#f4f4f1}
+.aitem[aria-current=true]{background:#efeee9;box-shadow:inset 3px 0 0 var(--ink)}
+.aitem .id{font-weight:650;font-size:13.5px}
+.aitem .id small{display:block;font-weight:400;color:var(--ink2);font-size:11.5px}
+.aitem .nm{font-size:14px;line-height:1.35}
+.aitem .fig{grid-column:2;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.aitem.part{padding-left:22px}
+.aitem.part .nm{font-size:13.5px}
+.aitem .nm small{display:block;color:var(--ink2);font-size:12px;line-height:1.35}
+.pinno{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:12px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.mini{display:block;height:4px;border-radius:2px;background:var(--track);margin-top:4px;position:relative;overflow:hidden}
+.mini i{position:absolute;left:0;top:0;bottom:0;background:var(--h2);border-radius:2px}
+details.sec{border-top:1px solid var(--line);padding:8px 0}
+details.sec>summary{cursor:pointer;font-weight:600;font-size:14px;padding:2px 0}
+.plist{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px}
+.plist button{display:flex;gap:8px;align-items:baseline;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:5px 4px;cursor:pointer}
+.plist button:hover{background:#f4f4f1}
+.plist .n{color:var(--ink2);font-size:12.5px;white-space:nowrap}
+.back{margin:0 0 12px}
+.kicker{font-size:12.5px;color:var(--ink2);margin:0 0 2px}
+.idbadge{display:inline-block;min-width:30px;text-align:center;font-weight:650;font-size:13px;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px;margin-right:8px;vertical-align:2px}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 4px;font-size:14px}
+.stats dt{color:var(--ink2)}
+.stats dd{margin:0;font-variant-numeric:tabular-nums}
+.stats b{font-weight:650}
+.fac{display:grid;grid-template-columns:118px 1fr 88px;gap:5px 10px;align-items:center;font-size:13px;margin:6px 0 4px}
+.fac .bar{height:8px;border-radius:4px;background:var(--track);position:relative}
+.fac .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--h2)}
+.fac .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.fac .v{font-variant-numeric:tabular-nums;text-align:right}
+table.t{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 8px}
+table.t th,table.t td{text-align:left;vertical-align:top;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
+table.t th{color:var(--ink2);font-weight:600}
+.pts li{margin-bottom:8px}
+.cite{font:inherit;font-size:.93em;border:0;border-bottom:1px dotted #0f4a96;background:none;color:#0f4a96;padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.cite[aria-expanded=true]{background:#e8f0fb;border-bottom-style:solid}
+.row{border:1px solid var(--line);border-left:3px solid var(--rule);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:13.5px;background:#fcfcfb}
+.row p{margin:4px 0}
+.rowhead{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.rowhead b{font-variant-numeric:tabular-nums}
+.meta{color:var(--ink2);font-size:12.5px}
+blockquote{margin:6px 0 4px;padding:2px 0 2px 10px;border-left:2px solid var(--rule);font-size:13.5px;color:#2b2b2b}
+.withheld{color:var(--ink2);font-size:12.5px;font-style:italic}
+.flag{font-size:12.5px;background:#fff6d9;border:1px solid #ead28a;border-radius:5px;padding:5px 8px;margin:6px 0 2px}
+.b{display:inline-block;font-size:11.5px;line-height:1.5;border-radius:10px;padding:0 8px;border:1px solid var(--ink);white-space:nowrap}
+.b.firsthand{background:var(--ink);color:#fff}
+.b.secondhand{background:#fff}
+.b.unclear{border-style:dashed}
+.b.inference{border-color:var(--rule);color:var(--ink2);font-style:italic}
+.b.rel{border-color:var(--rule);color:var(--ink2)}
+.b.w2,.b.w3{background:var(--z3);border-color:var(--z3);color:#fff}
+.b.w1{border-color:var(--z2)}
+.b.w0{border-color:var(--rule);color:var(--ink2)}
+.b.gclear{background:#2b2b2b;color:#fff}
+.b.gsnow{border-style:dashed}
+.b.est{border-style:dashed}
+.note{font-size:13px;color:var(--ink2);border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:8px 0}
+details.d{border-top:1px solid var(--line);padding:6px 0}
+details.d>summary{cursor:pointer;font-size:13.5px;font-weight:600}
+details.d>summary span{font-weight:400;color:var(--ink2)}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0;font-size:13px}
+dl.kv dt{color:var(--ink2)}
+dl.kv dd{margin:0}
+.card{position:absolute;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.13);font-size:13px}
+#layers{left:10px;top:10px;width:262px;max-height:calc(100% - 130px);overflow:auto}
+#layers>summary{cursor:pointer;font-weight:650;padding:7px 10px;list-style-position:inside}
+#layers .in{padding:0 10px 8px}
+#layers fieldset{border:0;margin:0 0 6px;padding:6px 0 0;border-top:1px solid var(--line)}
+#layers legend{font-weight:600;font-size:12.5px;color:var(--ink2);padding:0;float:left;width:100%;margin-bottom:3px}
+#layers label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;line-height:1.3;clear:both;cursor:pointer}
+#layers input{margin:2px 0 0;flex:none}
+#layers .n{color:var(--ink2);margin-left:auto;padding-left:6px;font-variant-numeric:tabular-nums;font-size:12px}
+#layers select{font:inherit;font-size:12.5px;max-width:100%;padding:2px 4px;border:1px solid var(--rule);border-radius:5px;background:#fff;margin:2px 0 2px 19px}
+.ic{width:16px;height:16px;flex:none;margin-top:1px}
+.keyrow{display:flex;gap:6px;align-items:center;padding:2px 0;color:var(--ink2);font-size:12px;line-height:1.3}
+.keyrow svg{flex:none}
+#ramp{left:10px;bottom:10px;padding:7px 10px 6px;max-width:calc(100% - 20px)}
+#ramp .t{font-weight:600;font-size:12px}
+#ramp .sub{color:var(--ink2);font-size:11.5px;line-height:1.3;max-width:330px}
+.sw{display:flex;margin:4px 0 2px}
+.sw span{display:block;width:40px;text-align:center;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.sw i{display:block;height:12px;border:1px solid rgba(0,0,0,.14);border-left-width:0;margin-bottom:2px}
+.sw span:first-child i{border-left-width:1px;border-radius:3px 0 0 3px}
+.sw span:last-child i{border-radius:0 3px 3px 0}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:0}
+.zoom button{width:34px;height:34px;border:1px solid var(--rule);background:#fff;cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center}
+.zoom button:first-child{border-radius:7px 7px 0 0}
+.zoom button+button{border-top:0}
+.zoom button:last-child{border-radius:0 0 7px 7px}
+.zoom button:hover{background:var(--page)}
+.zoom svg{width:16px;height:16px}
+#scale{position:absolute;right:12px;bottom:10px;font-size:11.5px;text-align:right;pointer-events:none;text-shadow:0 0 3px #fff,0 0 3px #fff}
+#scale i{display:block;height:6px;border:1.5px solid var(--ink);border-top:0;margin-top:1px;margin-left:auto}
+#north{position:absolute;right:16px;bottom:46px;width:26px;pointer-events:none}
+#runtag{left:284px;right:56px;top:10px;margin:0 auto;width:fit-content;max-width:calc(100% - 340px);padding:5px 12px;font-size:12.5px;line-height:1.35;border-color:#ead28a;background:#fff8e1;text-align:center}
+#peek{left:10px;right:10px;bottom:64px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;border:1px solid var(--rule);text-align:left}
+#toMap{position:fixed;right:12px;bottom:14px;z-index:25;padding:9px 15px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer}
+#tip{position:fixed;z-index:30;pointer-events:none;max-width:330px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18);display:none}
+#tip b{display:block;font-size:13px;margin-bottom:2px}
+#tip .m{color:var(--ink2)}
+@media (max-width:900px){
+ html,body{height:auto}
+ body{overflow:visible;display:block}
+ main{display:block}
+ .mapwrap{display:block;overflow:visible}
+ .mapbox{height:66vh;height:min(72vh,calc(100svh - 281px));min-height:300px;overflow:hidden}
+ #ramp{position:static;max-width:none;border-radius:0;box-shadow:none;border-width:1px 0 0}
+ #ramp .sub{max-width:none}
+ #peek{position:static;width:100%;border-radius:0;border-width:1px 0 0;box-shadow:none;padding:11px 14px;font-size:14px;background:#fff}
+ #north{top:122px;bottom:auto;right:14px}
+ aside{width:auto;max-width:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
+ #runtag{left:10px;right:54px;top:52px;max-width:none}
+ #layers{max-height:calc(100% - 24px);width:min(262px,calc(100% - 64px))}
+ #layers label{padding:6px 0}
+ nav.files a{padding:6px 0}
+ .sw span{width:34px}
+ h1{font-size:17px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the list of areas</a>
+<header class="top">
+  <div class="brand">
+    <h1>Where is Sir John Franklin buried?</h1>
+    <p>Candidate burial zones on north-west King William Island, ranked by a relative score. The zones are the ranking: the numbered pins are single positions inside them, and none is offered as the grave.</p>
+  </div>
+  <nav class="files" aria-label="Report and tables">
+    <a href="report.pdf">Report (PDF)</a>
+    <a href="report.html">Report (web page)</a>
+    <a href="evidence_public.csv">Evidence table</a>
+    <a href="searched_areas_public.csv">Searches table</a>
+    <a href="sources.csv">Sources</a>
+    <button class="btn" id="aboutBtn" type="button">About and notes</button>
+  </nav>
+</header>
+<main>
+  <section class="mapwrap" aria-label="Map">
+   <div class="mapbox">
+    <div id="map" tabindex="0" role="group" aria-label="Map of King William Island and the coasts round it. Drag or use the arrow keys to move, scroll or use plus and minus to zoom, 0 to reset. Every area, ranked site, search zone and place on the map is also in the lists beside it.">
+      <svg id="svg" aria-hidden="true" focusable="false"></svg>
+    </div>
+    <details class="card" id="layers" open>
+      <summary>Layers and key</summary>
+      <div class="in" id="layersIn"></div>
+    </details>
+    <div class="card" id="runtag" hidden></div>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button>
+      <button type="button" id="zreset" aria-label="Reset the view to north-west King William Island" title="Reset view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <svg id="north" viewBox="0 0 26 40" role="img" aria-label="North is up"><title>North is up at the middle of the map (98.3 degrees W). The meridians lean slightly toward each other away from it.</title><path d="M13 12 L18.5 30 L13 26.5 L7.5 30Z" fill="#191919" stroke="#fff" stroke-width="1.2" paint-order="stroke"/><text x="13" y="9" text-anchor="middle" font-size="10.5" font-weight="650" stroke="#fff" stroke-width="2.5" paint-order="stroke">N</text></svg>
+    <div id="scale" aria-hidden="true"><span></span><i></i></div>
+   </div>
+   <button class="card" id="peek" type="button" hidden></button>
+   <div class="card" id="ramp" aria-live="polite"></div>
+  </section>
+  <button id="toMap" type="button" hidden>Map &uarr;</button>
+  <aside id="panel" aria-label="Areas and details" tabindex="-1">
+    <noscript><div class="view"><p>This page needs JavaScript to draw the map. The report and the tables linked above hold the same findings.</p></div></noscript>
+    <div class="view" id="home"></div>
+    <div class="view" id="detail" hidden></div>
+  </aside>
+</main>
+<div id="tip" role="tooltip"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function(){
+'use strict';
+const RAW=JSON.parse(document.getElementById('data').textContent), C=RAW.cells, d=RAW.d, G=d.grid;
+const $=id=>document.getElementById(id), svg=$('svg'), NS=svg.namespaceURI, mapEl=$('map');
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}for(const c of kids.flat(3)){if(c==null||c===false||c==='')continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
+const num=(v,n)=>Number(v).toFixed(n==null?1:n);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const narrow=()=>window.innerWidth<=900;
+const calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- projection: polar stereographic (as EPSG:3413: WGS 84, true at 70 N), turned so that 98.3 W is straight up. Units: km. */
+const RAD=Math.PI/180, EC=0.0818191908426215, LON0=-98.3;
+const tsf=p=>Math.tan(Math.PI/4-p/2)/Math.pow((1-EC*Math.sin(p))/(1+EC*Math.sin(p)),EC/2);
+const KP=6378137*Math.cos(70*RAD)/Math.sqrt(1-EC*EC*Math.pow(Math.sin(70*RAD),2))/tsf(70*RAD);
+const MY0=KP*tsf(69.5*RAD)/1000;
+function proj(lon,lat){const r=KP*tsf(lat*RAD)/1000,l=(lon-LON0)*RAD;return [r*Math.sin(l),r*Math.cos(l)-MY0];}
+/* the scoring grid is square in EPSG:3413 (central meridian 45 W), so on this map it is the same squares turned by 53.3 degrees */
+const TH=(45+LON0)*RAD, PXK=G.px/1000, GM={a:PXK*Math.cos(TH),b:PXK*Math.sin(TH),c:-PXK*Math.sin(TH),d:PXK*Math.cos(TH),e:(G.x0*Math.cos(TH)+G.y0*Math.sin(TH))/1000,f:(G.x0*Math.sin(TH)-G.y0*Math.cos(TH))/1000-MY0};
+const g2m=(i,j)=>[GM.a*i+GM.c*j+GM.e,GM.b*i+GM.d*j+GM.f];
+const GDET=GM.a*GM.d-GM.b*GM.c;
+const m2g=(x,y)=>[(GM.d*(x-GM.e)-GM.c*(y-GM.f))/GDET,(-GM.b*(x-GM.e)+GM.a*(y-GM.f))/GDET];
+(function check(){let worst=0;for(const q of G.check){const a=g2m(q[1]+.5,q[0]+.5),b=proj(q[3],q[2]);worst=Math.max(worst,Math.hypot(a[0]-b[0],a[1]-b[1]));}if(worst>0.05)console.error('grid and projection disagree by '+worst.toFixed(3)+' km');})();
+
+/* ---------- cells */
+const NC=C.r.length, cellAt=new Int32Array(G.w*G.h).fill(-1);
+for(let i=0;i<NC;i++)cellAt[C.r[i]*G.w+C.c[i]]=i;
+const AID=d.areaIds, LEAF=AID.slice();
+const GROUPS={}; for(const id of LEAF){const p=d.areas.A[id].part_of;if(p)(GROUPS[p]=GROUPS[p]||[]).push(id);}
+const leavesOf=id=>GROUPS[id]||[id];
+const areaName=id=>d.areas.A[id].name;
+const shortName=id=>{const n=areaName(id),i=n.indexOf(':');return i>0?n.slice(0,i):n;};
+const PANEL={}; for(const p of d.panels.areas)PANEL[p.id]=p;
+
+/* outline of a set of cells, as an SVG path in grid units (closed loops, the set on the right-hand side) */
+function outline(test){
+  const E=new Map(),add=(x0,y0,x1,y1)=>{const k=x0*1000+y0;let a=E.get(k);if(!a){a=[];E.set(k,a);}a.push(x1,y1);};
+  const inS=(c,r)=>{if(c<0||r<0||c>=G.w||r>=G.h)return false;const i=cellAt[r*G.w+c];return i>=0&&test(i);};
+  for(let i=0;i<NC;i++){if(!test(i))continue;const c=C.c[i],r=C.r[i];
+    if(!inS(c,r-1))add(c,r,c+1,r); if(!inS(c+1,r))add(c+1,r,c+1,r+1); if(!inS(c,r+1))add(c+1,r+1,c,r+1); if(!inS(c-1,r))add(c,r+1,c,r);}
+  let out='';
+  for(const [k0,arr0] of E){while(arr0.length){
+    const sx=Math.floor(k0/1000),sy=k0%1000;let x=sx,y=sy,dx=0,dy=0;const pts=[[x,y]];
+    for(;;){const a=E.get(x*1000+y);if(!a||!a.length)break;let j=0;
+      if(a.length>2){for(let q=0;q<a.length;q+=2){const ex=a[q]-x,ey=a[q+1]-y;if(dx*ey-dy*ex>0){j=q;break;}}}
+      const nx=a[j],ny=a[j+1];a.splice(j,2);const ndx=nx-x,ndy=ny-y;
+      if(ndx===dx&&ndy===dy)pts[pts.length-1]=[nx,ny];else pts.push([nx,ny]);
+      dx=ndx;dy=ndy;x=nx;y=ny;if(x===sx&&y===sy)break;}
+    if(pts.length>1&&pts[pts.length-1][0]===sx&&pts[pts.length-1][1]===sy)pts.pop();
+    out+='M'+pts[0][0]+' '+pts[0][1];for(let q=1;q<pts.length;q++)out+=(pts[q][1]===pts[q-1][1]?'H'+pts[q][0]:'V'+pts[q][1]);out+='Z';
+  }}
+  return out;
+}
+const OUTL={}; LEAF.forEach((id,ai)=>{OUTL[id]=outline(i=>C.a[i]===ai);});
+for(const gname in GROUPS){const set=new Set(GROUPS[gname].map(id=>LEAF.indexOf(id)));OUTL[gname]=outline(i=>set.has(C.a[i]));}
+/* where each area's score sits (run A), for its tag; and its box, for zooming to it */
+const ACEN={},ABOX={};
+(function(){const acc={};for(let i=0;i<NC;i++){const id=LEAF[C.a[i]],w=C.sA[i]+1,m=g2m(C.c[i]+.5,C.r[i]+.5);for(const k of [id,d.areas.A[id].part_of]){if(!k)continue;const a=acc[k]||(acc[k]={w:0,x:0,y:0,x0:1e9,y0:1e9,x1:-1e9,y1:-1e9,top:null});a.w+=w;a.x+=w*m[0];a.y+=w*m[1];a.x0=Math.min(a.x0,m[0]);a.x1=Math.max(a.x1,m[0]);a.y0=Math.min(a.y0,m[1]);a.y1=Math.max(a.y1,m[1]);if(!a.top||m[1]<a.top[1])a.top=m;}}
+  for(const k in acc){const a=acc[k];ACEN[k]=[a.x/a.w,a.y/a.w];ABOX[k]=[a.x0,a.y0,a.x1,a.y1];if(GROUPS[k])ACEN[k]=[a.top[0]+3.2,a.top[1]-4.2];}})();
+const GBOX=(function(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const k in ABOX){const b=ABOX[k];x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3]);}return [x0,y0,x1,y1];})();
+
+/* ---------- state */
+const REL=['direct','practice','ship','retreat','search','exclude'];
+const RELNAME={direct:'Death, body and burial; the vault stories',practice:'Camps, cairns, graves and burial practice',ship:'The ships: besetment, drift and wreck',retreat:'The march of 1848',search:'Later searchers and what they left',exclude:'Set aside in the review'};
+const RELSHORT={direct:'burial and death',practice:'camps, cairns, practice',ship:'the ships',retreat:'the 1848 march',search:'later searchers',exclude:'set aside in review'};
+const RELHELP={direct:'Franklin\u2019s death, command, body or burial; the vault stories; failed searches for graves on the north-west coast. \u201cDirect\u201d means on the question, not reliable.',practice:'How the crews and the Inuit treated their dead; camps, cairns and terrain of the north-west coast; who had disturbed it.',ship:'Bodies aboard, besetment, drift and wreck.',retreat:'The march south in 1848: bodies, boats, camps and meetings.',search:'Coverage, orders, and structures left by later searchers.',exclude:'Out of the area, discredited, with no evidence in it, or not of the Franklin expedition.'};
+const S={theme:'heat',run:'A',fac:'score',rel:{direct:true,practice:false,ship:false,retreat:false,search:false,exclude:false},alt:true,areas:true,pins:'top',wrecks:true,ships:true,names:true,sel:null,hover:null};
+const V={k:1,tx:0,ty:0};
+/* the ramps and the marker colours were checked with the palette validator of the dataviz skill against the land and sea colours (see the build notes) */
+const HEAT=['#d69865','#c97e42','#b76524','#a14f11','#863b05','#672905','#461906'];
+const BRK=[25,50,100,200,400,800], BRKLAB=['under \u00bc','\u00bc\u2013\u00bd','\u00bd\u20131','1\u20132','2\u20134','4\u20138','8 or more'];
+const FBRK=[20,40,60,80], FCOL=[HEAT[0],HEAT[1],HEAT[3],HEAT[4],HEAT[6]], FLAB=['0\u20130.2','0.2\u20130.4','0.4\u20130.6','0.6\u20130.8','0.8\u20131'];
+const ZCOL=['var(--z0)','var(--z1)','var(--z2)','var(--z3)','var(--z4)'], ZLAB=['none','1','2','3','4 or more'];
+const FACS=[['score','Score (all five factors)'],['te','Terrain'],['di','Distance from the ships'],['t','Testimony'],['vi','Visibility from the ice'],['se','Searches: chance still unfound']];
+const FACNAME={te:'Terrain',di:'Distance',t:'Testimony',vi:'Visibility',se:'Searches'};
+const WLAB=['no weight','weak','moderate','strong (that site only)'];
+const VPFLAG='Victory Point Note. Its first entry says the winter of 1846-47 was spent at Beechey Island. That is the Note\u2019s known error: the Beechey Island winter was 1845-46, and the winter of 1846-47 was spent beset off north-west King William Island.';
+const ACC={SUP:'Su-pung-er\u2019s stone-covered place',BAYNE:'the Bayne story',VPMON:'the monument at Point Victory that In-nook-poo-zhee-jook spoke of'};
+const accClass=id=>{const a=d.w.accounts.find(q=>q.id===id);return a?a.cls:'';};
+
+/* ---------- the drawing */
+const gMap=s('g',null,svg);
+const box=d.box;
+const BASE={};
+(function(){
+  let p='';for(let lo=box[0];lo<=box[2]+1e-9;lo+=0.25){const q=proj(lo,box[3]);p+=(p?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2);}
+  for(let lo=box[2];lo>=box[0]-1e-9;lo-=0.25){const q=proj(lo,box[1]);p+='L'+q[0].toFixed(2)+' '+q[1].toFixed(2);}
+  p+='Z';BASE.frame=p;
+  s('path',{d:p,fill:'var(--sea)'},gMap);
+  const land=RAW.land.map(r=>'M'+r.map(q=>{const m=proj(q[0],q[1]);return m[0].toFixed(2)+' '+m[1].toFixed(2);}).join('L')+'Z').join('');
+  BASE.land=land;
+  s('path',{d:land,fill:'var(--land)','fill-rule':'evenodd'},gMap);
+})();
+const gGrid=s('g',{transform:'matrix('+[GM.a,GM.b,GM.c,GM.d,GM.e,GM.f].map(v=>v.toFixed(6)).join(' ')+')'},gMap);
+const heat=s('image',{id:'heat',x:0,y:0,width:G.w,height:G.h,preserveAspectRatio:'none'},gGrid);
+const gZones=s('g',{display:'none'},gMap);
+s('path',{d:BASE.land,fill:'none',stroke:'var(--shore)','stroke-width':1,'stroke-linejoin':'round',class:'ns','fill-rule':'evenodd'},gMap);
+s('path',{d:BASE.frame,fill:'none',stroke:'var(--out)','stroke-width':5,class:'ns'},gMap);
+s('path',{d:BASE.frame,fill:'none',stroke:'#9aa0a4','stroke-width':1,class:'ns'},gMap);
+const gGrid2=s('g',{transform:gGrid.getAttribute('transform')},gMap);
+const gVeil=s('g',null,gGrid2), VEIL={};
+for(const id of LEAF)VEIL[id]=s('path',{d:OUTL[id],fill:'#fff','fill-opacity':0,'pointer-events':'none'},gVeil);
+s('path',{d:'M0 0H'+G.w+'V'+G.h+'H0Z',fill:'none',stroke:'#6f7376','stroke-width':1,'stroke-dasharray':'2 4',class:'ns'},gGrid2);
+const gOut=s('g',null,gGrid2);
+for(const id of LEAF){const part=!!d.areas.A[id].part_of;s('path',{d:OUTL[id],fill:'none',stroke:'#2d2d2d','stroke-opacity':part?.9:.6,'stroke-width':part?1.2:1,'stroke-dasharray':part?'4 3':'none','stroke-linejoin':'round',class:'ns'},gOut);}
+for(const gname in GROUPS){s('path',{d:OUTL[gname],fill:'none',stroke:'#fff','stroke-opacity':.9,'stroke-width':5.5,'stroke-linejoin':'round',class:'ns'},gOut);s('path',{d:OUTL[gname],fill:'none',stroke:'#111','stroke-width':2.4,'stroke-linejoin':'round',class:'ns'},gOut);}
+const hovPath=[s('path',{fill:'none',stroke:'#fff','stroke-width':5,'stroke-linejoin':'round',class:'ns','pointer-events':'none'},gGrid2),s('path',{fill:'none',stroke:'#111','stroke-width':2,'stroke-linejoin':'round',class:'ns','pointer-events':'none'},gGrid2)];
+const selPath=[s('path',{fill:'none',stroke:'#fff','stroke-width':7,'stroke-linejoin':'round',class:'ns','pointer-events':'none'},gGrid2),s('path',{fill:'none',stroke:'#111','stroke-width':3.4,'stroke-linejoin':'round',class:'ns','pointer-events':'none'},gGrid2)];
+/* the ground of the ranked site that is chosen: the cells within its radius. A white line edged with black, to tell it from the outline of an area */
+const sitePath=[s('path',{fill:'none',stroke:'#111','stroke-width':4.4,'stroke-linejoin':'round',class:'ns','pointer-events':'none'},gGrid2),s('path',{fill:'none',stroke:'#fff','stroke-width':2.2,'stroke-linejoin':'round',class:'ns','pointer-events':'none'},gGrid2)];
+const zoneHl=s('g',{'pointer-events':'none'},gMap);
+const altLines=s('path',{fill:'none',stroke:'#191919','stroke-opacity':.55,'stroke-width':1,'stroke-dasharray':'1.5 3.5',class:'ns','pointer-events':'none'},gMap);
+const gOver=s('g',null,svg), gNames=s('g',null,gOver), gTags=s('g',null,gOver), gRef=s('g',null,gOver), gSpots=s('g',null,gOver), gPins=s('g',null,gOver), gSel=s('g',{'pointer-events':'none'},gOver);
+const OVER=[];   /* things that keep their size on screen: {el,x,y} */
+function over(el,x,y){const o={el,x,y};OVER.push(o);return o;}
+
+/* heat */
+const cv=document.createElement('canvas');
+function cellVal(i){return S.fac==='score'?C['s'+S.run][i]:S.fac==='t'?C['t'+S.run][i]:C[S.fac][i];}
+function cellCol(i){const v=cellVal(i);if(S.fac==='score'){let k=0;while(k<BRK.length&&v>=BRK[k])k++;return HEAT[k];}let k=0;while(k<FBRK.length&&v>=FBRK[k])k++;return FCOL[k];}
+function paintHeat(){const Z=4;cv.width=G.w*Z;cv.height=G.h*Z;const x=cv.getContext('2d');for(let i=0;i<NC;i++){x.fillStyle=cellCol(i);x.fillRect(C.c[i]*Z,C.r[i]*Z,Z,Z);}heat.setAttribute('href',cv.toDataURL());}
+
+/* search zones */
+const ZONES=d.zones.map(z=>Object.assign({},z,{p:z.c.map(q=>proj(q[0],q[1])),cls:Math.min(z.clear,4)}));
+const ZBY={};ZONES.forEach(z=>ZBY[z.id]=z);
+const znum=id=>String(+id.slice(1));
+function zonePath(z){return 'M'+z.p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(z.shape==='polygon'?'Z':'');}
+(function drawZones(){
+  const order=ZONES.slice().sort((a,b)=>(a.shape==='polygon'?0:a.shape==='line'?1:2)-(b.shape==='polygon'?0:b.shape==='line'?1:2));
+  for(const z of order){const c=z.cls,col=ZCOL[c],J={'stroke-linejoin':'round','stroke-linecap':'butt',fill:'none'};
+    if(z.shape==='polygon'){s('path',{d:zonePath(z),fill:c?col:'none','fill-opacity':.85,stroke:'#6f7376','stroke-width':1.1,'stroke-dasharray':'5 4',class:'ns'},gZones);}
+    else if(z.shape==='point'){const e=s('circle',{cx:z.p[0][0],cy:z.p[0][1],r:z.w,stroke:c?'#fff':'#6f7376','stroke-width':c?1.5:1.1,class:'ns'},gZones);e.style.fill=col;if(!c)e.setAttribute('stroke-dasharray','5 4');}
+    else{if(c)s('path',Object.assign({d:zonePath(z),stroke:'#fff','stroke-width':2*z.w+.5},J),gZones);
+      const e=s('path',Object.assign({d:zonePath(z),'stroke-width':2*z.w-(c?.25:0)},J),gZones);e.style.stroke=col;
+      if(!c)s('path',Object.assign({d:zonePath(z),stroke:'#6f7376','stroke-width':1.1,'stroke-dasharray':'5 4',class:'ns'},J),gZones);}
+  }
+})();
+function zoneAt(x,y){let best=null,bd=1e9;
+  for(const z of ZONES){let dd=1e9;
+    if(z.shape==='point'){const q=Math.hypot(x-z.p[0][0],y-z.p[0][1]);if(q<=z.w)dd=q/z.w-2;}
+    else if(z.shape==='line'){for(let i=0;i+1<z.p.length;i++){const a=z.p[i],b=z.p[i+1],vx=b[0]-a[0],vy=b[1]-a[1];let t=((x-a[0])*vx+(y-a[1])*vy)/(vx*vx+vy*vy);if((i===0&&t<0)||(i===z.p.length-2&&t>1))continue;t=Math.max(0,Math.min(1,t));const q=Math.hypot(x-a[0]-t*vx,y-a[1]-t*vy);if(q<=z.w)dd=Math.min(dd,q/z.w-1);}}
+    else{let inside=false;for(let i=0,j=z.p.length-1;i<z.p.length;j=i++){const a=z.p[i],b=z.p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}if(inside)dd=1;}
+    if(dd<bd){bd=dd;best=z;}}
+  return best;}
+function landAt(lon,lat){let inside=false;for(const r of RAW.land){for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>lat)!==(b[1]>lat)&&lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])inside=!inside;}}return inside;}
+function unproj(x,y){const yy=y+MY0,r=Math.hypot(x,yy)*1000,t=r/KP;let p=Math.PI/2-2*Math.atan(t);for(let i=0;i<6;i++)p=Math.PI/2-2*Math.atan(t*Math.pow((1-EC*Math.sin(p))/(1+EC*Math.sin(p)),EC/2));return [Math.atan2(x,yy)/RAD+LON0,p/RAD];}
+
+/* place names */
+const P1=['Cape Felix','Victory Point','Terror Bay','Gjoa Haven','Cape Herschel','Starvation Cove',"O'Reilly Island",'Cape Francis Crozier','Montreal Island','NgLj-2 (Erebus Bay)'];
+const P2=['Cape Maria Louisa','Cape Sidney','Wall Bay','Cape Jane Franklin','Collinson Inlet','Franklin Point','Le Vesconte Point','Port Parry','Cape Sabine','Washington Bay','Matty Island','Cape Victoria','Little Point','Booth Point','Gladman Point','Cape Colborne','Cape Norton'];
+const NAMES=[];
+for(const r of d.regions){const m=proj(r.lon,r.lat),g=s('g',null,gNames),t=s('text',{class:'lab big halo'+(/Strait|Gulf|Channel/.test(r.n)?' sea':''),'text-anchor':'middle'},g);t.textContent=r.n;NAMES.push({o:over(g,m[0],m[1]),g,t,pri:0,big:true});}
+for(const a of d.anchors){const m=proj(a.lon,a.lat),g=s('g',null,gNames);s('circle',{r:2.3,fill:'#3d3d3d',stroke:'#fff','stroke-width':1.2},g);const t=s('text',{class:'lab halo'},g);t.textContent=a.n==='NgLj-2 (Erebus Bay)'?'Erebus Bay':a.n;NAMES.push({o:over(g,m[0],m[1]),g,t,a,pri:P1.includes(a.n)?1:P2.includes(a.n)?2:3});}
+/* area tags */
+const TAGS={};
+function tag(key,label,x,y,cls,kdata){const g=s('g',{class:'tag '+(cls||''),'data-k':kdata},gTags),r=s('rect',{rx:4,ry:4,height:17,y:-8.5},g),t=s('text',{'text-anchor':'middle',y:4},g);t.textContent=label;const o=over(g,x,y);TAGS[key]={g,r,t,o};return TAGS[key];}
+for(const id of LEAF)tag(id,id,ACEN[id][0],ACEN[id][1],'','area:'+id);
+for(const gname in GROUPS)tag(gname,shortName(gname),ACEN[gname][0],ACEN[gname][1],'block','area:'+gname);
+(function soft(){const vs=d.regions.find(r=>r.n==='Victoria Strait');if(vs){const m=proj(-99.1,69.93);tag('SEA','Sea burial: set aside, not scored',m[0],m[1],'soft','area:SEA');}})();
+
+/* wrecks and ships */
+const REFS=[];
+function shipGlyph(g,tilt){const q=s('g',tilt?{transform:'rotate('+tilt+')'}:null,g);s('path',{d:'M-8 2H8L5.5 7H-5.5ZM-.8 1V-9M.8 -8L6 0H.8ZM-2.2 -6.5L-6 0H-2.2Z',fill:'#191919',stroke:'#fff','stroke-width':2.6,'paint-order':'stroke','stroke-linejoin':'round'},q);}
+for(const w of d.wrecks){const m=proj(w.lon,w.lat),g=s('g',{'data-k':'wreck:'+w.id,class:'mk'},gRef);s('circle',{r:13,fill:'transparent'},g);s('circle',{r:11.5,fill:'#fff','fill-opacity':.92,stroke:'#191919','stroke-width':1.2,'stroke-dasharray':'4 3'},g);shipGlyph(g,-24);const t=s('text',{class:'lab halo',x:15,y:4,style:'font-weight:600;fill:#191919'},g);t.textContent=w.short+' (est.)';REFS.push({kind:'wreck',w,g,o:over(g,m[0],m[1])});}
+for(const sh of d.ships){const m=proj(sh.lon,sh.lat),g=s('g',{'data-k':'ship:'+sh.n,class:'mk'},gRef);s('circle',{r:12,fill:'transparent'},g);
+  if(sh.n===1){s('circle',{r:9.5,fill:'#fff','fill-opacity':.9,stroke:'#191919','stroke-width':1.2,'stroke-dasharray':'1.2 3'},g);s('path',{d:'M-6.5 0H6.5M0 -6.5V6.5',stroke:'#191919','stroke-width':2.6,'stroke-linecap':'round'},g);}
+  else{s('path',{d:'M-5 0H5M0 -5V5',stroke:'#fff','stroke-width':4.4,'stroke-linecap':'round'},g);s('path',{d:'M-5 0H5M0 -5V5',stroke:'#191919','stroke-width':1.7,'stroke-linecap':'round'},g);}
+  const t=s('text',{class:'lab halo',x:sh.n===1?14:8,y:sh.n===1?4:-5,'text-anchor':'start',style:'fill:#191919'+(sh.n===1?';font-weight:600':'')},g);t.textContent=sh.n===1?'Ships, 28 May 1847 (as printed)':String(sh.n);REFS.push({kind:'ship',sh,g,o:over(g,m[0],m[1])});}
+
+/* evidence places */
+const inBox=c=>c.lon>box[0]&&c.lon<box[2]&&c.lat>box[1]&&c.lat<box[3];
+const PLACE={};for(const p of d.places){PLACE[p.id]=p;p.cnt={};for(const id of p.rows){const r=d.erows[id];p.cnt[r.rel]=(p.cnt[r.rel]||0)+1;}}
+const SPOT=new Map();
+/* a place with p.ref is drawn by the ships' positions or by a wreck: its first position gets no evidence mark of its own */
+for(const p of d.places){if(!p.on)continue;p.c.forEach((c,ci)=>{if(ci>0&&p.alt===false)return;if(ci===0&&p.ref)return;if(!inBox(c))return;const key=c.lat.toFixed(4)+','+c.lon.toFixed(4);let sp=SPOT.get(key);if(!sp){const m=proj(c.lon,c.lat);sp={key,lat:c.lat,lon:c.lon,x:m[0],y:m[1],m:[],g:null,o:null,vis:false};SPOT.set(key,sp);}sp.m.push({p,ci});});}
+const placeOn=p=>REL.some(r=>S.rel[r]&&p.cnt[r]);
+const placeSel=p=>p.ref==='ships'?{t:'ships',n:1}:p.ref?{t:'wreck',id:p.ref}:{t:'spot',keys:[p.c[0].lat.toFixed(4)+','+p.c[0].lon.toFixed(4)]};
+const CONFRANK={high:0,medium:1,low:2}, DASH={high:'none',medium:'4 3',low:'1.2 3'};
+function glyph(rel,r,parent,hollow){let e;
+  if(rel==='direct')e=s('circle',{r:r},parent);
+  else if(rel==='practice')e=s('rect',{x:-r*.9,y:-r*.9,width:r*1.8,height:r*1.8,rx:1},parent);
+  else if(rel==='ship')e=s('path',{d:'M0 '+(-r*1.15)+'L'+r*1.1+' '+r*.85+'H'+(-r*1.1)+'Z'},parent);
+  else if(rel==='retreat')e=s('path',{d:'M0 '+(-r*1.25)+'L'+r*1.25+' 0L0 '+r*1.25+'L'+(-r*1.25)+' 0Z'},parent);
+  else if(rel==='search')e=s('path',{d:'M0 '+r*1.15+'L'+r*1.1+' '+(-r*.85)+'H'+(-r*1.1)+'Z'},parent);
+  else{e=s('path',{d:'M'+(-r*.8)+' '+(-r*.8)+'L'+r*.8+' '+r*.8+'M'+r*.8+' '+(-r*.8)+'L'+(-r*.8)+' '+r*.8,'stroke-linecap':'round','stroke-width':2.6,fill:'none'},parent);e.style.stroke='var(--exclude)';return e;}
+  if(hollow){e.style.fill='#fff';e.style.stroke='var(--'+rel+')';e.setAttribute('stroke-width',2);}else{e.style.fill='var(--'+rel+')';e.setAttribute('stroke','#191919');e.setAttribute('stroke-opacity',.6);e.setAttribute('stroke-width',.9);e.setAttribute('stroke-linejoin','round');}
+  return e;}
+function updateSpots(){
+  let lines='';const vis=[];
+  for(const sp of SPOT.values()){
+    const mem=sp.m.filter(q=>(q.ci===0||S.alt)&&placeOn(q.p));
+    if(!mem.length){sp.vis=false;if(sp.g)sp.g.setAttribute('display','none');continue;}
+    const prim=mem.filter(q=>q.ci===0),use=prim.length?prim:mem;
+    const rel=REL.find(r=>S.rel[r]&&use.some(q=>q.p.cnt[r]));
+    const conf=use.filter(q=>q.p.cnt[rel]).map(q=>q.p.c[q.ci].conf).sort((a,b)=>CONFRANK[b]-CONFRANK[a])[0];
+    sp.vis=true;sp.mem=mem;sp.rel=rel;sp.conf=conf;sp.alt=!prim.length;
+    if(!sp.g){sp.g=s('g',{'data-k':'spot:'+sp.key,class:'mk'},gSpots);sp.o=over(sp.g,sp.x,sp.y);}
+    sp.g.removeAttribute('display');sp.g.textContent='';
+    s('circle',{r:13,fill:'transparent'},sp.g);
+    s('circle',{r:sp.alt?8:10,fill:'#fff','fill-opacity':.93,stroke:'#191919','stroke-width':1.15,'stroke-dasharray':DASH[conf]},sp.g);
+    glyph(rel,sp.alt?3.6:5,sp.g,sp.alt);
+    vis.push(sp);
+  }
+  vis.sort((a,b)=>(a.alt===b.alt?REL.indexOf(b.rel)-REL.indexOf(a.rel):a.alt?-1:1));
+  for(const sp of vis)gSpots.appendChild(sp.g);
+  if(S.alt)for(const p of d.places){if(!p.on||p.alt===false||p.c.length<2||!placeOn(p))continue;const a=proj(p.c[0].lon,p.c[0].lat);for(let i=1;i<p.c.length;i++){if(!inBox(p.c[i]))continue;const b=proj(p.c[i].lon,p.c[i].lat);lines+='M'+a[0].toFixed(2)+' '+a[1].toFixed(2)+'L'+b[0].toFixed(2)+' '+b[1].toFixed(2);}}
+  altLines.setAttribute('d',lines);
+  render();fillPlaces();
+}
+
+/* ranked single sites: one numbered pin for each 500 m cell that holds entries of the list, the best first.
+   A pin is a point at the position, a thin stem and a numbered head. Where pins crowd, the heads move aside and the points stay.
+   All the stems lie under all the heads, and only a head takes a click, so the ground, the area outlines and the marks stay in reach. */
+const ST=d.sites, NTOP=ST.top, PINBY={}, gStems=s('g',{'pointer-events':'none'},gPins), gHeads=s('g',null,gPins);
+const PINS=ST.cells.map(c=>{const m=proj(+c.e[0].lo,+c.e[0].la);return {c,x:m[0],y:m[1],R:c.top?9.5:7.5,vis:false,L:0,a:0,hx:0,hy:-17};});
+for(let i=PINS.length-1;i>=0;i--){const p=PINS[i],top=p.c.top,st=s('g',null,gStems),g=s('g',{class:'pin'+(top?' top':''),'data-k':'site:'+p.c.e[0].id},gHeads),hd=s('g',null,g);
+  p.stem=[s('path',{fill:'none',stroke:'#fff','stroke-opacity':.9,'stroke-width':top?3.8:3.1,'stroke-linecap':'round'},st),s('path',{fill:'none',stroke:'#191919','stroke-width':top?1.6:1.1,'stroke-linecap':'round'},st)];
+  s('circle',{r:top?2.7:2.2,fill:'#191919',stroke:'#fff','stroke-width':1},st);
+  s('circle',{class:'ring',r:p.R+3.5,fill:'none',stroke:'#fff','stroke-width':5},hd);s('circle',{class:'ring',r:p.R+3.5,fill:'none',stroke:'#111','stroke-width':2.4},hd);
+  s('circle',top?{r:p.R,fill:'#191919',stroke:'#fff','stroke-width':1.4}:{r:p.R,fill:'#fff',stroke:'#191919','stroke-width':1.2},hd);s('circle',{r:12,fill:'transparent'},hd);
+  const t=s('text',{'text-anchor':'middle',y:top?3.9:3.4},hd);t.textContent=p.c.rank;if(String(p.c.rank).length>2)t.style.fontSize='8px';
+  p.st=st;p.g=g;p.hd=hd;over(st,p.x,p.y);over(g,p.x,p.y);for(const e of p.c.e)PINBY[e.id]=p;}
+function setPin(p,L,a){if(p.L===L&&p.a===a)return;p.L=L;p.a=a;p.hx=L*Math.cos(a);p.hy=L*Math.sin(a);const q=p.hx.toFixed(1)+' '+p.hy.toFixed(1);
+  p.stem.forEach(e=>e.setAttribute('d','M0 0L'+q));p.hd.setAttribute('transform','translate('+q+')');}
+const PINL=[17,30,43,57,72,88,105], PINA=[-90,-55,-125,-20,-160,15,165,50,130,90].map(v=>v*RAD);
+const segD=(x,y,ax,ay,bx,by)=>{const vx=bx-ax,vy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*vx+(y-ay)*vy)/(vx*vx+vy*vy||1)));return Math.hypot(x-ax-t*vx,y-ay-t*vy);};
+let pinKey='';
+/* a head goes straight above its point unless that would cover another head, another point, an area tag or another pin; the layout depends on the zoom only */
+function layoutPins(){
+  const key=V.k.toFixed(3)+'|'+S.pins+'|'+(S.areas?1:0);if(key===pinKey)return;pinKey=key;
+  const show=PINS.filter(p=>p.vis),done=[],tags=[];if(!show.length)return;
+  if(S.areas)for(const k in TAGS){const t=TAGS[k],x=t.o.x*V.k,y=t.o.y*V.k,w=(t.w||40)/2+2;tags.push([x-w,y-10.5,x+w,y+10.5]);}
+  for(const p of show){const tx=p.x*V.k,ty=p.y*V.k,R=p.R;let pick=null;
+    for(let pass=0;pass<2&&!pick;pass++)for(const L of PINL){for(const a of PINA){const hx=tx+L*Math.cos(a),hy=ty+L*Math.sin(a);
+        if(done.some(q=>Math.hypot(q.hx-hx,q.hy-hy)<q.R+R+1.5))continue;
+        if(!pass){if(show.some(q=>q!==p&&Math.hypot(q.x*V.k-hx,q.y*V.k-hy)<R+2.5))continue;
+          if(tags.some(b=>hx>b[0]-R&&hx<b[2]+R&&hy>b[1]-R&&hy<b[3]+R))continue;
+          if(done.some(q=>segD(hx,hy,q.tx,q.ty,q.hx,q.hy)<R+1.5||segD(q.hx,q.hy,tx,ty,hx,hy)<q.R+1))continue;}
+        pick=[L,a,hx,hy];break;}
+      if(pick)break;}
+    if(!pick)pick=[PINL[0],PINA[0],tx,ty-PINL[0]];
+    done.push({tx,ty,hx:pick[2],hy:pick[3],R});setPin(p,pick[0],pick[1]);}
+}
+function updatePins(){for(const p of PINS){p.vis=S.pins==='all'||(S.pins==='top'&&p.c.top);const v=p.vis?'inline':'none';p.st.setAttribute('display',v);p.g.setAttribute('display',v);}pinKey='';render();}
+/* the pin whose head is nearest under the pointer; failing that, the pin of the element that was hit */
+function pinAt(sx,sy,id){let best=PINBY[id],bd=1e9;for(const p of PINS){if(!p.vis)continue;const q=Math.hypot(p.x*V.k+V.tx+p.hx-sx,p.y*V.k+V.ty+p.hy-sy);if(q<=p.R+3&&q<bd){bd=q;best=p;}}return best;}
+const siteGround=c=>c.g||(c.g=outline(i=>{const dc=C.c[i]-c.c,dr=C.r[i]-c.r;return (dc*dc+dr*dr)*PXK*PXK<=ST.km*ST.km;}));
+
+/* ---------- view */
+let W=800,H=600,KMIN=.5;const KMAX=42;
+const FB=(function(){const pts=[[box[0],box[1]],[box[0],box[3]],[box[2],box[1]],[box[2],box[3]],[LON0,box[1]],[LON0,box[3]]].map(q=>proj(q[0],q[1]));return [Math.min(...pts.map(q=>q[0])),Math.min(...pts.map(q=>q[1])),Math.max(...pts.map(q=>q[0])),Math.max(...pts.map(q=>q[1]))];})();
+function padLeft(){return (!narrow()&&$('layers').open&&W>760)?282:14;}
+function padBottom(){const r=$('ramp');return r&&getComputedStyle(r).position==='absolute'?r.offsetHeight+20:0;}
+function viewFor(b,pad){const l=padLeft(),p=pad==null?26:pad,w=Math.max(60,W-l-p),hh=Math.max(60,H-p-Math.max(p,padBottom()));const k=Math.max(KMIN,Math.min(KMAX,Math.min(w/(b[2]-b[0]),hh/(b[3]-b[1]))));return {k,tx:l+w/2-k*(b[0]+b[2])/2,ty:p+hh/2-k*(b[1]+b[3])/2};}
+function clampV(v){v.k=Math.max(KMIN,Math.min(KMAX,v.k));v.tx=Math.max(W/2-FB[2]*v.k,Math.min(W/2-FB[0]*v.k,v.tx));v.ty=Math.max(H/2-FB[3]*v.k,Math.min(H/2-FB[1]*v.k,v.ty));return v;}
+let raf=0;function render(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});}
+function setV(v){clampV(v);V.k=v.k;V.tx=v.tx;V.ty=v.ty;render();}
+let anim=0;
+function fly(v,ms){touched=true;clampV(v);cancelAnimationFrame(anim);if(calm||ms===0){setV(v);return;}const a={k:V.k,tx:V.tx,ty:V.ty},t0=performance.now(),T=ms||380;
+  const cx=(W/2-a.tx)/a.k,cy=(H/2-a.ty)/a.k,dx=(W/2-v.tx)/v.k,dy=(H/2-v.ty)/v.k;
+  (function step(now){let u=Math.min(1,(now-t0)/T);u=u*u*(3-2*u);const k=a.k*Math.pow(v.k/a.k,u),x=cx+(dx-cx)*u,y=cy+(dy-cy)*u;V.k=k;V.tx=W/2-x*k;V.ty=H/2-y*k;render();if(u<1)anim=requestAnimationFrame(step);})(t0);}
+function zoomAt(sx,sy,f){touched=true;const k=Math.max(KMIN,Math.min(KMAX,V.k*f));setV({k,tx:sx-(sx-V.tx)*k/V.k,ty:sy-(sy-V.ty)*k/V.k});}
+/* the opening view: the scored grid, the tag of the block above it, and the ships' position of 28 May 1847 */
+const HOMEBOX=(function(){const b=GBOX.slice();b[1]-=6;const s1=d.ships[0];if(s1){const m=proj(s1.lon,s1.lat);b[0]=Math.min(b[0],m[0]-4);b[1]=Math.min(b[1],m[1]-5);}return b;})();
+const home=()=>viewFor(HOMEBOX,narrow()?14:26);
+function fitTo(b,minSpan){const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2,hw=Math.max((b[2]-b[0])/2,(minSpan||0)/2),hh=Math.max((b[3]-b[1])/2,(minSpan||0)/2);fly(viewFor([cx-hw,cy-hh,cx+hw,cy+hh],narrow()?30:70));}
+function seen(x,y){const sx=x*V.k+V.tx,sy=y*V.k+V.ty;return sx>padLeft()+20&&sx<W-30&&sy>30&&sy<H-padBottom()-10;}
+function draw(){
+  gMap.setAttribute('transform','translate('+V.tx.toFixed(2)+' '+V.ty.toFixed(2)+') scale('+V.k.toFixed(5)+')');
+  for(const o of OVER)o.el.setAttribute('transform','translate('+(o.x*V.k+V.tx).toFixed(1)+' '+(o.y*V.k+V.ty).toFixed(1)+')');
+  layoutPins();labels();
+  /* scale bar */
+  const want=110/V.k,steps=[1,2,5,10,20,50,100,200,500];let L=steps[0];for(const q of steps)if(q<=want)L=q;
+  const sc=$('scale');sc.firstElementChild.textContent=L+' km';sc.lastElementChild.style.width=(L*V.k).toFixed(0)+'px';
+  for(const g of zoneHl.children){if(g.dataset.w)g.setAttribute('stroke-width',(+g.dataset.w+(+g.dataset.px)/V.k).toFixed(3));}
+}
+function labels(){
+  const placed=[];const hit=b=>placed.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
+  /* markers and tags keep their room first */
+  if(S.areas)for(const k in TAGS){const t=TAGS[k];if(t.g.getAttribute('display')==='none')continue;const x=t.o.x*V.k+V.tx,y=t.o.y*V.k+V.ty;placed.push([x-t.w/2-2,y-10,x+t.w/2+2,y+10]);}
+  for(const sp of SPOT.values())if(sp.vis){const x=sp.x*V.k+V.tx,y=sp.y*V.k+V.ty;placed.push([x-10,y-10,x+10,y+10]);}
+  for(const r of REFS){if(r.g.getAttribute('display')==='none')continue;const x=r.o.x*V.k+V.tx,y=r.o.y*V.k+V.ty;placed.push([x-11,y-11,x+11,y+11]);}
+  for(const p of PINS)if(p.vis){const x=p.x*V.k+V.tx+p.hx,y=p.y*V.k+V.ty+p.hy;placed.push([x-p.R-1,y-p.R-1,x+p.R+1,y+p.R+1]);}
+  const list=NAMES.slice().sort((a,b)=>a.pri-b.pri);
+  for(const n of list){
+    const show=S.names&&(n.pri<=1||(n.pri===2&&V.k>=2.6)||(n.pri===3&&V.k>=7)||(n.big&&V.k<9));
+    const x=n.o.x*V.k+V.tx,y=n.o.y*V.k+V.ty;
+    if(!show||x<-40||y<-20||x>W+40||y>H+20){n.g.setAttribute('display','none');continue;}
+    n.g.removeAttribute('display');if(!n.w)n.w=n.t.getComputedTextLength()||n.t.textContent.length*6.2;
+    if(n.big){const b=[x-n.w/2,y-9,x+n.w/2,y+5];if(hit(b)&&V.k>3.2){n.g.setAttribute('display','none');continue;}placed.push(b);continue;}
+    const opts=[[7,4,'start'],[-7,4,'end'],[0,-7,'middle'],[0,15,'middle'],[14,4,'start'],[-14,4,'end'],[0,-15,'middle'],[0,23,'middle']];let done=false;
+    for(const q of opts){const x0=q[2]==='start'?x+q[0]:q[2]==='end'?x+q[0]-n.w:x-n.w/2,b=[x0-1,y+q[1]-10,x0+n.w+1,y+q[1]+3];if(hit(b))continue;n.t.setAttribute('x',q[0]);n.t.setAttribute('y',q[1]);n.t.setAttribute('text-anchor',q[2]);placed.push(b);placed.push([x-3,y-3,x+3,y+3]);done=true;break;}
+    if(!done){if(n.pri<=1){n.t.setAttribute('x',7);n.t.setAttribute('y',4);n.t.setAttribute('text-anchor','start');}else n.g.setAttribute('display','none');}
+  }
+}
+function sizeTags(){for(const k in TAGS){const t=TAGS[k];t.w=(t.t.getComputedTextLength()||t.t.textContent.length*6.6)+12;t.r.setAttribute('x',-t.w/2);t.r.setAttribute('width',t.w);}}
+/* until the reader moves the map or opens something, a change of size refits the opening view; after that it keeps the middle of the map where it was */
+let touched=false,layersTouched=false;
+function resize(){const r=mapEl.getBoundingClientRect();if(r.width<2||r.height<2)return;if(!resize.sized){resize.sized=true;for(const n of NAMES)n.w=0;sizeTags();}const cx=(W/2-V.tx)/V.k,cy=(H/2-V.ty)/V.k;W=r.width;H=r.height;KMIN=Math.min(W/(FB[2]-FB[0]),H/(FB[3]-FB[1]))*.92;
+  if(!layersTouched){const want=!(narrow()||W<760),L=$('layers');if(L.open!==want)L.open=want;}
+  if(!touched){const v=home();V.k=v.k;V.tx=v.tx;V.ty=v.ty;}else{V.tx=W/2-cx*V.k;V.ty=H/2-cy*V.k;}
+  setV({k:V.k,tx:V.tx,ty:V.ty});}
+
+/* ---------- pointer, wheel, keys */
+const tip=$('tip');
+function showTip(lines,x,y){tip.textContent='';lines.forEach((t,i)=>{if(!t)return;const e=document.createElement(i?'div':'b');if(i&&t[0]==='~'){e.className='m';t=t.slice(1);}e.textContent=t;tip.append(e);});tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+16,innerWidth-r.width-8))+'px';tip.style.top=Math.max(8,Math.min(y+18,innerHeight-r.height-8))+'px';}
+function hideTip(){tip.style.display='none';}
+function ground(sx,sy){const x=(sx-V.tx)/V.k,y=(sy-V.ty)/V.k,g=m2g(x,y),c=Math.floor(g[0]),r=Math.floor(g[1]);let cell=-1;if(c>=0&&r>=0&&c<G.w&&r<G.h)cell=cellAt[r*G.w+c];const ll=unproj(x,y);return {x,y,cell,area:cell>=0?LEAF[C.a[cell]]:null,zone:zoneAt(x,y),land:cell>=0||landAt(ll[0],ll[1]),ll};}
+function setHover(id){if(S.hover===id)return;S.hover=id;const dd=id&&OUTL[id]&&!(S.sel&&S.sel.t==='area'&&S.sel.id===id)?OUTL[id]:'';hovPath.forEach(p=>p.setAttribute('d',dd));document.querySelectorAll('.aitem.hov').forEach(e=>e.classList.remove('hov'));if(id){const e=document.querySelector('.aitem[data-id="'+id+'"]');if(e)e.classList.add('hov');}}
+function facLine(i){const r=S.run;return 'terrain '+num(C.te[i]/100,2)+' \u00b7 distance '+num(C.di[i]/100,2)+' \u00b7 testimony '+num(C['t'+r][i]/100,2)+' \u00b7 visibility '+num(C.vi[i]/100,2)+' \u00b7 searches '+num(C.se[i]/100,2);}
+function hoverAt(e){
+  const k=e.target.closest&&e.target.closest('[data-k]'),r=mapEl.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;
+  if(k){mapEl.classList.add('point');const [t,id]=split(k.dataset.k);setHover(t==='area'&&OUTL[id]?id:null);
+    if(t==='spot'){const sp=SPOT.get(id),names=sp.mem.map(q=>q.p.n+(q.ci?' (another position given for it)':'')),rows=new Set();sp.mem.forEach(q=>q.p.rows.forEach(i=>{if(S.rel[d.erows[i].rel])rows.add(i);}));
+      const c=sp.mem[0].p.c[sp.mem[0].ci];showTip([names.slice(0,3).join('; ')+(names.length>3?' and '+(names.length-3)+' more':''),plural(rows.size,'evidence row')+' in the layers shown','~Position: '+posWord(c)+'; confidence '+sp.conf,'~Click to list the rows'],e.clientX,e.clientY);}
+    else if(t==='wreck'){const w=d.wrecks.find(q=>q.id===id);showTip([w.name,'Position is an estimate, read off a published map (about '+w.err+' km).','~Click for the source'],e.clientX,e.clientY);}
+    else if(t==='ship'){const sh=d.ships[+id-1];showTip(['Ships\u2019 position '+sh.n+' of '+d.ships.length,SHIPLAB[sh.n]||'','~'+posWord(sh)+'; confidence '+sh.conf,'~Click to compare the positions'],e.clientX,e.clientY);}
+    else if(t==='area'){const p=PANEL[id];showTip([(OUTL[id]?id+' \u00b7 ':'')+p.name,p.summary,'~Click for the evidence and reasoning'],e.clientX,e.clientY);}
+    else if(t==='site'){const c=pinAt(sx,sy,id).c,more=c.e.length-1;showTip(['Site ranked '+c.rank+' \u00b7 '+c.e[0].n,c.share+'% of the score lies on the ground within '+ST.km+' km of it (run A)',more?'~'+(more===1?'One other entry':more+' other entries')+' of the list at this position':null,'~In area '+c.zone+' \u00b7 '+c.stab,'~A relative score, not a probability. Click for the evidence.'],e.clientX,e.clientY);}
+    return;}
+  const g=ground(sx,sy);
+  if(S.theme==='searched'&&g.zone){mapEl.classList.add('point');setHover(null);const z=g.zone;showTip(['Search zone '+znum(z.id)+' \u00b7 '+z.name,z.clear?plural(z.clear,'expedition')+' searched here on clear ground (last '+z.last+')':'No search on clear ground is on record',plural(z.exp.length,'expedition')+' on record in all','~Click to list the searches'],e.clientX,e.clientY);return;}
+  if(g.area){mapEl.classList.add('point');const top=d.areas.A[g.area].part_of;setHover(g.area);const i=g.cell;
+    const l2=S.theme==='heat'?(S.fac==='score'?'This 500 m cell: '+num(C['s'+S.run][i]/100,C['s'+S.run][i]<95?2:1)+' \u00d7 the grid average (run '+S.run+')':'This 500 m cell: '+FACNAME[S.fac].toLowerCase()+' factor '+num(cellVal(i)/100,2)):null;
+    showTip([g.area+' \u00b7 '+areaName(g.area)+(top?' (part of the '+shortName(top).toLowerCase()+')':''),l2,S.theme==='heat'?'~'+facLine(i):null,'~Click for the evidence and reasoning'],e.clientX,e.clientY);return;}
+  setHover(null);
+  if(g.zone&&S.theme==='searched'){return;}
+  if(g.land){mapEl.classList.add('point');showTip(['Not scored','This ground is outside the scored grid: there is no terrain raster for it. That is not a judgement that it is unlikely.','~Click to read more'],e.clientX,e.clientY);return;}
+  mapEl.classList.remove('point');hideTip();
+}
+const split=k=>{const i=k.indexOf(':');return [k.slice(0,i),k.slice(i+1)];};
+const ptrs=new Map();let drag=null,pinch=null,downT=null;
+mapEl.addEventListener('pointerdown',e=>{if(e.button>0)return;if(e.target.closest&&e.target.closest('.card,.zoom'))return;cancelAnimationFrame(anim);mapEl.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);downT=e.target;drag={x:e.clientX,y:e.clientY,tx:V.tx,ty:V.ty,moved:false};
+  if(ptrs.size===2){const a=[...ptrs.values()];pinch={d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),k:V.k};drag.moved=true;}});
+mapEl.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId)){if(e.pointerType!=='touch')hoverAt(e);return;}
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2&&pinch){const a=[...ptrs.values()],dd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),r=mapEl.getBoundingClientRect(),cx=(a[0][0]+a[1][0])/2-r.left,cy=(a[0][1]+a[1][1])/2-r.top;zoomAt(cx,cy,pinch.k*dd/pinch.d/V.k);return;}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;drag.moved=true;touched=true;mapEl.classList.add('dragging');hideTip();setV({k:V.k,tx:drag.tx+dx,ty:drag.ty+dy});});
+function up(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);mapEl.classList.remove('dragging');if(ptrs.size<2)pinch=null;
+  if(drag&&!drag.moved&&e.type==='pointerup'){const r=mapEl.getBoundingClientRect();clickAt(downT,e.clientX-r.left,e.clientY-r.top);}
+  if(ptrs.size===1){const a=[...ptrs.values()][0];drag={x:a[0],y:a[1],tx:V.tx,ty:V.ty,moved:true};}else drag=null;}
+mapEl.addEventListener('pointerup',up);mapEl.addEventListener('pointercancel',up);
+mapEl.addEventListener('pointerleave',()=>{hideTip();setHover(null);});
+/* where the page itself scrolls (narrow screens) the wheel is left to the page unless Ctrl is held; a pinch on a trackpad arrives as Ctrl and wheel */
+mapEl.addEventListener('wheel',e=>{const pinch=e.ctrlKey||e.metaKey;if(narrow()&&!pinch)return;e.preventDefault();const r=mapEl.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*(e.deltaMode?0.05:pinch?0.01:0.0016)));hideTip();},{passive:false});
+mapEl.addEventListener('dblclick',e=>{const r=mapEl.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,k=Math.min(KMAX,V.k*2);fly({k,tx:sx-(sx-V.tx)*k/V.k,ty:sy-(sy-V.ty)*k/V.k},220);});
+mapEl.addEventListener('keydown',e=>{const st=70;let v=null;if(e.key==='ArrowLeft')v={k:V.k,tx:V.tx+st,ty:V.ty};else if(e.key==='ArrowRight')v={k:V.k,tx:V.tx-st,ty:V.ty};else if(e.key==='ArrowUp')v={k:V.k,tx:V.tx,ty:V.ty+st};else if(e.key==='ArrowDown')v={k:V.k,tx:V.tx,ty:V.ty-st};
+  if(v){e.preventDefault();touched=true;setV(v);return;}if(e.key==='+'||e.key==='='){e.preventDefault();zoomAt(W/2,H/2,1.5);}else if(e.key==='-'||e.key==='_'){e.preventDefault();zoomAt(W/2,H/2,1/1.5);}else if(e.key==='0'){e.preventDefault();fly(home());touched=false;}});
+$('zin').addEventListener('click',()=>{const k=Math.min(KMAX,V.k*1.6);fly({k,tx:W/2-(W/2-V.tx)*k/V.k,ty:H/2-(H/2-V.ty)*k/V.k},200);});
+$('zout').addEventListener('click',()=>{const k=Math.max(KMIN,V.k/1.6);fly({k,tx:W/2-(W/2-V.tx)*k/V.k,ty:H/2-(H/2-V.ty)*k/V.k},200);});
+$('zreset').addEventListener('click',()=>{fly(home());touched=false;});
+$('layers').firstElementChild.addEventListener('click',()=>{layersTouched=true;});
+function clickAt(target,sx,sy){
+  hideTip();const k=target&&target.closest&&target.closest('[data-k]');
+  if(k){const [t,id]=split(k.dataset.k);
+    if(t==='spot'){const near=[];for(const sp of SPOT.values()){if(!sp.vis)continue;const q=Math.hypot(sp.x*V.k+V.tx-sx,sp.y*V.k+V.ty-sy);if(q<=14||sp.key===id)near.push([sp.key===id?-1:q,sp.key]);}near.sort((a,b)=>a[0]-b[0]);select({t:'spot',keys:near.map(q=>q[1])},{from:'map'});}
+    else if(t==='wreck')select({t:'wreck',id},{from:'map'});
+    else if(t==='ship')select({t:'ships',n:+id},{from:'map'});
+    else if(t==='area')select({t:'area',id},{from:'map'});
+    else if(t==='site')select({t:'site',id:pinAt(sx,sy,id).c.e[0].id},{from:'map'});
+    return;}
+  const g=ground(sx,sy);
+  if(S.theme==='searched'&&g.zone)select({t:'zone',id:g.zone.id},{from:'map'});
+  else if(g.area)select({t:'area',id:g.area},{from:'map'});
+  else if(g.land)select({t:'area',id:'OUTSIDE'},{from:'map'});
+}
+
+/* ---------- selection */
+function markSel(){
+  const a=S.sel;
+  selPath.forEach(p=>p.setAttribute('d',a&&a.t==='area'&&OUTL[a.id]?OUTL[a.id]:''));
+  const keep=a&&a.t==='area'&&OUTL[a.id]?new Set(leavesOf(a.id)):null;
+  for(const id of LEAF)VEIL[id].setAttribute('fill-opacity',keep&&!keep.has(id)?.62:0);
+  zoneHl.textContent='';
+  if(a&&a.t==='zone'){const z=ZBY[a.id];
+    if(z.shape==='point'){s('circle',{cx:z.p[0][0],cy:z.p[0][1],r:z.w,fill:'none',stroke:'#fff','stroke-width':6,class:'ns'},zoneHl);s('circle',{cx:z.p[0][0],cy:z.p[0][1],r:z.w,fill:'none',stroke:'#111','stroke-width':2.6,class:'ns'},zoneHl);}
+    else if(z.shape==='polygon'){s('path',{d:zonePath(z),fill:'none',stroke:'#fff','stroke-width':6,class:'ns'},zoneHl);s('path',{d:zonePath(z),fill:'none',stroke:'#111','stroke-width':2.6,class:'ns'},zoneHl);}
+    else{const J={'stroke-linejoin':'round','stroke-linecap':'butt',fill:'none'};s('path',Object.assign({d:zonePath(z),stroke:'#111','data-w':2*z.w,'data-px':6},J),zoneHl);
+      const m=s('mask',{id:'zm',maskUnits:'userSpaceOnUse',x:FB[0]-50,y:FB[1]-50,width:FB[2]-FB[0]+100,height:FB[3]-FB[1]+100},zoneHl);s('rect',{x:FB[0]-50,y:FB[1]-50,width:FB[2]-FB[0]+100,height:FB[3]-FB[1]+100,fill:'#fff'},m);s('path',Object.assign({d:zonePath(z),stroke:'#000','data-w':2*z.w,'data-px':0},J,{'stroke-width':2*z.w}),m);zoneHl.firstChild.setAttribute('mask','url(#zm)');}}
+  gSel.textContent='';
+  for(let i=OVER.length-1;i>=0;i--)if(OVER[i].sel)OVER.splice(i,1);
+  if(a&&a.t==='spot'){for(const key of a.keys){const sp=SPOT.get(key);if(!sp)continue;const g=s('g',null,gSel);s('circle',{r:13,fill:'none',stroke:'#fff','stroke-width':5},g);s('circle',{r:13,fill:'none',stroke:'#111','stroke-width':2.4},g);const o=over(g,sp.x,sp.y);o.sel=true;}}
+  if(a&&a.t==='wreck'){const w=d.wrecks.find(q=>q.id===a.id),m=proj(w.lon,w.lat),g=s('g',null,gSel);s('circle',{r:15,fill:'none',stroke:'#fff','stroke-width':5},g);s('circle',{r:15,fill:'none',stroke:'#111','stroke-width':2.4},g);over(g,m[0],m[1]).sel=true;}
+  if(a&&a.t==='ships'){for(const sh of d.ships){const m=proj(sh.lon,sh.lat),g=s('g',null,gSel);s('circle',{r:12,fill:'none',stroke:'#fff','stroke-width':4.5},g);s('circle',{r:12,fill:'none',stroke:'#111','stroke-width':a.n===sh.n?2.6:1.2},g);over(g,m[0],m[1]).sel=true;}}
+  /* a ranked site: its ground is outlined, and its pin is ringed and brought to the front */
+  const sp=a&&a.t==='site'?PINBY[a.id]:null;
+  sitePath.forEach(q=>q.setAttribute('d',sp?siteGround(sp.c):''));
+  if(sp!==selPin){for(let i=PINS.length-1;i>=0;i--){PINS[i].g.classList.toggle('sel',PINS[i]===sp);gHeads.appendChild(PINS[i].g);}if(sp)gHeads.appendChild(sp.g);selPin=sp;}
+  document.querySelectorAll('.aitem[aria-current]').forEach(e=>e.removeAttribute('aria-current'));
+  if(a&&a.t==='area'){const e=document.querySelector('.aitem[data-id="'+a.id+'"]');if(e)e.setAttribute('aria-current','true');}
+  if(sp){const e=document.querySelector('.aitem[data-site="'+sp.c.e[0].id+'"]');if(e)e.setAttribute('aria-current','true');}
+  render();
+}
+let selPin=null;
+function hashOf(a){if(!a)return '';if(a.t==='area')return '#area='+a.id;if(a.t==='zone')return '#zone='+a.id;if(a.t==='spot'){const sp=SPOT.get(a.keys[0]);return sp?'#place='+sp.m[0].p.id:'';}if(a.t==='site')return '#site='+a.id;if(a.t==='wreck')return '#wreck='+a.id;if(a.t==='ships')return '#ships';if(a.t==='about')return '#about';if(a.t==='off')return '#beyond';return '';}
+let lastFocus=null,peekTitle='';
+/* narrow screens: the page scrolls, and a finger on the map moves the map, so a bar under the map leads down to the panel and a button leads back up */
+function peekShow(){const pk=$('peek');if(!narrow()){pk.hidden=true;return;}pk.textContent='';if(S.sel)pk.append(h('span',null,peekTitle),h('b',null,'Details \u2193'));else pk.append(h('span',null,'Notes and the list of areas'),h('b',null,'Below \u2193'));pk.hidden=false;}
+function select(a,opt){
+  opt=opt||{};S.sel=a;
+  if(a&&a.t==='spot'){for(const key of a.keys){const sp=SPOT.get(key);if(sp&&!sp.vis){/* switch on what is needed to show it */const p=sp.m[0].p;const r=REL.find(q=>p.cnt[q]);if(r&&!S.rel[r]){S.rel[r]=true;syncLayers();updateSpots();}}}}
+  if(a&&a.t==='zone'&&opt.from!=='map'&&S.theme!=='searched'){/* keep the theme; the outline shows the zone */}
+  if(a&&a.t==='site'){const p=PINBY[a.id];if(!p.vis){/* show its pin */S.pins=p.c.top?'top':'all';syncLayers();updatePins();}}
+  markSel();
+  const body=$('detail');body.textContent='';
+  if(!a){$('home').hidden=false;body.hidden=true;peekShow();try{history.replaceState(null,'',location.href.split('#')[0]);}catch(_){}return;}
+  body.append(h('button',{class:'btn back',type:'button',onclick:()=>{select(null);const f=lastFocus;lastFocus=null;if(f&&document.contains(f))f.focus({preventScroll:true});$('panel').scrollTop=homeScroll;}},'\u2039 All areas and lists'));
+  let title='';
+  if(a.t==='area')title=panelArea(body,a.id);else if(a.t==='zone')title=panelZone(body,a.id);else if(a.t==='spot')title=panelSpot(body,a.keys);else if(a.t==='site')title=panelSite(body,a.id);else if(a.t==='wreck')title=panelWreck(body,a.id);else if(a.t==='ships')title=panelShips(body,a.n);else if(a.t==='about')title=panelAbout(body);else if(a.t==='off')title=panelOff(body);
+  if(!$('home').hidden)homeScroll=$('panel').scrollTop;
+  $('home').hidden=true;body.hidden=false;$('panel').scrollTop=0;
+  try{history.replaceState(null,'',hashOf(a)||location.href.split('#')[0]);}catch(_){}
+  if(opt.from!=='map'){
+    if(a.t==='area'){if(ABOX[a.id])fitTo(ABOX[a.id],26);else if(a.id==='SEA'){const b=bounds(d.ships.map(q=>proj(q.lon,q.lat)));fitTo(b,90);}else if(a.id==='ABOARD'){const w=d.wrecks[0],m=proj(w.lon,w.lat);fitTo([m[0],m[1],m[0],m[1]],150);}else fly(viewFor(FB,10));}
+    else if(a.t==='zone'){fitTo(bounds(ZBY[a.id].p),ZBY[a.id].w*4+16);}
+    else if(a.t==='spot'){const sp=SPOT.get(a.keys[0]);if(sp&&!seen(sp.x,sp.y))fly({k:Math.max(V.k,6),tx:(padLeft()+W)/2-sp.x*Math.max(V.k,6),ty:H/2-sp.y*Math.max(V.k,6)});}
+    else if(a.t==='site'){const p=PINBY[a.id];if(!seen(p.x,p.y)||V.k<10)fitTo([p.x,p.y,p.x,p.y],14);}
+    else if(a.t==='wreck'){const w=d.wrecks.find(q=>q.id===a.id),m=proj(w.lon,w.lat);if(!seen(m[0],m[1]))fitTo([m[0],m[1],m[0],m[1]],150);}
+    else if(a.t==='ships'){fitTo(bounds(d.ships.map(q=>proj(q.lon,q.lat))),80);}
+  }
+  const hd=body.querySelector('h2');
+  peekTitle=title;peekShow();
+  if(!(narrow()&&opt.from==='map')&&hd&&opt.focus!==false){hd.setAttribute('tabindex','-1');hd.focus({preventScroll:!narrow()});}
+}
+let homeScroll=0;
+$('peek').addEventListener('click',()=>{$('panel').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});const hd=$('detail').querySelector('h2');if(hd){hd.setAttribute('tabindex','-1');hd.focus({preventScroll:true});}});
+function bounds(pts){return [Math.min(...pts.map(q=>q[0])),Math.min(...pts.map(q=>q[1])),Math.max(...pts.map(q=>q[0])),Math.max(...pts.map(q=>q[1]))];}
+
+/* ---------- text with citations */
+function rich(text,host){
+  const frag=document.createDocumentFragment(),re=/(\*\*[^*]+\*\*|\b(?:E\d{4}|S\d{3})\b)/g;let last=0,m;
+  while((m=re.exec(text))){if(m.index>last)frag.append(text.slice(last,m.index));const t=m[0];
+    if(t[0]==='*')frag.append(h('strong',null,t.slice(2,-2)));
+    else if(d.erows[t]||d.srows[t]){const b=h('button',{class:'cite',type:'button','aria-expanded':'false',title:(d.erows[t]?'Evidence row ':'Search row ')+t+': show it here'},t);b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true',hostEl=host();let card=hostEl.querySelector(':scope > .row[data-id="'+t+'"]');if(open){if(card)card.remove();b.setAttribute('aria-expanded','false');}else{card=d.erows[t]?evCard(t):srCard(t);card.dataset.id=t;hostEl.append(card);b.setAttribute('aria-expanded','true');}});frag.append(b);}
+    else frag.append(t);
+    last=m.index+t.length;}
+  if(last<text.length)frag.append(text.slice(last));return frag;}
+function para(text,tag,cls){const e=h(tag||'p',{class:cls});e.append(rich(text,()=>e));return e;}
+function bullets(list,cls){return h('ul',{class:'pts '+(cls||'')},list.map(t=>para(t,'li')));}
+const CLSTIP={firsthand:'Firsthand: the informant saw what is described',secondhand:'Secondhand: the informant repeats what others said',unclear:'Unclear: the source does not say whether the informant saw it',inference:'Inference: a searcher\u2019s or author\u2019s own conjecture or analysis. Not testimony, and never weighed as evidence of what was seen'};
+const badge=c=>h('span',{class:'b '+c,title:CLSTIP[c]||''},c==='inference'?'inference, not testimony':c);
+function evCard(id){const r=d.erows[id];
+  return h('div',{class:'row'},
+    h('div',{class:'rowhead'},h('b',null,id),h('span',null,r.so+', '+r.pg),badge(r.cl),h('span',{class:'b rel',title:RELHELP[r.rel]},RELSHORT[r.rel])),
+    h('div',{class:'meta'},'Recorded '+r.y+' \u00b7 Informant: '+r.inf),
+    r.pl?h('div',{class:'meta'},'Place as the source writes it: '+r.pl):null,
+    h('p',null,r.f),
+    r.q?h('blockquote',null,r.q):h('p',{class:'withheld'},'The quotation is not reproduced here ('+r.qs.replace(/^withheld:\s*/,'').replace(/\.$/,'')+'). The citation locates it.'),
+    r.vp?h('p',{class:'flag'},VPFLAG):null);}
+function groundBadge(g){const c=g==='clear of snow'?'gclear':g==='snow-covered'?'gsnow':'';return h('span',{class:'b '+c,title:g==='snow-covered'?'A search over snow is weak evidence of absence':''},'ground: '+g);}
+function srCard(id){const r=d.srows[id];
+  return h('div',{class:'row'},
+    h('div',{class:'rowhead'},h('b',null,id),h('span',null,r.so+', '+r.pg),h('span',{class:'b w'+r.w,title:'How far this row argues against a grave on that ground'},'weight: '+WLAB[r.w]),groundBadge(r.ground)),
+    h('div',{class:'meta'},r.y+' \u00b7 '+r.who),
+    h('dl',{class:'kv'},
+      h('dt',null,'Area as written'),h('dd',null,r.area),
+      h('dt',null,'Season and conditions'),h('dd',null,r.season||'not stated'),
+      h('dt',null,'Method'),h('dd',null,r.method||'not stated'),
+      h('dt',null,'What was found'),h('dd',null,r.found||'not stated'),
+      h('dt',null,'Kind of row'),h('dd',null,r.kind+(r.why?' \u2014 '+r.why:''))),
+    r.q?h('blockquote',null,r.q):h('p',{class:'withheld'},'The quotation is not reproduced here ('+r.qs.replace(/^withheld:\s*/,'').replace(/\.$/,'')+'). The citation locates it.'));}
+function rowList(ids,card,first){const box=h('div',null),n=first||10;ids.slice(0,n).forEach(i=>box.append(card(i)));if(ids.length>n){const b=h('button',{class:'btn small',type:'button'},'Show the other '+(ids.length-n)+' rows');b.addEventListener('click',()=>{b.remove();ids.slice(n).forEach(i=>box.append(card(i)));});box.append(b);}return box;}
+
+/* ---------- panels */
+function rankText(id){const a=d.areas.A[id],b=d.areas.B[id];if(a.listed==='part')return 'Part of the '+shortName(a.part_of).toLowerCase()+' ('+a.part_of+')';if(a.listed==='apart')return 'Listed apart, not ranked';return a.rank===b.rank?'Rank '+a.rank+' by share of the score, in both runs':'Rank '+a.rank+' by share of the score in run A, '+b.rank+' in run B';}
+const FACROWS=[['terrain','Terrain','Share of the ground whose shape would suit a vault'],['distance','Distance','Nearness to the ships\u2019 position of 28 May 1847'],['testimony','Testimony','How far the accounts point here'],['visibility','Visibility','How much of the sea ice within 10 km can see it'],['searches','Searches','Chance that a vault here is still unfound after the searches on record']];
+function fromText(row){if(!/\d%/.test(row.testimony_from))return 'no account reaches it (it has only the floor that all ground gets)';return row.testimony_from.split(', ').map(q=>{const m=q.match(/^(\w+) (\d+)%$/);return m?(ACC[m[1]]||m[1])+', '+accClass(m[1])+' ('+m[2]+'%)':q;}).join('; ');}
+function panelArea(body,id){
+  const p=PANEL[id];
+  if(p.kind!=='area'){
+    body.append(h('p',{class:'kicker'},p.kind==='set_aside'?'Set aside by decision \u00b7 not scored \u00b7 not ranked':'Not scored'),h('h2',null,p.name),h('p',null,p.status));
+    for(const sec of p.sections)body.append(h('h3',null,sec.title),bullets(sec.points));
+    if(id==='ABOARD'){const w=d.wrecks.find(q=>q.id==='EREBUS');body.append(h('p',null,h('button',{class:'btn',type:'button',onclick:()=>select({t:'wreck',id:'EREBUS'})},'The wreck of HMS Erebus on the map')));}
+    if(id==='SEA')body.append(h('p',null,h('button',{class:'btn',type:'button',onclick:()=>select({t:'ships',n:1})},'Where the ships lay, 1847-48')));
+    if(id==='OUTSIDE')body.append(h('p',{class:'note'},'The dotted frame on the map is the limit of the scored grid. Land inside it is coloured by score; land outside it is plain grey.'));
+    return p.name;}
+  const A=d.areas.A[id],B=d.areas.B[id],colon=A.name.indexOf(':');
+  body.append(h('p',{class:'kicker'},rankText(id)),h('h2',null,h('span',{class:'idbadge'},id),A.name));
+  body.append(h('p',{class:'muted'},p.summary));
+  if(A.listed==='apart')body.append(h('p',{class:'note'},d.panels.apart_note));
+  const same=(k,n)=>num(A[k],n)===num(B[k],n);
+  body.append(h('dl',{class:'stats'},
+    h('dt',null,'Share of the score'),h('dd',null,h('b',null,A.share_pct+'%'),' run A \u00b7 ',h('b',null,B.share_pct+'%'),' run B'),
+    h('dt',null,'Score per km\u00b2'),h('dd',null,h('b',null,num(A.times_grid_average,1)),' \u00b7 ',h('b',null,num(B.times_grid_average,1)),' times the grid average'),
+    h('dt',null,'Land'),h('dd',null,h('b',null,A.land_km2+' km\u00b2'),', of which '+A.vault_ground_km2+' km\u00b2 is vault ground'),
+    h('dt',null,'From the ships'),h('dd',null,same('km_from_ships',0)?A.km_from_ships+' km':A.km_from_ships+' km \u00b7 '+B.km_from_ships+' km',h('span',{class:'muted'},' (average, weighted by score)')),
+    h('dt',null,'Testimony'),h('dd',null,A.share_of_testimony_pct+'% \u00b7 '+B.share_of_testimony_pct+'%',h('span',{class:'muted'},' of all the testimony weight in the grid'))));
+  body.append(h('p',{class:'small muted'},'These are relative scores under stated weights, not probabilities. A share grows with the size of an area, so read it with the score per km\u00b2.'));
+  body.append(h('h3',null,'The five factors here'),h('p',{class:'small muted'},'Average of each factor over the area, weighted by score; 0 to 1. The bar is run '+S.run+'; the tick is run '+(S.run==='A'?'B':'A')+'.'));
+  const cur=S.run==='A'?A:B,oth=S.run==='A'?B:A,fac=h('div',{class:'fac',role:'table','aria-label':'Factor averages'});
+  for(const [k,label,help] of FACROWS){
+    const bar=h('span',{class:'bar'},h('i',{style:'width:'+Math.round(cur[k]*100)+'%'}),h('u',{style:'left:calc('+Math.round(oth[k]*100)+'% - 1px)'}));
+    fac.append(h('span',{title:help},label),bar,h('span',{class:'v'},cur[k]===oth[k]?cur[k]:A[k]+' \u00b7 '+B[k]));}
+  body.append(fac);
+  body.append(h('p',{class:'small'},h('span',{class:'muted'},'Where its testimony comes from, run A: '),fromText(A),h('span',{class:'muted'},'. Run B: '),fromText(B),'.'));
+  /* for and against */
+  if(p.for){body.append(h('h3',null,p.for_title||'For'));body.append(p.for.length?bullets(p.for):h('p',{class:'muted'},'Nothing is recorded for it.'));}
+  if(p.against){body.append(h('h3',null,'Against'),bullets(p.against));}
+  if(p.points){body.append(h('h3',null,'What the record says'),bullets(p.points));}
+  if(p.notes){for(const t of p.notes)body.append(para(t,'p','note'));}
+  const aa=d.panels.against_all;body.append(h('details',{class:'d'},h('summary',null,aa.title),bullets(aa.points)));
+  /* searches */
+  body.append(h('h3',null,'Who searched it'));
+  const rows=A.searched_by.split('; ').map(q=>q.match(/^(.*) \(class (\d), (\d+)% of the land\)$/)).filter(Boolean);
+  if(rows.length){const tb=h('tbody',null,rows.map(m=>h('tr',null,h('td',null,m[1]),h('td',null,m[2]==='1'?'weak: under snow, in passing or one spot':m[2]==='2'?'moderate: on foot on clear ground, or a modern survey':'a known site dug'),h('td',null,m[3]+'%'))));
+    body.append(h('table',{class:'t'},h('thead',null,h('tr',null,h('th',null,'Expedition'),h('th',null,'Strongest search'),h('th',null,'Share of the land inside its footprint'))),tb));}
+  else body.append(h('p',{class:'muted'},'No search is on record.'));
+  body.append(h('p',{class:'small muted'},'A search that found nothing lowers an area; it does not clear it. The record of searches after 1930 is incomplete.'));
+  const zs=(d.areaZones[id]||[]).filter(z=>ZBY[z]);
+  if(zs.length)body.append(h('p',null,zs.map(z=>h('button',{class:'btn small',type:'button',style:'margin:0 6px 6px 0',onclick:()=>select({t:'zone',id:z})},'Every search of zone '+znum(z)+': '+ZBY[z].name))));
+  /* limits */
+  body.append(h('h3',null,'Limits of the area ',h('span',{class:'b est'},'estimates')),para(p.limits));
+  body.append(bullets(p.limits_basis));
+  if(leavesOf(id).length>1)body.append(h('p',null,leavesOf(id).map(q=>h('button',{class:'btn small',type:'button',style:'margin:0 6px 6px 0',onclick:()=>select({t:'area',id:q})},q+' \u00b7 '+shortName(q)))));
+  else if(A.part_of)body.append(h('p',null,h('button',{class:'btn small',type:'button',onclick:()=>select({t:'area',id:A.part_of})},'The whole '+shortName(A.part_of).toLowerCase()+' ('+A.part_of+')')));
+  return id+' \u00b7 '+(colon>0?A.name.slice(0,colon):A.name);
+}
+function panelZone(body,id){
+  const z=ZBY[id];
+  body.append(h('p',{class:'kicker'},'Searched ground \u00b7 zone '+znum(id)+' of '+ZONES.length),h('h2',null,z.name));
+  body.append(h('dl',{class:'stats'},
+    h('dt',null,'Searches on clear ground'),h('dd',null,h('b',null,z.clear?String(z.clear):'none on record'),z.clear?' (expeditions; the last in '+z.last+')':''),
+    h('dt',null,'Expeditions on record'),h('dd',null,String(z.exp.length))));
+  body.append(h('p',null,h('span',{class:'muted'},'What is still open: '),z.gap));
+  body.append(h('p',{class:'note'},'A search counts as \u201con clear ground\u201d when it was on foot with the ground mostly or wholly free of snow, or a modern archaeological survey. A search over snow is weak evidence of absence: it could not have shown a low grave or vault. A search that found nothing lowers a zone; it does not clear it. The zone is an estimate: a band drawn between named headlands, not the exact ground walked.'));
+  const ars=Object.keys(d.areaZones).filter(a=>d.areaZones[a].includes(id)&&OUTL[a]);
+  if(ars.length)body.append(h('p',null,ars.map(a=>h('button',{class:'btn small',type:'button',style:'margin:0 6px 6px 0',onclick:()=>select({t:'area',id:a})},'Ranked area '+a+': '+shortName(a)))));
+  body.append(h('h3',null,'The searches, by expedition'));
+  for(const e of z.exp){const dt=h('details',{class:'d'},h('summary',null,e.name+' ',h('span',null,(e.name.indexOf(e.years)<0?'\u00b7 '+e.years+' ':'')+'\u00b7 '),h('span',{class:'b w'+e.weight},WLAB[e.weight]),' ',e.ground.split('; ').map(g=>[groundBadge(g),' ']),h('span',null,'\u00b7 '+plural(e.ids.length,'row'))));
+    let filled=false;dt.addEventListener('toggle',()=>{if(dt.open&&!filled){filled=true;dt.append(rowList(e.ids,srCard,8));}});
+    if(e.weight>=2&&z.exp.length<=4){dt.open=true;}
+    body.append(dt);}
+  body.append(h('p',{class:'small muted'},'Each row is one passage of a source. Several rows can describe one search; count expeditions, not rows. Visits by Inuit to known places are listed with no weight: they are testimony, not searches.'));
+  return 'Search zone '+znum(id)+' \u00b7 '+z.name;
+}
+const posWord=c=>/^estimate/.test(c.m)?'an estimate ('+c.m.replace(/^estimate:\s*/,'')+')':c.m==='database'?'copied from the Canadian Geographical Names Database':c.m==='printed in source'?'as printed in the source':c.m;
+function posBlock(c,i,n,drawn){return h('div',{class:'row'},
+  h('div',{class:'rowhead'},h('b',null,(n>1?'Position '+(i+1)+' of '+n+': ':'Position: ')+c.lat.toFixed(4)+' N, '+(-c.lon).toFixed(4)+' W'),/^estimate/.test(c.m)?h('span',{class:'b est'},'estimate'):h('span',{class:'b'},c.m==='database'?'database position':'as printed'),h('span',{class:'b rel'},'confidence '+c.conf),drawn?h('span',{class:'b rel'},'the mark you clicked'):null),
+  h('p',null,h('span',{class:'muted'},'How it was got: '),posWord(c)+'. '+c.how+'.'),
+  h('p',null,h('span',{class:'muted'},'Source: '),c.s),
+  c.notes?h('p',{class:'meta'},c.notes):null);}
+function placeCard(p,cis,open,opt){
+  const box=h('div',null),set=new Set(cis),all=p.c.map((c,i)=>i),shown=all.filter(i=>set.has(i)||p.c.length<=2),rest=all.filter(i=>!shown.includes(i));
+  if(!(opt&&opt.rowsOnly)){
+    box.append(h('h3',null,p.n),h('p',{class:'small muted'},(p.kind==='site'?'A site':'An area')+' \u00b7 '+plural(p.rows.length,'evidence row')+' placed here \u00b7 '+(p.c.length>1?p.c.length+' positions are on record for it; none is certain':'one position on record')));
+    shown.forEach(i=>box.append(posBlock(p.c[i],i,p.c.length,set.has(i)&&p.c.length>1&&!(opt&&opt.noMark))));
+    if(rest.length){const dt=h('details',{class:'d'},h('summary',null,(rest.length===1?'The other position':'The other '+rest.length+' positions')+' on record'));rest.forEach(i=>dt.append(posBlock(p.c[i],i,p.c.length,false)));box.append(dt);}
+  }
+  for(const r of REL){const ids=p.rows.filter(i=>d.erows[i].rel===r);if(!ids.length)continue;
+    const dt=h('details',{class:'d'},h('summary',null,RELNAME[r]+' ',h('span',null,'\u00b7 '+plural(ids.length,'row')+(S.rel[r]?'':' \u00b7 layer switched off'))));let filled=false;
+    const fill=()=>{if(!filled){filled=true;dt.append(rowList(ids,evCard,r==='direct'?14:8));}};dt.addEventListener('toggle',()=>{if(dt.open)fill();});
+    if(open&&S.rel[r]){dt.open=true;fill();}
+    box.append(dt);}
+  return box;}
+function panelSpot(body,keys){
+  const mem=[];for(const key of keys){const sp=SPOT.get(key);if(sp)(sp.mem||sp.m).forEach(q=>mem.push(q));}
+  const groups=new Map();for(const q of mem){let g=groups.get(q.p.id);if(!g){g={p:q.p,cis:[]};groups.set(q.p.id,g);}if(!g.cis.includes(q.ci))g.cis.push(q.ci);}
+  const list=[...groups.values()];
+  const title=list.length===1?list[0].p.n:plural(list.length,'place')+' at or near this point';
+  body.append(h('p',{class:'kicker'},'Evidence \u00b7 where the rows are placed'),h('h2',null,title));
+  if(list.length>1)body.append(h('p',{class:'note'},'Several places share this point or lie too close to tell apart at this zoom. Places put \u201cnear\u201d a headland are drawn on the headland itself, so they fall together.'));
+  list.forEach((g,i)=>body.append(placeCard(g.p,g.cis,i===0||list.length<=3)));
+  body.append(h('p',{class:'small muted'},'One find can appear in several rows, because several people described it. A crowd of rows shows where people looked and wrote most, not where a grave is likely to be. Count accounts, not rows.'));
+  return title;
+}
+/* a ranked single site: the entries of the list that fall in one 500 m cell. Every figure and every position is as the list (results/ranked_sites.csv) gives it */
+const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):'';
+const siteBtn=(p,label)=>h('button',{class:'btn small',type:'button',onclick:()=>select({t:'site',id:p.c.e[0].id})},label||('Site ranked '+p.c.rank+': '+p.c.e[0].n));
+function siteEntry(e,many,named){
+  const i=e.basis.indexOf(': '),kind=i>0?e.basis.slice(0,i):'',rest=i>0?e.basis.slice(i+2):e.basis,est=kind==='estimate'||e.conf==='estimate',pl=e.pl&&PLACE[e.pl]&&PLACE[e.pl].on?PLACE[e.pl]:null;
+  const how=kind==='estimate'?'This position is an estimate: '+rest:kind==='copied'?'Copied, not estimated: '+rest:kind==='printed in source'?'As printed in the source: '+rest.replace(/^as printed:\s*/,''):cap(e.basis);
+  const box=h('div',{class:'row',style:named?'border-left-color:#191919':null});
+  box.append(h('div',{class:'rowhead'},h('b',null,many?e.n:'Position: '+e.la+', '+e.lo),est?h('span',{class:'b est'},'estimate'):h('span',{class:'b'},kind==='copied'?'copied position':kind==='printed in source'?'as printed':'position'),/^(high|medium|low)$/.test(e.conf)?h('span',{class:'b rel'},'confidence '+e.conf):null,named?h('span',{class:'b rel'},'the entry in the link'):null));
+  if(many)box.append(h('p',null,h('b',null,'Position: '+e.la+', '+e.lo)));
+  box.append(h('p',{class:'meta'},'Latitude and longitude in decimal degrees; west is negative.'));
+  box.append(h('p',null,h('span',{class:'muted'},'How it was got: '),how.replace(/\.$/,'')+'.'));
+  if(/^terrain/.test(e.type))box.append(h('p',null,'It marks where the score is highest on the grid, not a place that anyone reported.'));
+  if(e.w)box.append(h('p',null,h('span',{class:'muted'},'The place as the source writes it: '),e.w));
+  if(e.rows){const m=e.rows.match(/^(\d+) row\(s\): (.*)$/);box.append(h('p',{style:'margin-bottom:2px'},h('span',{class:'muted'},m?(m[1]==='1'?'One row of the tables names this place:':m[1]+' rows of the tables name this place:'):'Rows of the tables that name this place:')),bullets((m?m[2]:e.rows).split(' | ')));}
+  if(pl)box.append(h('p',null,h('button',{class:'btn small',type:'button',onclick:()=>select(placeSel(pl))},'The evidence rows placed at '+pl.n+' ('+pl.rows.length+')')));
+  box.append(h('p',{class:'meta'},'Entry '+e.id+' of the list \u00b7 '+e.type));
+  return box;}
+function panelSite(body,id){
+  const p=PINBY[id],c=p.c,lead=c.e[0],many=c.e.length>1,km=ST.km;
+  body.append(h('p',{class:'kicker'},'Ranked single site \u00b7 one position, not a zone'),h('h2',null,h('span',{class:'idbadge'},String(c.rank)),lead.n));
+  body.append(h('p',{class:'note'},'A site is the ground within '+km+' km of this position, outlined on the map. Its score is relative, under stated weights: it is not a probability. The rank of a single site moves much more between runs than the rank of a zone. No pin is offered as the grave: the zones are the ranking.'));
+  body.append(h('dl',{class:'stats'},
+    h('dt',null,'Rank'),h('dd',null,h('b',null,String(c.rank)),' in run A \u00b7 ',h('b',null,String(c.rankB)),' in run B',h('span',{class:'muted'},' (of '+ST.n+' ranked entries)')),
+    h('dt',null,'Share of the score'),h('dd',null,h('b',null,c.share+'%'),' run A \u00b7 ',h('b',null,c.shareB+'%'),' run B'),
+    h('dt',null,'Score per km\u00b2'),h('dd',null,h('b',null,c.times),' times the grid average',h('span',{class:'muted'},' (run A)')),
+    h('dt',null,'Land within '+km+' km'),h('dd',null,h('b',null,c.land+' km\u00b2'),', of which '+c.vault+' km\u00b2 is vault ground'),
+    h('dt',null,'From the ships'),h('dd',null,c.km+' km',h('span',{class:'muted'},' (their position of 28 May 1847, as printed)')),
+    h('dt',null,'Zone'),h('dd',null,h('button',{class:'btn small',type:'button',onclick:()=>select({t:'area',id:c.zone})},c.zone+' \u00b7 '+areaName(c.zone)),h('span',{class:'muted small',style:'display:block;margin-top:3px'},rankText(c.zone)))));
+  body.append(h('h3',null,many?'The '+c.e.length+' entries at this position':'Where it is'));
+  if(many)body.append(h('p',{class:'small muted'},'These entries of the list fall in the same 500 m cell. They share the ground, the score and the rank; each has its own name and its own position. The pin stands at the first.'));
+  for(const e of c.e)body.append(siteEntry(e,many,many&&e.id===id&&e!==lead));
+  const shared=[...new Set(c.e.map(e=>e.same).filter(Boolean))].map(t=>{const m=t.match(/^([\w-]+) \(rank (\d+)\), ([\d.]+) km away$/);return {t,m,o:m?PINBY[m[1]]:null};}).filter(q=>q.o!==p);
+  if(shared.length){body.append(h('h3',null,'Ground shared with another site'));
+    for(const q of shared)body.append(q.o?h('p',null,'Its ground overlaps the ground of a site '+q.m[3]+' km away that ranks '+(q.o.c.rank<c.rank?'higher':'the same')+': ',siteBtn(q.o),' The two share part of their score, so they are not two separate candidates.'):h('p',null,'Its ground overlaps the ground of '+q.t+'.'));}
+  body.append(h('h3',null,'The five factors here'),h('p',{class:'small muted'},'Average of each factor over the ground within '+km+' km, weighted by score; 0 to 1. Run A.'));
+  const fac=h('div',{class:'fac',role:'table','aria-label':'Factor averages'});
+  for(const [k,label,help] of FACROWS)fac.append(h('span',{title:help},label),h('span',{class:'bar'},h('i',{style:'width:'+Math.round(c.f[k]*100)+'%'})),h('span',{class:'v'},c.f[k]));
+  body.append(fac);
+  body.append(h('h3',null,'What drives its score'));
+  if(c.ev.length)body.append(bullets(c.ev),h('p',{class:'small muted'},'The factors that stand above the grid\u2019s average on this ground in run A, the strongest first.'));
+  else body.append(h('p',{class:'muted'},'No factor stands above the grid\u2019s average on this ground.'));
+  body.append(h('h3',null,'Has it been searched?'),h('p',null,cap(c.searched)+'.'));
+  if(c.by.length)body.append(h('p',{class:'small muted',style:'margin-bottom:2px'},'The expeditions whose search covers it, each with its strongest search:'),bullets(c.by));
+  body.append(h('p',{class:'small muted'},'A search that found nothing lowers a site; it does not clear it. A search over snow is weak evidence that nothing is there. The record of searches after 1930 is incomplete.'));
+  if(c.sz&&ZBY[c.sz])body.append(h('p',null,h('button',{class:'btn small',type:'button',onclick:()=>select({t:'zone',id:c.sz})},'Every search of zone '+znum(c.sz)+': '+ZBY[c.sz].name)));
+  else if(c.szName)body.append(h('p',{class:'small'},h('span',{class:'muted'},'Search zone: '),c.szName));
+  body.append(h('h3',null,'How steady its rank is'),h('p',null,cap(c.stab)+'.'));
+  body.append(h('dl',{class:'stats'},
+    h('dt',null,'Best rank'),h('dd',null,String(c.best)),
+    h('dt',null,'Worst rank'),h('dd',null,String(c.worst)),
+    h('dt',null,'Middle rank'),h('dd',null,String(c.mid)),
+    h('dt',null,'In the top 5'),h('dd',null,c.t5+' of '+c.runs+' runs'),
+    h('dt',null,'In the top 10'),h('dd',null,c.t10+' of '+c.runs+' runs'),
+    h('dt',null,'In the top 20'),h('dd',null,c.t20+' of '+c.runs+' runs')));
+  body.append(h('p',{class:'small muted'},'Counted over the '+c.runs+' runs of the stress test, which vary the settings of the scoring for run A and for run B.'));
+  body.append(h('p',{class:'small muted'},'The full list is the file results/ranked_sites.csv in the project\u2019s repository.'));
+  return 'Site '+c.rank+' \u00b7 '+lead.n;
+}
+const SHIPLAB={1:'As the Victory Point Note gives it in its entry of 28 May 1847. This is the position the scoring uses.',2:'Schwatka\u2019s figure.',3:'Where Stenton and Park plot the ships deserted in April 1848.',4:'Where the ships were deserted on 22 April 1848, worked out from the Note: 5 leagues NNW of the landing place.',5:'McClintock\u2019s folding map: the end of its label for the desertion, 22 April 1848.',6:'McClintock\u2019s folding map: the end of its label for Franklin\u2019s death, 11 June 1847. The map-maker\u2019s interpolation; no source gives a position for that day.'};
+function panelShips(body,n){
+  body.append(h('p',{class:'kicker'},'Reference \u00b7 Victoria Strait'),h('h2',null,'Where the ships lay beset, 1846 to 1848'));
+  body.append(para('HMS Erebus and HMS Terror were beset in the ice off the north-west coast of King William Island from 12 September 1846. Sir John Franklin died on 11 June 1847, and the ships were deserted on 22 April 1848. All of this is from the Victory Point Note (E0114, McClintock 1859, ch. XV; text L7136; E0118, McClintock 1859, ch. XV; text L7200).'));
+  body.append(h('p',{class:'flag'},VPFLAG));
+  body.append(h('p',null,'Six positions are on record. The numbers on the map match this list. None is exact: old longitudes on this coast run up to about 20 minutes too far west, and how far out the ships\u2019 printed figure is, if at all, is not known.'));
+  for(const sh of d.ships){body.append(h('div',{class:'row',style:n===sh.n?'border-left-color:#191919':''},
+    h('div',{class:'rowhead'},h('b',null,sh.n+'. '+sh.lat.toFixed(4)+' N, '+(-sh.lon).toFixed(4)+' W'),/^estimate/.test(sh.m)?h('span',{class:'b est'},'estimate'):h('span',{class:'b'},'as printed'),h('span',{class:'b rel'},'confidence '+sh.conf)),
+    h('p',null,SHIPLAB[sh.n]||''),
+    h('p',null,h('span',{class:'muted'},'How it was got: '),posWord(sh)+'. '+sh.how+'.'),
+    h('p',null,h('span',{class:'muted'},'Source: '),sh.s),
+    sh.n>1&&sh.notes?h('p',{class:'meta'},sh.notes):null));}
+  if(d.ship7)body.append(h('p',{class:'note'},'A seventh figure is not drawn. Hobson\u2019s copy of the Note has longitude '+(-d.ship7.lon).toFixed(2)+' W ('+d.ship7.s+'), which falls on Boothia: a slip of the pen.'));
+  const bp=PLACE.BESET;if(bp)body.append(h('h3',null,'Evidence rows about the ships beset'),placeCard(bp,[0],false,{rowsOnly:true}));
+  body.append(h('p',null,h('button',{class:'btn small',type:'button',onclick:()=>select({t:'area',id:'SEA'})},'Sea burial through the ice: set aside, not scored')));
+  return 'The ships\u2019 positions, 1846 to 1848';
+}
+function panelWreck(body,id){
+  const w=d.wrecks.find(q=>q.id===id);
+  body.append(h('p',{class:'kicker'},'Reference \u00b7 wreck'),h('h2',null,w.name));
+  body.append(h('div',{class:'row'},h('div',{class:'rowhead'},h('b',null,'Position: '+w.lat.toFixed(4)+' N, '+(-w.lon).toFixed(4)+' W'),h('span',{class:'b est'},'estimate')),
+    h('p',null,'Read off a published map ('+w.mark+') and fitted to modern fixed points. The map misses its nearest fixed points by about '+w.err+' km, so the mark is good to a few kilometres at best. The exact position is not in the sources held.'),
+    h('p',null,h('span',{class:'muted'},'Source: '),w.src)));
+  body.append(para(w.found));
+  if(id==='EREBUS'){body.append(para('Inuit testimony put a ship at Utjulik, off the west coast of the Adelaide Peninsula, long before the wreck was found. The positions that testimony gives are shown as other marks when the layer \u201cThe ships\u201d is switched on.'));
+    const p=PLACE.USHIP;if(p)body.append(placeCard(p,[0],false,{noMark:true}));
+    body.append(h('p',null,h('button',{class:'btn small',type:'button',onclick:()=>select({t:'area',id:'ABOARD'})},'Body kept aboard HMS Erebus: set aside, not scored')));}
+  else{const p=PLACE.TERRORB;if(p)body.append(h('p',{class:'small muted'},'Evidence rows placed at Terror Bay:'),placeCard(p,[0],false));}
+  return w.name;
+}
+function panelOff(body){
+  const list=d.places.filter(p=>!p.on);
+  body.append(h('p',{class:'kicker'},'Evidence \u00b7 beyond the edge of the map'),h('h2',null,plural(list.length,'place')+' beyond the map'));
+  body.append(h('p',null,'These places have positions, but they lie outside the frame of the map: Beechey Island, Repulse Bay, the Melville Peninsula and others. Their rows are listed here so that every placed row can be reached from this page.'));
+  for(const p of list){const dt=h('details',{class:'d'},h('summary',null,p.n+' ',h('span',null,'\u00b7 '+plural(p.rows.length,'row'))));let filled=false;dt.addEventListener('toggle',()=>{if(dt.open&&!filled){filled=true;dt.append(placeCard(p,[0],true));}});body.append(dt);}
+  return 'Places beyond the map';
+}
+function panelAbout(body){
+  const w=d.w,t=d.tally,A=d.areas.A,B=d.areas.B,apartA=(+A.U1.share_pct+ +A.U2.share_pct),apartB=(+B.U1.share_pct+ +B.U2.share_pct);
+  body.append(h('p',{class:'kicker'},'About this page'),h('h2',null,'About and notes'));
+  body.append(para('This map is the product of a research project that asks where Sir John Franklin is most likely buried. He died on 11 June 1847 while HMS Erebus and HMS Terror were beset in the ice of Victoria Strait, and the ships were deserted on 22 April 1848 (E0118, McClintock 1859, ch. XV; text L7200). The answer is a ranked list of zones, each with its evidence and its reasoning. It is never a single point.'));
+  body.append(h('h3',null,'Three possibilities stay on the list'),h('ul',null,
+    h('li',null,'A burial on land. This is what the map scores, and only inside the scored grid.'),
+    h('li',null,h('button',{class:'cite',type:'button',onclick:()=>select({t:'area',id:'SEA'})},'A burial at sea through the ice'),': set aside by decision, not scored, not ranked.'),
+    h('li',null,h('button',{class:'cite',type:'button',onclick:()=>select({t:'area',id:'ABOARD'})},'The body kept aboard HMS Erebus'),': set aside by decision, not scored, not ranked.')));
+  body.append(h('h3',null,'How the score is made'));
+  body.append(para('The land is cut into cells of '+G.px+' m. Each cell gets five factors between 0 and 1. The score is their product, scaled so that all '+G.n.toLocaleString('en')+' cells sum to 1. The map shows each cell against the grid average: 1 is an average cell of land. A score is relative, under the weights stated here. It is not a probability.'));
+  body.append(h('table',{class:'t'},h('thead',null,h('tr',null,h('th',null,'Factor'),h('th',null,'What it is'),h('th',null,'Main setting'))),h('tbody',null,
+    h('tr',null,h('td',null,'Terrain'),h('td',null,'Share of the cell that is vault ground: a crest, high ground or ground between beach crests, sloping 5 degrees or less and at least 2 m above the shore of 1847'),h('td',null,'Other land counts '+w.otherLand)),
+    h('tr',null,h('td',null,'Distance'),h('td',null,'Falls off with distance from the ships'),para('Ships at 70\u00b0 05\u2032 N, 98\u00b0 23\u2032 W, as the Victory Point Note gives for 28 May 1847 (E0114, McClintock 1859, ch. XV; text L7136). Ground 20 km beyond the nearest land counts '+Math.exp(-20/w.efold).toFixed(2)+'.','td')),
+    h('tr',null,h('td',null,'Testimony'),h('td',null,'Each account is spread over the place it names, weighted by its class and by how directly it bears on a burial'),h('td',null,'Firsthand '+w.cw.firsthand+', secondhand '+w.cw.secondhand+', unclear '+w.cw.unclear+', inference '+w.cw.inference+'. Ground that no account names counts '+w.floorT)),
+    h('tr',null,h('td',null,'Visibility'),h('td',null,'Share of the sea ice within '+w.visRange+' km from which the highest spot in the cell can be seen'),h('td',null,'Unseen ground counts '+w.visFloor)),
+    h('tr',null,h('td',null,'Searches'),h('td',null,'Chance that a vault there is still unfound'),h('td',null,'A weak search finds '+w.det1+', a search on clear ground '+w.det2+' each time. One grave in three is taken to show nothing that a walker would notice')))));
+  body.append(h('p',{class:'flag'},VPFLAG));
+  body.append(para('Terrain is the shape of the ground, not its material: nothing here proves gravel or rock. Visibility is an assumption about what the builders wanted, and no source states it. The cells are square on the grid of the terrain data (a polar projection, EPSG:3413), so on this north-up map they sit at an angle.'));
+  body.append(h('h3',null,'Two runs'));
+  body.append(para('The runs differ in one thing only: where Su-pung-er\u2019s stone-covered place is put. In run A a quarter of its weight is put at Cape Felix (\u201cnear the North extreme\u201d, E0925, Taichman 2023, p. 3; text L38) and three quarters between Victory Point and Back Bay, the place he marked on Hall\u2019s chart (E1132, Stenton 2020, p. 5; text L89). In run B it is put along the shore of Erebus Bay. **Run B is a what-if.** No row of the evidence table puts his structure there.'));
+  body.append(h('h3',null,'How the result is reported'));
+  body.append(para('The cells are added up by area. The northern block (N) is the coast from Cape Maria Louisa round Cape Felix to Cape Sidney, in three parts (N1, N2, N3). Five stretches of the rest of the coast follow (S1 to S5). Two areas are listed apart and not ranked: the interior (U2) and the east coast south of Cape Sidney (U1). No account names either and they are hardly searched, so their share measures how much such ground there is, not how likely it is. Together they hold '+num(apartA,0)+'% of the score.'));
+  body.append(para('**There are two leads.** The block is first by share. The coast from Cape Maria Louisa to Crozier\u2019s Landing (S1 and S2) scores as much per km\u00b2. The block leads on terrain, nearness to the ships and visibility from the ice more than on what witnesses said, and no account of a burial names Cape Felix.'));
+  body.append(h('h3',null,'Single sites: the numbered pins'));
+  body.append(h('p',null,'The pins are a second view of the same scores: the single positions that score best. A site is the ground within '+ST.km+' km of a position, and its score is the share of the whole score that lies on that ground. '+ST.n+' entries are ranked, at '+PINS.length+' positions on the map. Entries that fall in the same 500 m cell share a pin, a score and a rank, so some rank numbers are skipped. The map shows the '+NTOP+' best positions at first.'));
+  body.append(h('p',null,'The entries are of these kinds: '+Object.keys(ST.types).map(k=>ST.types[k]+' of the kind \u201c'+k+'\u201d').join('; ')+'. A gazetteer position is a place named in the sources, at the position that a source or a database gives for it or at an estimate worked out from a source. A terrain site is the centre of a 500 m cell around which the ground within '+ST.km+' km scores highest: an estimate of where the score peaks, not a place that anyone reported. Each site\u2019s panel says how its position was got.'));
+  body.append(h('p',null,'The zones are the ranking. The rank of a single site moves much more between runs than the rank of a zone'+(ST.runs?'; each site\u2019s panel says how far, over the '+ST.runs+' runs of the stress test':'')+'. No pin is offered as the grave. The full list is the file results/ranked_sites.csv in the project\u2019s repository. It has '+ST.listed+' positions; the '+(ST.listed-ST.n)+' that could not be scored are listed there without a rank, each with the reason.'));
+  body.append(h('h3',null,'The settings that are judgements'));
+  body.append(h('p',null,'No source fixes these settings. One was decided by the project owner; the others by the analyst, an AI assistant, on the project owner\u2019s instruction. Three of them (calls 2, 4 and 5) decide whether the block or the Victory Point coast scores more per km\u00b2.'));
+  for(const q of w.decisions)body.append(h('div',{class:'row'},h('div',{class:'rowhead'},h('b',null,'Call '+q.call+'. '+q.question)),h('dl',{class:'kv'},h('dt',null,'Was'),h('dd',null,q.was),h('dt',null,'Now'),h('dd',null,q.now),h('dt',null,'Decided by'),h('dd',null,q.by)),para(q.why,'p','meta')));
+  body.append(h('h3',null,'The accounts the scoring uses'));
+  body.append(h('p',null,'Each account is classed by what its informant personally saw. The chain shows how it reached paper.'));
+  for(const a of w.accounts.filter(q=>q.weight>0)){const box=h('div',{class:'row'});box.append(h('div',{class:'rowhead'},h('b',null,a.name),badge(a.cls)),h('p',null,h('span',{class:'muted'},'Chain of transmission: '),a.chain),para('Rows: '+a.evidence),para(a.why,'p','meta'));body.append(box);}
+  body.append(para('Given no weight: the Cape Felix camp (a camp, not an account of a burial); See-pung-er\u2019s monument between Port Parry and Cape Sabine, which is outside the grid (E0294, Nourse 1879, p. 276; text L3276); and the conclusions of later authors, which are inferences. An inference is never weighed as evidence of what was seen.'));
+  body.append(h('h3',null,'Evidence points'));
+  body.append(h('p',null,'The evidence table has '+t.total.toLocaleString('en')+' rows. Each row is one passage of a source. '+t.plotted+' rows name a place that could be given a position. '+t.onMapRows+' of them are drawn at '+t.placesOn+' places on the map; the other '+t.offMapRows+' are placed only at ',h('button',{class:'cite',type:'button',onclick:()=>select({t:'off'})},'places beyond the map'),', of which there are '+t.placesOff+'. The rows about the ships beset and about the ship at Utjulik are listed under the ships\u2019 positions and the wreck of HMS Erebus.'));
+  body.append(h('p',null,(t.total-t.plotted)+' rows could not be drawn: '+t.region+' name only a region (such as \u201cKing William Island\u201d), '+t.stretch+' name only a stretch of coast, '+t.noplace+' name no place, and '+t.unlocated+' name a place that could not be located. They are in the evidence table.'));
+  body.append(h('ul',null,
+    h('li',null,'One mark stands for one position. Click it to list the places put there and their rows. The shape and colour show the layer; the layers sort the rows by what they bear on, not by how reliable they are.'),
+    h('li',null,'The ring shows how sure the position is: unbroken for high confidence, dashed for medium, dotted for low. A position is an estimate unless it is copied from a cited source; each one states how it was got.'),
+    h('li',null,'Where sources give several positions for one place, the first carries the full mark and the others a small hollow one, joined by a dotted line. That order is a judgement, not a finding.'),
+    h('li',null,'Every row is marked firsthand, secondhand, unclear or inference. Firsthand means the informant saw it. An account that came through an interpreter is still classed by what the informant saw.'),
+    h('li',null,'Quotations are shown only from sources that are out of copyright, as the public evidence table marks them. For the other sources the row keeps its citation and a description in the project\u2019s own words.')));
+  body.append(h('h3',null,'Searched ground'));
+  body.append(h('p',null,'The '+ZONES.length+' search zones are bands drawn between named headlands. The colour counts the expeditions that searched a zone on clear ground. Searches under snow, in passing or from the air are listed but add no colour, because they could not have shown a low grave or vault. Each row gives the season, the ground and the method. Many modern papers do not state the season; their surveys are counted with the clear-ground searches, which is an assumption. The record of searches after 1930 is incomplete: about a dozen reports are listed and not yet read, most of them about the Victory Point coast.'));
+  body.append(h('h3',null,'Wrecks and the ships\u2019 positions'));
+  body.append(para('The wrecks of HMS Erebus and HMS Terror were found in 2014 and 2016 (E0867, Taichman 2024, sec. Discussion; text L61). Their marks on this map are estimates read off a published map (Stenton 2024, p. 415, fig. 1), not surveyed positions. The six positions for the ships beset each state their source and method.'));
+  body.append(h('h3',null,'The base map'));
+  body.append(h('p',null,'The coastline is Natural Earth, 1:10 million, public domain. It is generalised: headlands sit up to about 2 km from its shore, and small islands such as the Todd Islets are missing. Use it to find your way, not to place a site. Headland positions are from the Canadian Geographical Names Database, which rounds them. The limits of the areas are those headlands, so they are estimates, good to about 2 km. North is up at the middle of the map.'));
+  body.append(h('h3',null,'Limits'));
+  body.append(h('ul',null,
+    h('li',null,'The block is a way of adding up, not a finding. Move its southern limit and its share moves with it.'),
+    h('li',null,'The Victory Point coast stands on an incomplete search record. The reports not yet read are mostly about that ground, and reading them can only lower it.'),
+    h('li',null,'The grid is not the island. Ground outside it was not scored.'),
+    h('li',null,'The ships\u2019 position is as printed. Old longitudes on the west coast run about 20 minutes too far west, but Hobson\u2019s longitude at Cape Felix is right to a minute, so how far out the ships\u2019 figure is, if at all, is not known.'),
+    h('li',null,'Where each account is placed is the analyst\u2019s judgement. The two vault accounts may not be independent; they are counted separately.'),
+    h('li',null,'Search zones are broad bands. A search is credited to its whole zone unless the record narrows it.'),
+    h('li',null,'Nothing has been checked on the ground or against photographs.')));
+  body.append(h('h3',null,'Who made this'));
+  body.append(h('p',null,'The analysis was made with an AI assistant (Claude) working from the cited sources, under the direction of the project owner. \u201cThe analyst\u201d on this page means that assistant. Every claim cites its source and page; check a citation before relying on it.'));
+  body.append(h('p',null,h('a',{href:'report.pdf'},'Report (PDF)'),' \u00b7 ',h('a',{href:'report.html'},'Report (web page)'),' \u00b7 ',h('a',{href:'evidence_public.csv'},'Evidence table'),' \u00b7 ',h('a',{href:'searched_areas_public.csv'},'Searches table'),' \u00b7 ',h('a',{href:'sources.csv'},'Sources')));
+  body.append(h('p',{class:'small muted'},'Page built '+d.built+' from the project\u2019s tables.'));
+  return 'About and notes';
+}
+
+/* ---------- home view */
+function buildHome(){
+  const A=d.areas.A,B=d.areas.B,P=d.pairs,hm=$('home');hm.textContent='';
+  const first=h('section',{class:'first','aria-labelledby':'rtf'},h('h2',{id:'rtf'},'Read this first'),h('ul',null,
+    h('li',null,h('strong',null,'The scores are relative, under stated weights. They are not probabilities.'),' They cover a burial on land only, and only the ground inside the scored grid.'),
+    h('li',null,h('strong',null,'The zones are the ranking.'),' The leading zone is a block of about '+A.N.land_km2+' km\u00b2. The numbered pins are single positions inside the zones, each standing for the ground within '+ST.km+' km of it. ',h('strong',null,'None is offered as the grave.')),
+    h('li',null,h('strong',null,'There are two leads.'),' The northern block holds '+A.N.share_pct+'% (run A) and '+B.N.share_pct+'% (run B) of the score, and its core at Cape Felix is the densest ground. The coast from Cape Maria Louisa to Crozier\u2019s Landing scores as much per km\u00b2: '+num(P.A.times,1)+' and '+num(P.B.times,1)+' times the grid average, against '+num(A.N.times_grid_average,1)+' and '+num(B.N.times_grid_average,1)+' for the block. Which is denser turns on three settings that are the analyst\u2019s judgement: how fast the score falls with distance from the ships, where Su-pung-er\u2019s place is put, and how much ground with no account counts for.'),
+    h('li',null,'The block leads on terrain, nearness to the ships and visibility from the ice more than on what witnesses said. ',h('strong',null,'No account of a burial names Cape Felix.')),
+    h('li',null,'A burial at sea through the ice, and the body kept aboard HMS Erebus, stay on the list. They are set aside by decision: not scored and not ranked.'),
+    h('li',null,'Positions are estimates unless copied from a cited source. The limits of the areas are named headlands at rounded database positions, good to about 2 km.'),
+    h('li',null,'The analysis was made with an AI assistant (Claude) working from the cited sources. Nothing has been checked on the ground.')));
+  hm.append(first);
+  hm.append(h('h2',null,'Candidate areas'),h('p',{class:'small muted'},'Share of the score in run A and run B, and the score per km\u00b2 against the grid average. Choose an area for its evidence and reasoning.'));
+  const mx=Math.max(...d.areaOrder.map(id=>+A[id].times_grid_average));
+  const item=(id,cls)=>{const a=A[id],b=B[id],part=a.listed==='part',rk=a.listed==='ranked'?(a.rank===b.rank?a.rank:a.rank+' / '+b.rank):'';
+    const btn=h('button',{class:'aitem '+(cls||'')+(part?' part':''),type:'button','data-id':id},
+      h('span',{class:'id'},id,rk?h('small',null,'rank '+rk):null),
+      h('span',{class:'nm'},a.name),
+      h('span',{class:'fig'},a.share_pct+'% \u00b7 '+b.share_pct+'% of the score \u00a0\u00b7\u00a0 '+num(a.times_grid_average,1)+' \u00b7 '+num(b.times_grid_average,1)+' \u00d7 average per km\u00b2',h('span',{class:'mini','aria-hidden':'true'},h('i',{style:'width:'+(100*a.times_grid_average/mx).toFixed(1)+'%'}))));
+    btn.addEventListener('click',()=>{lastFocus=btn;select({t:'area',id});});btn.addEventListener('pointerenter',()=>setHover(id));btn.addEventListener('pointerleave',()=>setHover(null));btn.addEventListener('focus',()=>setHover(id));btn.addEventListener('blur',()=>setHover(null));
+    return h('li',null,btn);};
+  const extra=id=>{const p=PANEL[id],btn=h('button',{class:'aitem',type:'button','data-id':id},h('span',{class:'id'},'\u2013'),h('span',{class:'nm'},p.name),h('span',{class:'fig'},p.summary));btn.addEventListener('click',()=>{lastFocus=btn;select({t:'area',id});});return h('li',null,btn);};
+  hm.append(h('p',{class:'grp'},'Ranked by share of the score'),h('ul',{class:'alist'},d.areaOrder.filter(id=>A[id].listed!=='apart').map(id=>item(id))));
+  hm.append(h('p',{class:'grp'},'Listed apart, not ranked: no account names them and they are hardly searched'),h('ul',{class:'alist'},d.areaOrder.filter(id=>A[id].listed==='apart').map(id=>item(id))));
+  hm.append(h('p',{class:'grp'},'On the list, set aside by decision: not scored'),h('ul',{class:'alist'},extra('SEA'),extra('ABOARD')));
+  hm.append(h('p',{class:'grp'},'Not scored'),h('ul',{class:'alist'},extra('OUTSIDE')));
+  hm.append(h('p',{class:'small muted',style:'margin-top:8px'},'The bar under each area is its score per km\u00b2 in run A.'));
+  /* the ranked single sites: the best positions as a list, the others folded away */
+  const siteItem=p=>{const c=p.c,e=c.e[0],btn=h('button',{class:'aitem',type:'button','data-site':e.id},
+      h('span',{class:'id'},h('span',{class:'pinno'},String(c.rank))),
+      h('span',{class:'nm'},e.n,c.e.length>1?h('small',null,'Also put here: '+c.e.slice(1).map(q=>q.n).join('; ')):null),
+      h('span',{class:'fig'},'In area '+c.zone+' \u00a0\u00b7\u00a0 '+c.share+'% of the score \u00a0\u00b7\u00a0 '+c.times+' \u00d7 average per km\u00b2'));
+    btn.addEventListener('click',()=>{lastFocus=btn;select({t:'site',id:e.id});});return h('li',null,btn);};
+  const tops=PINS.filter(p=>p.c.top),rest=PINS.filter(p=>!p.c.top);
+  hm.append(h('h2',{style:'margin-top:24px'},'The '+tops.length+' best single sites'),
+    h('p',{class:'small muted'},'A second view of the same scores: the single positions that score best, shown on the map as numbered pins. A site is the ground within '+ST.km+' km of a position, and its share is the part of the whole score that lies on that ground. The score is relative, not a probability. The rank of a single site moves much more between runs than the rank of a zone, and no pin is offered as the grave: the zones above are the ranking.'),
+    h('ul',{class:'alist'},tops.map(siteItem)),
+    h('p',{class:'small muted',style:'margin-top:8px'},'Rank and share are those of run A. A rank number is skipped where several entries of the list share one position. The full list, with every position that could not be scored, is the file results/ranked_sites.csv in the project\u2019s repository.'));
+  const sl=rest.length?h('details',{class:'sec'},h('summary',null,'The other '+rest.length+' ranked positions'),h('p',{class:'small muted'},'With the area each lies in and its share of the score in run A. They are drawn when \u201cAll ranked sites\u201d is chosen in \u201cLayers and key\u201d on the map.'),h('ul',{class:'plist'},rest.map(p=>{const c=p.c,b=h('button',{type:'button'},h('span',null,c.rank+'. '+c.e[0].n+(c.e.length>1?' (and '+(c.e.length-1)+' more here)':'')),h('span',{class:'n'},c.zone+' \u00b7 '+c.share+'%'));b.addEventListener('click',()=>{lastFocus=b;select({t:'site',id:c.e[0].id});});return h('li',null,b);}))):null;
+  const pl=h('details',{class:'sec',id:'placesSec'},h('summary',null,'Places with evidence'),h('p',{class:'small muted'},'The places that hold rows in the layers now switched on. Switch layers on and off in \u201cLayers and key\u201d on the map.'),h('ul',{class:'plist',id:'placeList'}));
+  const zl=h('details',{class:'sec'},h('summary',null,'Searched ground: '+ZONES.length+' zones'),h('p',{class:'small muted'},'With the number of expeditions that searched each on clear ground.'),h('ul',{class:'plist'},ZONES.map(z=>{const b=h('button',{type:'button'},h('span',null,znum(z.id)+'. '+z.name),h('span',{class:'n'},z.clear?String(z.clear):'none'));b.addEventListener('click',()=>{lastFocus=b;select({t:'zone',id:z.id});});return h('li',null,b);})));
+  const rf=h('details',{class:'sec'},h('summary',null,'Wrecks, ships and places beyond the map'),h('ul',{class:'plist'},
+    d.wrecks.map(w=>{const b=h('button',{type:'button'},h('span',null,w.name),h('span',{class:'n'},'estimate'));b.addEventListener('click',()=>{lastFocus=b;select({t:'wreck',id:w.id});});return h('li',null,b);}),
+    (()=>{const b=h('button',{type:'button'},h('span',null,'Where the ships lay beset, 1846 to 1848'),h('span',{class:'n'},d.ships.length+' positions'));b.addEventListener('click',()=>{lastFocus=b;select({t:'ships',n:1});});return h('li',null,b);})(),
+    (()=>{const b=h('button',{type:'button'},h('span',null,'Evidence at places beyond the map'),h('span',{class:'n'},d.tally.placesOff+' places'));b.addEventListener('click',()=>{lastFocus=b;select({t:'off'});});return h('li',null,b);})()));
+  if(sl)hm.append(sl);
+  hm.append(pl,zl,rf);
+  hm.append(h('p',{style:'margin-top:14px'},h('button',{class:'btn',type:'button',onclick:e=>{lastFocus=e.currentTarget;select({t:'about'});}},'About and notes: how the score is made, and its limits')));
+  fillPlaces();
+}
+function fillPlaces(){const ul=$('placeList');if(!ul)return;ul.textContent='';
+  const list=d.places.filter(p=>p.on&&placeOn(p)).sort((a,b)=>a.n.localeCompare(b.n));
+  for(const p of list){const n=REL.reduce((t,r)=>t+(S.rel[r]?(p.cnt[r]||0):0),0),b=h('button',{type:'button'},h('span',null,p.n),h('span',{class:'n'},plural(n,'row')));b.addEventListener('click',()=>{lastFocus=b;select(placeSel(p));});ul.append(h('li',null,b));}
+  const sm=$('placesSec').firstElementChild;sm.textContent='Places with evidence in the layers shown: '+list.length;
+}
+
+/* ---------- layers and key */
+function icon(fn){const e=s('svg',{class:'ic',viewBox:'-9 -9 18 18','aria-hidden':'true'});fn(e);return e;}
+const CHK={};
+function check(key,label,get,set,ic,count){const i=h('input',{type:'checkbox'});i.checked=get();i.addEventListener('change',()=>set(i.checked));CHK[key]=()=>{i.checked=get();};return h('label',null,i,ic||null,h('span',null,label),count!=null?h('span',{class:'n'},count):null);}
+function syncLayers(){for(const k in CHK)CHK[k]();}
+function buildLayers(){
+  const box=$('layersIn');box.textContent='';
+  const radio=(val,label)=>{const i=h('input',{type:'radio',name:'theme',value:val});i.checked=(val==='searched'?S.theme==='searched':S.theme==='heat'&&S.run===val);i.addEventListener('change',()=>{if(val==='searched')S.theme='searched';else{S.theme='heat';S.run=val;}applyTheme();});return h('label',null,i,h('span',null,label));};
+  const sel=h('select',{id:'facSel','aria-label':'Which part of the score to show'},FACS.map(f=>h('option',{value:f[0]},f[1])));sel.value=S.fac;sel.addEventListener('change',()=>{S.fac=sel.value;applyTheme();});
+  box.append(h('fieldset',null,h('legend',null,'Colour the ground by'),radio('A','Score, run A: Su-pung-er\u2019s place in the north'),radio('B','Score, run B: a what-if, his place in Erebus Bay'),sel,radio('searched','Searches on clear ground ('+ZONES.length+' zones)')));
+  box.append(h('fieldset',null,h('legend',null,'Areas'),
+    check('areas','Areas of the ranking',()=>S.areas,v=>{S.areas=v;gOut.setAttribute('display',v?'inline':'none');gTags.setAttribute('display',v?'inline':'none');render();},icon(e=>{s('rect',{x:-7,y:-6,width:14,height:12,fill:'none',stroke:'#111','stroke-width':2.2},e);})),
+    h('div',{class:'keyrow'},icon(e=>{s('rect',{x:-7,y:-6,width:14,height:12,fill:'none',stroke:'#2d2d2d','stroke-width':1.2,'stroke-dasharray':'3 2'},e);}),'parts of the block'),
+    h('div',{class:'keyrow'},icon(e=>{s('rect',{x:-7,y:-6,width:14,height:12,fill:'none',stroke:'#6f7376','stroke-width':1,'stroke-dasharray':'1.5 3'},e);}),'limit of the scored grid'),
+    h('div',{class:'keyrow'},icon(e=>{s('rect',{x:-7,y:-6,width:14,height:12,fill:'var(--land)',stroke:'var(--shore)','stroke-width':1},e);}),'land not scored')));
+  const pinRadio={},pinChoice=(val,label,n,tip)=>{const i=h('input',{type:'radio',name:'pins',value:val});i.checked=S.pins===val;pinRadio[val]=i;
+    i.addEventListener('change',()=>{S.pins=val;updatePins();if(S.sel&&S.sel.t==='site'&&!PINBY[S.sel.id].vis)select(null);});return h('label',{title:tip},i,h('span',null,label),n!=null?h('span',{class:'n'},n):null);};
+  CHK.pins=()=>{for(const k in pinRadio)pinRadio[k].checked=S.pins===k;};
+  box.append(h('fieldset',null,h('legend',null,'Ranked sites'),
+    pinChoice('top','The '+NTOP+' best',NTOP,'The '+NTOP+' best positions of the list'),
+    pinChoice('all','All ranked sites',PINS.length,ST.n+' entries of the list at '+PINS.length+' positions: entries in the same 500 m cell share a pin'),
+    pinChoice('none','None'),
+    h('div',{class:'keyrow',style:'align-items:flex-start'},icon(e=>{s('path',{d:'M0 8.4L4.7 .6A5.6 5.6 0 1 0 -4.7 .6Z',fill:'#191919'},e);}),'A pin is a single position and the ground within '+ST.km+' km of it. The number is its rank by share of the score in run A. No pin is offered as the grave.')));
+  const ev=h('fieldset',null,h('legend',null,'Evidence rows, by what they bear on'));
+  for(const r of REL)ev.append(check('rel_'+r,RELNAME[r],()=>S.rel[r],v=>{S.rel[r]=v;updateSpots();if(S.sel&&S.sel.t==='spot')select(S.sel,{from:'map',focus:false});},icon(e=>glyph(r,5.2,e,false)),d.tally.byRel[r]||0));
+  ev.lastChild.title=RELHELP.exclude;[...ev.querySelectorAll('label')].forEach((l,i)=>{l.title=RELHELP[REL[i]];});
+  ev.append(check('alt','Other positions given for a place',()=>S.alt,v=>{S.alt=v;updateSpots();},icon(e=>{s('circle',{r:6.5,fill:'#fff',stroke:'#191919','stroke-width':1},e);const q=s('circle',{r:3,fill:'#fff','stroke-width':1.8},e);q.style.stroke='var(--direct)';})));
+  ev.append(h('div',{class:'keyrow'},h('svg',null),'Ring: how sure the position is'));ev.lastChild.firstChild.remove();
+  const ringKey=(dash,label)=>h('div',{class:'keyrow'},icon(e=>{s('circle',{r:7,fill:'#fff',stroke:'#191919','stroke-width':1.2,'stroke-dasharray':dash},e);}),label);
+  ev.append(ringKey('none','high'),ringKey('4 3','medium'),ringKey('1.2 3','low: an estimate good to kilometres'));
+  box.append(ev);
+  box.append(h('fieldset',null,h('legend',null,'Reference'),
+    check('wrecks','Wrecks of Erebus and Terror (estimated positions)',()=>S.wrecks,v=>{S.wrecks=v;refVis();},icon(e=>{const g=s('g',{transform:'scale(.8)'},e);shipGlyph(g,-24);})),
+    check('ships','Where the ships lay, 1847-48 (6 positions)',()=>S.ships,v=>{S.ships=v;refVis();},icon(e=>{s('path',{d:'M-6 0H6M0 -6V6',stroke:'#191919','stroke-width':2.2,'stroke-linecap':'round'},e);})),
+    check('names','Place names',()=>S.names,v=>{S.names=v;render();},icon(e=>{s('circle',{r:2.6,fill:'#3d3d3d'},e);}))));
+  box.append(h('p',{class:'small muted',style:'margin:6px 0 0'},'Click the map for the evidence. The marks of the evidence rows are places where sources put things, not candidate graves.'));
+}
+function refVis(){for(const r of REFS)r.g.setAttribute('display',(r.kind==='wreck'?S.wrecks:S.ships)?'inline':'none');render();}
+function applyTheme(){
+  const heatOn=S.theme==='heat';gGrid.setAttribute('display',heatOn?'inline':'none');gZones.setAttribute('display',heatOn?'none':'inline');
+  const fs=$('facSel');if(fs)fs.disabled=!heatOn;
+  if(heatOn)paintHeat();
+  const rp=$('ramp');rp.textContent='';
+  const sw=(cols,labs)=>h('div',{class:'sw'},cols.map((c,i)=>h('span',null,h('i',{style:'background:'+c+(c==='var(--z0)'?';border-style:dashed;border-left-width:1px':'')}),labs[i])));
+  if(!heatOn){rp.append(h('div',{class:'t'},'Expeditions that searched on clear ground'),sw(ZCOL,ZLAB),h('div',{class:'sub'},'Searches under snow or in passing add no colour. Searched more often is not cleared.'));}
+  else if(S.fac==='score'){rp.append(h('div',{class:'t'},'Score in each 500 m cell, run '+S.run),sw(HEAT,BRKLAB),h('div',{class:'sub'},'Times the grid average. Relative, not a probability.'));}
+  else{const f=FACS.find(q=>q[0]===S.fac)[1];rp.append(h('div',{class:'t'},'Factor: '+f+(S.fac==='t'?', run '+S.run:'')),sw(FCOL,FLAB),h('div',{class:'sub'},'One of the five factors multiplied to give the score.'));}
+  const rt=$('runtag');
+  if(heatOn&&S.run==='B'){rt.hidden=false;rt.textContent='Run B is a what-if. No source puts Su-pung-er\u2019s structure in Erebus Bay.';}else rt.hidden=true;
+  if(S.sel&&S.sel.t==='area'&&OUTL[S.sel.id]&&!$('detail').hidden){const sc=$('panel').scrollTop;select(S.sel,{from:'map',focus:false});$('panel').scrollTop=sc;}
+  render();
+}
+
+/* ---------- start */
+buildLayers();buildHome();
+sizeTags();resize();applyTheme();updateSpots();updatePins();refVis();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const n of NAMES)n.w=0;sizeTags();pinKey='';render();});
+window.addEventListener('resize',resize);
+const toMap=$('toMap');function showToMap(){toMap.hidden=!(narrow()&&mapEl.getBoundingClientRect().bottom<80);}
+toMap.addEventListener('click',()=>{window.scrollTo({top:0,behavior:calm?'auto':'smooth'});});
+window.addEventListener('scroll',showToMap,{passive:true});window.addEventListener('resize',()=>{peekShow();showToMap();});peekShow();
+if(window.ResizeObserver)new ResizeObserver(resize).observe(mapEl);
+$('aboutBtn').addEventListener('click',e=>{lastFocus=e.currentTarget;select({t:'about'});if(narrow())$('panel').scrollIntoView({block:'start'});});
+function fromHash(){const m=location.hash.match(/^#(\w+)(?:=([\w.,-]+))?$/);if(!m){if(!location.hash&&S.sel)select(null);return;}const t=m[1],id=m[2];
+  if(t==='area'&&PANEL[id])select({t:'area',id},{focus:false});else if(t==='zone'&&ZBY[id])select({t:'zone',id},{focus:false});
+  else if(t==='place'&&PLACE[id]&&PLACE[id].on)select(placeSel(PLACE[id]),{focus:false});
+  else if(t==='site'&&PINBY[id])select({t:'site',id},{focus:false});
+  else if(t==='wreck'&&d.wrecks.some(w=>w.id===id))select({t:'wreck',id},{focus:false});else if(t==='ships')select({t:'ships',n:1},{focus:false});else if(t==='about')select({t:'about'},{focus:false});else if(t==='beyond')select({t:'off'},{focus:false});}
+fromHash();window.addEventListener('hashchange',fromHash);
+})();
+</script>
+</body>
+</html>
