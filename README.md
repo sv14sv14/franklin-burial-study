@@ -129,8 +129,9 @@ reason and the side run that undoes it, in
 
 They are set out in [`CLAUDE.md`](CLAUDE.md). In short:
 
-- Zones, not pins. The zones are the ranking; the table of single sites above and the numbered
-  pins of the map are a second view of the same scores, and no site is offered as the grave.
+- Zones are the ranking; no pin is the answer. The table of single sites above and the
+  numbered pins of the map are a second view of the same scores. Each site is the ground
+  within 1 km of a position, and no site is offered as the grave.
 - Every claim cites source and page.
 - Inuit testimony is weighted heavily, and always marked firsthand, secondhand or unclear.
 - Coordinates are copied from a cited source or marked as estimates, with the basis stated.

@@ -15,12 +15,18 @@ families of hypothesis must stay on the list until evidence removes them:
 2. Sea burial through the ice in Victoria Strait.
 3. Body kept aboard *Erebus* (and so carried to wherever it happened to the ship).
 
-**Never a single pin.** Output is always zones with relative likelihood, not one point.
+**Never a single answer.** Output is always zones with relative likelihood. Single sites may
+be ranked inside the zones as a second view (rule 1), but no one point is offered as the grave.
 
 ## Rules
 
-1. **Zones, not pins.** Every deliverable ranks zones and states the reasoning and the
-   uncertainty for each.
+1. **Zones are the ranking; no pin is the answer.** Every deliverable ranks zones and states
+   the reasoning and the uncertainty for each. Single sites may be ranked and shown as
+   numbered pins as a second view of the same scores (the user's decision, 2026-12-28),
+   on four conditions: the zones stay in the deliverable and stay the ranking; a site is the
+   ground within a stated distance of a position, not a point; each site gives its relative
+   score, its zone and how far its rank moves across the stress test; and no site is ever
+   offered as the grave.
 2. **The Victory Point Note has a known date error.** It says the 1846-47 winter was spent
    at Beechey Island. That is wrong: the Beechey Island winter was 1845-46. The winter of
    1846-47 was spent beset off northwest King William Island. Never repeat the note's error;

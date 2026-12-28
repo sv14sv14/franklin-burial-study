@@ -18,7 +18,9 @@
 #
 # It runs the first part of stress_test_scores.ps1 unchanged (which itself runs the first part of build_scores.ps1), so the
 # grid, Get-Score and the list of variations are the builder's and the stress test's own. Nothing in gis\scoring\ is rewritten.
-# Zones stay the unit of the ranking (CLAUDE.md rule 1): this table is a second view of the same scores, not a pin.
+# Zones stay the unit of the ranking (CLAUDE.md rule 1, as reworded on 2026-12-28): this table is a second view of the
+# same scores, and it keeps the rule's four conditions (zones kept, a site is ground and not a point, each site gives its
+# score, zone and stability, no site is offered as the grave).
 param([double]$RadiusKm = 1.0, [int]$BlockSites = 25, [int]$EastSites = 10, [int]$ElsewhereSites = 10, [switch]$BaseOnly)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path); $Config = "$root\data\scoring_weights.json"; $Only = ''
