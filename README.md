@@ -9,6 +9,8 @@ single spot, and the scores are relative, not probabilities.
 
 **Author:** Scott Vaughan
 
+**Interactive map:** <https://sv14sv14.github.io/franklin-burial-study/>
+
 ## The findings in brief
 
 - **Three possibilities remain open:** a grave on land, a burial through the ice, or the body
@@ -95,8 +97,8 @@ there. The rank of every site in every run is in
 
 | What | Where |
 |---|---|
-| **Interactive map**: the score, the zones, every located piece of evidence, the ground searched, the wrecks and the ships' positions. Click a zone for its evidence and reasoning | [`docs/index.html`](docs/index.html) |
-| **Report**, eight pages, with a one-page summary first | [`docs/report.pdf`](docs/report.pdf), or the same text as [`docs/report.md`](docs/report.md) |
+| **Interactive map**: the score, the zones, every located piece of evidence, the ground searched, the wrecks and the ships' positions. Click a zone or a numbered pin for its evidence and reasoning | **[Open the map](https://sv14sv14.github.io/franklin-burial-study/)** (the file is [`docs/index.html`](docs/index.html)) |
+| **Report**, eight pages, with a one-page summary first | [`docs/report.pdf`](docs/report.pdf), as a [web page](https://sv14sv14.github.io/franklin-burial-study/report.html), or the same text as [`docs/report.md`](docs/report.md) |
 | **Evidence table**, public copy: 1,192 statements, each with source, page and whether the informant saw it | [`docs/evidence_public.csv`](docs/evidence_public.csv) |
 | **Search table**, public copy: 361 records of who searched where, when and in what conditions | [`docs/searched_areas_public.csv`](docs/searched_areas_public.csv) |
 | The sources | [`docs/sources.csv`](docs/sources.csv) |
